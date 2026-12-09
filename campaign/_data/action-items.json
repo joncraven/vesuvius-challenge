@@ -76,17 +76,17 @@
   {
    "id": "G4",
    "title": "December Progress Prize form click (HOLD)",
-   "ask": "HOLD — do not click the December Progress form for this kit. Independent verification without our code (kits/2026-12/summary.html#reproduce) is the organizers' own get_started and tutorial5 pages; that is not a contribution. Recast around an original public artifact (a judge can clone and run, or a villa PR) before any Progress filing. Comment HOLD on t_3567c7ce.",
+   "ask": "HOLD — do not click the December Progress form for this kit. Independent verification without our code (kits/2026-12/summary.html#reproduce) is the organizers' own get_started and tutorial5 pages; that is not a contribution. Recast around an original public artifact (a judge can clone and run, or a villa PR) before any Progress filing. Comment HOLD on t_3567c7ce. Filing candidate as of 2026-12-09 (t_626bd9d0): the streaming seed hunt (docs/vesuvius/progress-artifact-seedhunt.md) — public clone, credentials-free reproduction verified; filing it is an owner call against that doc's honest-gaps list.",
    "if_silent_default": "HOLD — do not file. Skipping a month is better than submitting the Challenge's own tutorials as our work.",
    "due": "2026-12-10",
    "owner": "Owner (Jonathan Craven, sole)",
    "status": "awaiting-human",
    "gate_dependencies": [],
    "kanban_card": "t_126cada6",
-   "criticality": "do-not-file; opened 2026-12-06 as KIT READY; recast HOLD 2026-12-09 t_3567c7ce",
+   "criticality": "do-not-file; opened 2026-12-06 as KIT READY; recast HOLD 2026-12-09 t_3567c7ce; repo public + seedhunt candidate 2026-12-09 t_626bd9d0",
    "opened_at": "2026-12-06",
    "kit_path": "/path/to/vesuvius-challenge/docs/vesuvius/kits/2026-12",
-   "decision_2026_12_09": "HOLD — kit as written does not meet Progress Prize bar (original contribution + independently reproducible without substituting official pages)."
+   "decision_2026_12_09": "HOLD — kit as written does not meet Progress Prize bar (original contribution + independently reproducible without substituting official pages). Follow-up t_626bd9d0 landed the real artifact the same day: streaming seed hunt (vesuvius.seedhunt) in the now-PUBLIC repo; see G4-FILING-CHECKLIST item 3."
   },
   {
    "id": "G5",
@@ -331,7 +331,7 @@
    "owner": "Owner (Jonathan Craven, sole)",
    "due": "2026-12-10",
    "status": "awaiting-human",
-   "description": "HOLD — do not click the December Progress form for this kit. Independent verification without our code (kits/2026-12/summary.html#reproduce) is the organizers' own get_started and tutorial5 pages; that is not a contribution. Recast around an original public artifact (a judge can clone and run, or a villa PR) before any Progress filing. Comment HOLD on t_3567c7ce.",
+   "description": "HOLD — do not click the December Progress form for this kit. Independent verification without our code (kits/2026-12/summary.html#reproduce) is the organizers' own get_started and tutorial5 pages; that is not a contribution. Recast around an original public artifact (a judge can clone and run, or a villa PR) before any Progress filing. Comment HOLD on t_3567c7ce. Filing candidate as of 2026-12-09 (t_626bd9d0): the streaming seed hunt (docs/vesuvius/progress-artifact-seedhunt.md) — public clone, credentials-free reproduction verified; filing it is an owner call against that doc's honest-gaps list.",
    "gate_dependencies": [
     "G4"
    ],
@@ -486,7 +486,7 @@
    "status": "awaiting-human",
    "if_silent_default": "HOLD — do not file. Skipping a month is better than submitting the Challenge's own tutorials as our work.",
    "kanban_card": "t_126cada6",
-   "ask": "HOLD — do not click the December Progress form for this kit. Independent verification without our code (kits/2026-12/summary.html#reproduce) is the organizers' own get_started and tutorial5 pages; that is not a contribution. Recast around an original public artifact (a judge can clone and run, or a villa PR) before any Progress filing. Comment HOLD on t_3567c7ce.",
+   "ask": "HOLD — do not click the December Progress form for this kit. Independent verification without our code (kits/2026-12/summary.html#reproduce) is the organizers' own get_started and tutorial5 pages; that is not a contribution. Recast around an original public artifact (a judge can clone and run, or a villa PR) before any Progress filing. Comment HOLD on t_3567c7ce. Filing candidate as of 2026-12-09 (t_626bd9d0): the streaming seed hunt (docs/vesuvius/progress-artifact-seedhunt.md) — public clone, credentials-free reproduction verified; filing it is an owner call against that doc's honest-gaps list.",
    "due": "2026-12-10"
   },
   {
@@ -518,7 +518,7 @@
   ],
   "remaining_count": 1,
   "remaining_detail": {
-   "G4": "HOLD 2026-12-09 (t_3567c7ce): do not click the December Progress form. Kit §4.3 independent verification is scrollprize.org/get_started and tutorial5 — the organizers' onboarding, not ours. Card t_126cada6."
+   "G4": "HOLD 2026-12-09 (t_3567c7ce): do not click the December Progress form. Kit §4.3 independent verification is scrollprize.org/get_started and tutorial5 — the organizers' onboarding, not ours. Card t_126cada6. Filing candidate as of 2026-12-09 (t_626bd9d0): the streaming seed hunt (docs/vesuvius/progress-artifact-seedhunt.md) — public clone, credentials-free reproduction verified; filing it is an owner call against that doc's honest-gaps list."
   },
   "board_cards": {
    "human": {
@@ -629,9 +629,9 @@
     "title": "December Progress kit #1 (HOLD — does not qualify as written)",
     "window": "2026-12-01 to 12-15 (file by 12-10)",
     "status": "awaiting-human",
-    "exit": "Do not file this kit as Progress. Recast around original, independently runnable work.",
+    "exit": "Do not file this kit as Progress. Recast done 2026-12-09 (t_626bd9d0): seedhunt artifact + public repo; filing that is the owner's G4 call.",
     "kanban_card": "t_126cada6",
-    "note": "NOT QUALIFYING as written (t_3567c7ce 2026-12-09). Kit summary.html#reproduce tells a judge without our code to open scrollprize.org/get_started and tutorial5. That verifies the organizers' onboarding, not us. The C1 2 MiB range-read probe is internal plumbing, not a significant advantage over existing Zarr/S3 tools, and the share repo is still private. G4 form click is HOLD. Do not file this kit as Progress.",
+    "note": "NOT QUALIFYING as written (t_3567c7ce 2026-12-09). Kit summary.html#reproduce tells a judge without our code to open scrollprize.org/get_started and tutorial5. That verifies the organizers' onboarding, not us. The C1 2 MiB range-read probe is internal plumbing, not a significant advantage over existing Zarr/S3 tools. G4 form click is HOLD; do not file this kit as Progress. Update 2026-12-09 (t_626bd9d0): share repo is now PUBLIC, and the streaming seed hunt (docs/vesuvius/progress-artifact-seedhunt.md) is the real filing candidate a judge can clone and run with zero credentials.",
     "ask": "HOLD — do not click the December Progress form for this kit. Independent verification without our code (kits/2026-12/summary.html#reproduce) is the organizers' own get_started and tutorial5 pages; that is not a contribution. Recast around an original public artifact (a judge can clone and run, or a villa PR) before any Progress filing. Comment HOLD on t_3567c7ce.",
     "if_silent_default": "HOLD — do not file. Skipping a month is better than submitting the Challenge's own tutorials as our work."
    },
