@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vesuvius Content — status</title>
+  <style>
+    :root {
+      --bg: #16110e;
+      --bg-2: #201914;
+      --ink: #f4ece3;
+      --muted: #b7a593;
+      --line: #3a2e24;
+      --lava: #c45c26;
+      --amber: #d4a017;
+      --olive: #6b8f71;
+      --clay: #c44c3a;
+      --card: #241c16;
+      --callout: #2a1a12;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    h1, h2, h3 {
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin: 0;
+    }
+    .wrap {
+      width: min(1400px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 20px 0 32px;
+    }
+    header.mast {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      padding-bottom: 12px;
+    }
+    header.mast p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 11px;
+      color: var(--lava);
+      margin-bottom: 6px;
+    }
+    .stamp {
+      text-align: right;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .stamp time { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .stats {
+      display: flex;
+      gap: 18px;
+      margin-top: 8px;
+      justify-content: flex-end;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 8px 12px;
+      min-width: 92px;
+    }
+    .stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+    .stat span { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.9fr);
+      gap: 22px;
+      align-items: start;
+    }
+    section {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      padding: 18px 18px 8px;
+    }
+    section h2 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th {
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 8px 8px 8px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    td {
+      padding: 7px 8px 7px 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .title-cell { font-weight: 600; }
+    .row-note { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 12px; }
+    .nowrap { white-space: nowrap; }
+    .muted { color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+      font-weight: 600;
+    }
+    .badge-in-flight { color: #1a1408; background: var(--amber); border-color: var(--amber); }
+    .badge-blocked { color: #fff; background: var(--clay); border-color: var(--clay); }
+    .badge-done { color: #102012; background: var(--olive); border-color: var(--olive); }
+    .badge-awaiting-human { color: #fff; background: var(--lava); border-color: var(--lava); }
+    .badge-not-started { color: var(--muted); background: transparent; border-color: var(--line); }
+    #campaign { margin-bottom: 22px; }
+    #campaign > p { margin: 0 0 8px; }
+    .chip {
+      display: inline-block;
+      border: 1px solid var(--line);
+      padding: 0 6px;
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 11px;
+      margin: 0 4px 4px 0;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .bar {
+      height: 8px;
+      background: #3a2c22;
+      margin-bottom: 10px;
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: 89%;
+      background: var(--olive);
+    }
+    .gate-done { opacity: 0.78; }
+    .callout {
+      background: var(--callout);
+      border: 1px solid var(--lava);
+      padding: 12px 14px 4px;
+      margin-top: 14px;
+    }
+    .callout h2 { color: #f3d3c0; margin-bottom: 8px; }
+    .callout ol { margin: 0 0 8px; padding-left: 18px; }
+    .callout li { margin-bottom: 8px; }
+    .callout p { margin: 2px 0 0; }
+    .wait-head {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .wait-head strong { font-size: 15px; }
+    .silent { font-size: 12px; color: #e7c3a8; margin: 4px 0; }
+    footer.legend {
+      margin: 0 0 16px;
+      padding: 10px 0 14px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    footer.legend .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      header.mast, .stats { flex-direction: column; align-items: flex-start; }
+      .stamp, .stats { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <div>
+        <div class="kicker">Status</div>
+        <h1>Vesuvius Content</h1>
+        <p>Win Vesuvius Challenge prizes. Campaign milestones, actions in flight, gate progress, and items waiting on a human.</p>
+      </div>
+      <div class="stamp">
+        <div>Last updated <time datetime="2026-12-09T06:07:27.697486+01:00">2026-12-09 06:07 CET</time></div>
+        <div>Catalog extracted 2026-12-06 · baked from _data/action-items.json</div>
+        <div class="stats">
+          <div class="stat"><b>0</b><span>In flight</span></div>
+          <div class="stat"><b>0</b><span>Blocked</span></div>
+          <div class="stat"><b>2</b><span>Human</span></div>
+          <div class="stat"><b>8/9</b><span>Gates done</span></div>
+        </div>
+      </div>
+    </header>
+
+    <footer class="legend" id="legend">
+      <span>Status colours</span>
+      <span class="swatch"><span class="badge badge-in-flight">In flight</span> scheduled, not finished</span>
+      <span class="swatch"><span class="badge badge-blocked">Blocked</span> unmet precondition</span>
+      <span class="swatch"><span class="badge badge-awaiting-human">Awaiting human</span> owner decision</span>
+      <span class="swatch"><span class="badge badge-done">Done</span> closed or greenlit</span>
+      <span class="swatch"><span class="badge badge-not-started">Not started</span> later phase</span>
+    </footer>
+
+    
+    <section id="campaign" aria-labelledby="campaign-h">
+      <h2 id="campaign-h">Objective &amp; milestones</h2>
+      <p class="title-cell">Win Vesuvius Challenge prizes: monthly Progress kits (Dec-Mar revenue line) plus First Letters $50k first-to-file on TWO parallel targets — primary PHerc0826 (G5/P0) and second PHerc0483B (FL2). Hard review 2027-03-31 (top-5 Progress keeps both taps; otherwise idle-only).</p>
+      <p class="muted">Progress Prize — monthly kits, file early in each month · First Letters — $50k/scroll, first-to-file, deadline 2027-06-25</p>
+      <p class="muted">Volume PHerc0826 / scan 20250821151701 (P0, G5). FL2 second target: PHerc0483B / volume 20251124083638 (8.64 µm). Fallback if 0483B recon fails: PHerc0268 / 20251110183117.. December Progress filing files on existing C1 scope and does not wait for C3. A skipped month is unrecoverable. P0 past 2026-12-14 cuts P1b villa-PR scope, never the filing.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Phase</th>
+            <th>Milestone</th>
+            <th>Status</th>
+            <th>Window</th>
+            <th>Exit</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td class="mono">P-1</td>
+              <td>
+                <div class="title-cell">Pre-req gate (spine + Owner cluster)</div>
+                <div class="row-note">Closed 2026-12-04 (F1/A2 t_d2dfecf2 + G1-G3/G5-G7).</div>
+              </td>
+              <td><span class="badge badge-done">Done</span></td>
+              <td class="nowrap">2026-11-24 to 11-30</td>
+              <td>14 pre-reqs; spine on main; pytest green</td>
+            </tr>
+            <tr>
+              <td class="mono">P0</td>
+              <td>
+                <div class="title-cell">Reproduce toy + PHerc0826 flatten/ink</div>
+                <div class="row-note">card t_f3702c38 CLOSED 2026-12-07 (t_f3702c38), 3 days early: flattened tifxyz + ink render committed from S3 ranges only (vesuvius/_data/c3/pherc0826-p01-*), released ink_9um weights on MPS, ~0.27 GB streamed, zero local source volumes. Report docs/vesuvius/p0-c3-report.md. First 0.6 cm2 patch = honest negative (no legible letters); screening pipeline live for next patches.</div>
+              </td>
+              <td><span class="badge badge-done">Done</span></td>
+              <td class="nowrap">2026-12-01 to 12-10</td>
+              <td>tifxyz + ink render from S3 ranges, zero local volumes</td>
+            </tr>
+            <tr>
+              <td class="mono">FL2</td>
+              <td>
+                <div class="title-cell">Second FL target PHerc0483B</div>
+                <div class="row-note">card t_17b1e4ec RECON EXECUTED 2026-12-08 on t_17b1e4ec (docs/vesuvius/fl2-pherc0483b-recon.md): first 3.70 cm2 recto patch on PHerc0483B grown/flattened/rendered/inked from S3 range reads on released ~9um weights; honest negative, ink model FIRES on 8.64um voxels. FAN-OUT EXECUTED 2026-12-09 on t_ed3ab9e3 (docs/vesuvius/fl2-pherc0483b-fanout.md): 5 more patches spread away from the p01 fold ridge (incl. different sheet depth), 25.45 cm2, all ink-dead at proxy AND vision level -&gt; documented multi-patch negative; PHerc0268 fallback question legitimately reopened (owner decision next). G5/P0 (PHerc0826) untouched throughout.</div>
+              </td>
+              <td><span class="badge badge-in-flight">In flight</span></td>
+              <td class="nowrap">parallel with P0/P2c through 2027-06-25</td>
+              <td>Recon execution on PHerc0483B: grow recto segment on m7 surface prediction + vc_render_tifxyz flatten + released-weight ink render from S3 ranges, zero local volumes; file FL within 72h of a C5 pass</td>
+            </tr>
+            <tr>
+              <td class="mono">P1a</td>
+              <td>
+                <div class="title-cell">December Progress kit #1</div>
+                <div class="row-note">card t_126cada6 KIT READY 2026-12-06 at docs/vesuvius/kits/2026-12/ (kit README + live probe evidence + G4 checklist). Milestone stays in-flight until the Owner clicks the December form (A7/G4/H6, due 2026-12-10). Files on existing C1 scope; does not wait for C3.</div>
+              </td>
+              <td><span class="badge badge-in-flight">In flight</span></td>
+              <td class="nowrap">2026-12-01 to 12-15 (file by 12-10)</td>
+              <td>Kit staged; Owner G4 form click in first 10 days of December</td>
+            </tr>
+            <tr>
+              <td class="mono">P1b</td>
+              <td>
+                <div class="title-cell">Target selection + kit #2 (Jan)</div>
+                <div class="row-note">Target selection advanced 2026-12-06 on t_d34955ae + t_1de19f9d: SECOND FL target PHerc0483B (scan 20251124083638) confirmed FL-eligible, S3-inventoried (docs/vesuvius/fl2-target-pherc0483b.md); Owner sign-off gate G9 t_8b63191d APPROVED 2026-12-07 (Owner: “let&#x27;s go”) — PHerc0483B locked. Alternate fallback PHerc0268 stands down unless 0483B is displaced. Jan kit work follows.</div>
+              </td>
+              <td><span class="badge badge-in-flight">In flight</span></td>
+              <td class="nowrap">2026-12-08 to 12-31</td>
+              <td>2-3 FL-eligible targets; Jan kit filed by Jan 10</td>
+            </tr>
+            <tr>
+              <td class="mono">P2a</td>
+              <td>
+                <div class="title-cell">C4 ink detector</div>
+                
+              </td>
+              <td><span class="badge badge-not-started">Not started</span></td>
+              <td class="nowrap">2026-12-15 to 2027-01-15</td>
+              <td>Detector passes C5-style harness on held-out fragments</td>
+            </tr>
+            <tr>
+              <td class="mono">P2b</td>
+              <td>
+                <div class="title-cell">Nightly screening loop</div>
+                
+              </td>
+              <td><span class="badge badge-not-started">Not started</span></td>
+              <td class="nowrap">2027-01-04 to 02-14</td>
+              <td>Unattended at least 14 nights; kit #3 or negative-search writeup</td>
+            </tr>
+            <tr>
+              <td class="mono">P2c</td>
+              <td>
+                <div class="title-cell">First Letters filing (rolling)</div>
+                
+              </td>
+              <td><span class="badge badge-not-started">Not started</span></td>
+              <td class="nowrap">72h after each C5 pass to 2027-03-20</td>
+              <td>Every C5-pass filed within 72 h; monthly Progress unbroken</td>
+            </tr>
+            <tr>
+              <td class="mono">P3</td>
+              <td>
+                <div class="title-cell">Gate review</div>
+                
+              </td>
+              <td><span class="badge badge-not-started">Not started</span></td>
+              <td class="nowrap">2027-03-22 to 03-31</td>
+              <td>Keep both taps or idle-only, written by 2027-03-31</td>
+            </tr>
+        </tbody>
+      </table>
+    </section>
+
+
+    <div class="layout">
+      <section id="in-flight" aria-labelledby="in-flight-h">
+        <h2 id="in-flight-h">In Flight</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Action</th>
+              <th>Status</th>
+              <th>Owner</th>
+              <th>Due</th>
+              <th>Gates</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td class="mono">A7</td>
+              <td>
+                <div class="title-cell">December Progress Prize form click (Owner)</div>
+                <div class="row-note">card t_126cada6</div>
+              </td>
+              <td><span class="badge badge-awaiting-human">Awaiting human</span></td>
+              <td>Owner (Jonathan Craven, sole)</td>
+              <td class="nowrap">2026-12-10</td>
+              <td><span class="chip">G4</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div>
+        <section id="progress" aria-labelledby="progress-h">
+          <div class="progress-head">
+            <h2 id="progress-h">Progress</h2>
+            <span class="muted">8 completed · 1 remaining</span>
+          </div>
+          <div class="bar" aria-hidden="true"><i></i></div>
+          <table>
+            <thead>
+              <tr>
+                <th>Gate</th>
+                <th>Item</th>
+                <th>Status</th>
+                <th>Count</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+            <tr class="gate-done">
+              <td class="mono">G1</td>
+              <td>
+                <div class="title-cell">Spend envelope / spend green-light</div>
+                <div class="row-note">GREENLIT — unlimited compute (subject to system availability only); HITL OK</div>
+              </td>
+              <td><span class="badge badge-done">Done</span></td>
+              <td class="nowrap">completed</td>
+            </tr>
+            <tr class="gate-done">
+              <td class="mono">G2</td>
+              <td>
+                <div class="title-cell">Discord registration + rules/data-agreement read</div>
+                <div class="row-note">DONE — Discord joined; prizes terms + data_policy read (Owner on t_a489837d 2026-12-04: &#x27;G2 done ... I have read all that ... I am good to go on pursuing these prizes&#x27;) · card t_a489837d</div>
+              </td>
+              <td><span class="badge badge-done">Done</span></td>
+              <td class="nowrap">completed</td>
+            </tr>
+            <tr class="gate-done">
+              <td class="mono">G3</td>
+              <td>
+                <div class="title-cell">Name form owner + backup signer</div>
+                <div class="row-note">SOLE-OWNER — form owner Jonathan Craven; no backup (Owner comment on t_4ababf11 2026-12-04; may revisit) · card t_4ababf11</div>
+              </td>
+              <td><span class="badge badge-done">Done</span></td>
+              <td class="nowrap">completed</td>
+            </tr>
+            <tr class="gate-open">
+              <td class="mono">G4</td>
+              <td>
+                <div class="title-cell">December Progress Prize form click</div>
+                <div class="row-note">Owner: click the December Progress Prize form by 2026-12-10 (kit ready 2026-12-06). Checklist: docs/vesuvius/kits/2026-12/G4-FILING-CHECKLIST.md. Card t_126cada6. · card t_126cada6</div>
+              </td>
+              <td><span class="badge badge-awaiting-human">Awaiting human</span></td>
+              <td class="nowrap">remaining</td>
+            </tr>
+            <tr class="gate-done">
+              <td class="mono">G5</td>
+              <td>
+                <div class="title-cell">Phase-0 volume pick</div>
+                <div class="row-note">REQUALIFIED 2026-12-04 — keep PHerc0826 (scan 20250821151701). Original Nov-2026 criteria still hold. · card t_b872ea3d</div>
+              </td>
+              <td><span class="badge badge-done">Done</span></td>
+              <td class="nowrap">completed</td>
+            </tr>
+            <tr class="gate-done">
+              <td class="mono">G6</td>
+              <td>
+                <div class="title-cell">local scratch-disk cap</div>
+                <div class="row-note">OK 500 GB — advise if this becomes an issue</div>
+              </td>
+              <td><span class="badge badge-done">Done</span></td>
+              <td class="nowrap">completed</td>
+            </tr>
+            <tr class="gate-done">
+              <td class="mono">G7</td>
+              <td>
+                <div class="title-cell">Embargo + CC-BY-NC reuse sign-off</div>
+                <div class="row-note">SIGN-OFF 2026-12-04 — respect Vesuvius Challenge embargo; CC-BY-NC reuse only as licensed; instruct all agents to follow both strictly (Owner comment on t_aeb17105) · card t_aeb17105</div>
+              </td>
+              <td><span class="badge badge-done">Done</span></td>
+              <td class="nowrap">completed</td>
+            </tr>
+            <tr class="gate-done">
+              <td class="mono">G8</td>
+              <td>
+                <div class="title-cell">HuggingFace login for gated ink weights</div>
+                <div class="row-note">card t_1d315930</div>
+              </td>
+              <td><span class="badge badge-done">Done</span></td>
+              <td class="nowrap">completed</td>
+            </tr>
+            <tr class="gate-done">
+              <td class="mono">G9</td>
+              <td>
+                <div class="title-cell">Sign off second First Letters target (PHerc0483B)</div>
+                <div class="row-note">card t_8b63191d</div>
+              </td>
+              <td><span class="badge badge-done">Done</span></td>
+              <td class="nowrap">completed</td>
+            </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <aside class="callout" id="awaiting-human" aria-labelledby="awaiting-h">
+          <h2 id="awaiting-h">Awaiting Human Input</h2>
+          <ol>
+            
+            <li>
+              <div class="wait-head">
+                <span class="mono">G4</span>
+                <strong>December Progress Prize form click</strong>
+                <span class="chip">t_126cada6</span>
+                <span class="nowrap">Due 2026-12-10</span>
+              </div>
+              <p class="silent">If silent: no automation (external form, no backup signer); day-5 non-response escalates to triage; a skipped month is unrecoverable revenue</p>
+              <p class="muted">Owner: click the December Progress Prize form by 2026-12-10 (kit ready 2026-12-06). Checklist: docs/vesuvius/kits/2026-12/G4-FILING-CHECKLIST.md. Card t_126cada6.</p>
+            </li>
+            <li>
+              <div class="wait-head">
+                <span class="mono">A7</span>
+                <strong>December Progress Prize form click (Owner)</strong>
+                <span class="chip">t_126cada6</span>
+                <span class="nowrap">Due 2026-12-10</span>
+              </div>
+              
+              <p class="muted">Action still waiting on a human (not a gate).</p>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

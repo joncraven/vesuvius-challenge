@@ -1,0 +1,76 @@
+{
+  "scroll": "PHerc0826",
+  "volume_id": "20250821151701",
+  "volume_prefix": "PHerc0826/volumes/20250821151701-9.362um-1.2m-113keV-masked.zarr/5",
+  "volume_shape": [
+    529,
+    256,
+    256
+  ],
+  "volume_chunks": [
+    128,
+    128,
+    128
+  ],
+  "volume_plan": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "volume_chunk_bytes": 2097152,
+  "lasagna_prefix": "PHerc0826/representations/predictions/lasagna/20250821151701-lasagna-20260419180421/PHerc0826_cos.ome.zarr/1",
+  "lasagna_shape": [
+    8460,
+    4085,
+    4085
+  ],
+  "lasagna_chunks": [
+    32,
+    32,
+    32
+  ],
+  "lasagna_plan": [
+    [
+      3,
+      62,
+      62
+    ],
+    [
+      3,
+      62,
+      63
+    ],
+    [
+      3,
+      63,
+      62
+    ],
+    [
+      3,
+      63,
+      63
+    ]
+  ],
+  "lasagna_chunk_bytes": 28481,
+  "top_prefixes": [
+    "PHerc0826/photos/",
+    "PHerc0826/representations/",
+    "PHerc0826/volumes/"
+  ],
+  "bytes_fetched": 2130730,
+  "voxel_scale": [
+    32.0,
+    32.0,
+    32.0
+  ],
+  "sample_pixel_size_um": 9.362,
+  "local_source_volumes": false,
+  "toy_url": "https://scrollprize.org/get_started",
+  "fl_workflow_url": "https://scrollprize.substack.com/p/from-ct-scan-to-ancient-text-a-first",
+  "notes": [
+    "S3 range reads only; no local source volume downloaded.",
+    "C3 ink inference and vc_render_tifxyz flatten are not in this probe."
+  ]
+}

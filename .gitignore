@@ -1,0 +1,17 @@
+.venv/
+.venv-vesuvius/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.swp
+campaign/_data/c3/
+campaign/_data/fl2/
