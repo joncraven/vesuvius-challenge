@@ -160,8 +160,8 @@
 
 <header>
   <h1>Reading a 2,000-Year-Old Scroll Without Downloading a Single Terabyte</h1>
-  <p class="subtitle">Vesuvius Challenge — December 2026 Progress Prize · judge summary · prepared 2026-12-08 · layout updated 2026-12-09</p>
-  <p style="margin-top:.8rem"><span class="status">KIT READY</span> — evidence staged and independently re-verified 2026-12-08; Owner form click pending.</p>
+  <p class="subtitle">Internal evidence pack — <strong>not a Progress Prize filing as written</strong> · prepared 2026-12-08 · HOLD 2026-12-09 (t_3567c7ce)</p>
+  <p style="margin-top:.8rem"><span class="status">HOLD</span> — do not file as Progress. Independent verification without our code was the organizers' own tutorials; that is not a contribution.</p>
 </header>
 
 <div class="tldr" id="tldr">
@@ -223,7 +223,7 @@
       <dt>S3 / anonymous access</dt>
       <dd>Amazon S3 is the cloud storage service hosting the open data. "Anonymous" means no account, API key, or password — exactly what any visitor gets in a web browser.</dd>
       <dt>Progress Prize</dt>
-      <dd>The Challenge's recurring monthly prize for demonstrable progress; this kit is our December 2026 entry, judged by the Challenge organizers.</dd>
+      <dd>The Challenge's recurring monthly prize for original open-source work that helps read the scrolls. This pack is <em>not</em> a December 2026 entry as written — see §4.3 and the HOLD on the form click.</dd>
       <dt>First Letters</dt>
       <dd>The Challenge's current headline prize for the first verifiable readable passages (legible letters) from previously unread scrolls — the milestone our roadmap is aimed at.</dd>
       <dt>recto / verso</dt>
@@ -240,7 +240,7 @@
 <details class="fold" id="done" open>
   <summary>2. What was done</summary>
 
-  <p>Three things are filed for this prize month, each stated at exactly the strength of its evidence:</p>
+  <p>Two things in this pack are ours (2.1 and 2.3). Item 2.2 is the Challenge's public onboarding — <strong>context, not a prize item</strong>. This pack is <strong>not</strong> a December Progress Prize filing as written (see §4.3).</p>
 
   <h3>2.1 A reproduced, zero-download data path on PHerc0826</h3>
   <p>An automated harness (a Python program in this repository, <code>vesuvius/p0.py</code>, run as <code>python -m vesuvius.p0</code>) does the following, end to end, in seconds:</p>
@@ -252,8 +252,8 @@
   </ol>
   <p>The point for a judge: this demonstrates that productive work on a tens-of-terabytes scroll scan — locating data, opening its structure, and pulling actual scientific content — is possible at megabyte scale, with no credentials, using only the open public data. This is the foundation every later step of our pipeline runs on.</p>
 
-  <h3>2.2 The official in-browser workflow, verified live and documented</h3>
-  <p>We document (with links, verified working on 2026-12-06 and 2026-12-08) the Challenge's own hands-on path where anyone — including a judge — can <em>see and touch the actual workflow with their own eyes</em> in a web browser, no install required: the official onboarding exercise <a href="https://scrollprize.org/get_started">scrollprize.org/get_started</a> (label ink, then trace and flatten a sheet of the scroll PHerc. Paris 4) and the deeper ink tutorial <a href="https://scrollprize.org/tutorial5">scrollprize.org/tutorial5</a>. Our pipeline mirrors the published First Letters workflow described in the organizers' write-up: <a href="https://scrollprize.substack.com/p/from-ct-scan-to-ancient-text-a-first">"From CT scan to ancient text: a First Letters workflow"</a>. This filed item is documentation of a verified public path, not a local tool of ours, and we label it as such.</p>
+  <h3>2.2 Context only — the organizers' own in-browser onboarding (not a prize item)</h3>
+  <p>The Challenge already publishes a hands-on path: <a href="https://scrollprize.org/get_started">scrollprize.org/get_started</a> and <a href="https://scrollprize.org/tutorial5">scrollprize.org/tutorial5</a>, plus the First Letters write-up <a href="https://scrollprize.substack.com/p/from-ct-scan-to-ancient-text-a-first">"From CT scan to ancient text: a First Letters workflow"</a>. We link those so a reader can feel the official workflow. Linking them is <strong>not a contribution</strong>: the organizers wrote those pages; confirming they still load does not verify anything we built.</p>
 
   <h3>2.3 The pipeline spine and governance machinery</h3>
   <p>A committed code spine (six Python modules, ~1,570 lines, plus a 41-test live regression suite) and the governance documents that keep us honest: a 13-gate risk register and an agent communications protocol. The parts relevant to judging:</p>
@@ -293,7 +293,7 @@
   <p><code>VESUVIUS_LIVE=1 … pytest tests -q -k vesuvius</code> runs 38 offline logic tests plus 3 opt-in tests that hit the live public bucket (including one that re-executes the probe on PHerc0826 itself): <span class="ok">41 passed, 1 skipped</span> on 2026-12-06 and again on 2026-12-08. The commands are in Section&nbsp;4.</p>
 
   <h3>3.4 Screenshots / images</h3>
-  <p>By design this kit contains <strong>no screenshots or images</strong>: its claims are byte counts and reproducible commands, and the "see a flattened scroll work with your own eyes" experience is the official in-browser exercise at <a href="https://scrollprize.org/get_started">scrollprize.org/get_started</a> (Section&nbsp;2.2), which we link rather than imitate with a picture. We prefer a link you can click and a number you can re-measure to a screenshot you have to take on faith.</p>
+  <p>By design this pack contains <strong>no screenshots or images</strong>: its claims are byte counts and reproducible commands. The official in-browser exercise at <a href="https://scrollprize.org/get_started">scrollprize.org/get_started</a> is context (Section&nbsp;2.2), not evidence that we built anything.</p>
   <p class="back"><a href="#contents">Contents</a> · <a href="#top">Top</a></p>
 </details>
 
@@ -326,9 +326,7 @@ VESUVIUS_LIVE=1 .venv-vesuvius/bin/python -m pytest tests -q -k vesuvius</code><
   <code>"local_source_volumes": false</code>.</p>
 
   <h3>4.3 If you do not have our code</h3>
-  <p>Two ways to verify independently:
-  (a) open <a href="https://scrollprize.org/get_started">scrollprize.org/get_started</a> and <a href="https://scrollprize.org/tutorial5">scrollprize.org/tutorial5</a> to confirm the public workflow our kit documents is live and works as described; and
-  (b) confirm the data locations named in the evidence JSON exist in the Challenge's public bucket in any browser, e.g. the bucket root <a href="https://vesuvius-challenge-open-data.s3.amazonaws.com/?list-type=2&amp;delimiter=/&amp;prefix=PHerc0826/volumes/">PHerc0826/volumes/</a> — the exact volume folder the probe opened (<code>20250821151701-9.362um-1.2m-113keV-masked.zarr</code>) is listed there, anonymously.</p>
+  <p><strong>You cannot reproduce this pack without the code.</strong> Opening <a href="https://scrollprize.org/get_started">scrollprize.org/get_started</a> or <a href="https://scrollprize.org/tutorial5">scrollprize.org/tutorial5</a> only confirms the Challenge's own onboarding is live — the organizers already know that; it is not independent verification of our work. Listing the public prefix <a href="https://vesuvius-challenge-open-data.s3.amazonaws.com/?list-type=2&amp;delimiter=/&amp;prefix=PHerc0826/volumes/">PHerc0826/volumes/</a> only shows the data exists, which is also not our contribution. To verify 2.1, get pull access to <a href="https://github.com/joncraven/vesuvius-challenge"><code>github.com/joncraven/vesuvius-challenge</code></a> (or wait until it is public) and run 4.1. Until a judge can run <em>our</em> commands, this pack is not a Progress Prize submission.</p>
   <p class="back"><a href="#contents">Contents</a> · <a href="#top">Top</a></p>
 </details>
 
@@ -336,7 +334,7 @@ VESUVIUS_LIVE=1 .venv-vesuvius/bin/python -m pytest tests -q -k vesuvius</code><
   <summary>5. Getting started / usage</summary>
   <ul>
     <li><strong>Run the probe:</strong> <code>python -m vesuvius.p0</code> (add <code>--json</code> for the machine-readable report; without it you get a 5-line human summary that includes the official toy URL).</li>
-    <li><strong>Feel the workflow without installing anything:</strong> open <a href="https://scrollprize.org/get_started">scrollprize.org/get_started</a> — the Challenge's official in-browser exercise (label ink, then trace and flatten a sheet of a real scroll). This is the fastest way to understand what the whole pipeline is <em>for</em>.</li>
+    <li><strong>Context (not ours):</strong> <a href="https://scrollprize.org/get_started">scrollprize.org/get_started</a> is the Challenge's official in-browser exercise. It is the fastest way to understand what the whole pipeline is <em>for</em>. It does not verify this pack.</li>
     <li><strong>Configuration:</strong> none. No keys or environment variables are needed for the probe. The one environment variable in the flow, <code>VESUVIUS_LIVE=1</code>, merely opts tests in to hitting the live public bucket; the offline tests run without it.</li>
     <li><strong>Suggested reading order:</strong> this summary → the kit <a href="README.md"><code>README.md</code></a> → run the Section&nbsp;4 probe command → the full write-up <a href="../../p0-repro-report.md"><code>docs/vesuvius/p0-repro-report.md</code></a> → the <a href="G4-FILING-CHECKLIST.md">filing checklist</a> to see exactly what is submitted and by whom.</li>
     <li><strong>Extending (for engineers):</strong> swap in a trained detector at <code>vesuvius.screening.score_patch</code>; gate candidates through <code>vesuvius.validation.validate_candidate</code>; package results with <code>vesuvius.evidence.build_first_letters_kit</code> (embargo enforced at write time).</li>
@@ -354,7 +352,7 @@ VESUVIUS_LIVE=1 .venv-vesuvius/bin/python -m pytest tests -q -k vesuvius</code><
     <tr><td>Full-resolution scan never downloaded</td><td>Deliberate: range reads only, honoring our own 500&nbsp;GB scratch-disk cap. A judge expecting full-resolution readable output from <em>this</em> kit should visit the browser toy instead (Section&nbsp;5).</td><td>nothing — by design</td></tr>
     <tr><td>Share repository is private</td><td>Code is at <a href="https://github.com/joncraven/vesuvius-challenge"><code>github.com/joncraven/vesuvius-challenge</code></a> (Vesuvius-only). Pull access can be granted to judges without exposing unrelated private work. Claims are still backed by pasted evidence and public-URL verification for anyone not invited.</td><td>uninvited public code inspection</td></tr>
     <tr><td>No screenshots in the kit</td><td>Stated openly in Section&nbsp;3.4: byte counts and a live clickable URL, not pictures.</td><td>nothing</td></tr>
-    <tr><td>Filing itself pending</td><td>As of 2026-12-08 the kit is READY, not yet FILED: the one-screen submission-form click by the (single, designated) owner is scheduled within the December window (target 12-10, hard close 12-15).</td><td>nothing in this summary</td></tr>
+    <tr><td>Not a Progress Prize filing</td><td>HOLD 2026-12-09 (t_3567c7ce): as written, independent verification without our code was the organizers' own tutorials. Progress Prizes are for original open-source work that helps read the scrolls, not for documenting pages the judges already run. Do not submit this pack until a judge can clone and run our code (or a villa PR) without substituting official onboarding.</td><td>December form click</td></tr>
   </table>
   <p class="back"><a href="#contents">Contents</a> · <a href="#top">Top</a></p>
 </details>

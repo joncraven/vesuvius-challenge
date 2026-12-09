@@ -1,6 +1,6 @@
 {
  "meta": {
-  "title": "Vesuvius Content \u2014 Action Items & Gate Register",
+  "title": "Vesuvius Content — Action Items & Gate Register",
   "source": {
    "document": "docs/vesuvius/action-plan-t_c29f70c4-2026-11-27.html",
    "document_path": "/path/to/vesuvius-challenge/.worktrees/t_18bc8fb5/docs/vesuvius/action-plan-t_c29f70c4-2026-11-27.html",
@@ -27,10 +27,10 @@
     "done",
     "awaiting-human"
    ],
-   "note": "Status reflects the action plan plus 2026-12-04 Owner gate decisions, the 2026-12-06 campaign resume on t_fbe0b0fe, and FL2 second target PHerc0483B on t_1de19f9d. P0 C1 (S3 range-read) and C3 (flatten tifxyz + ink render on released weights) are DONE 2026-12-07 (t_f3702c38) \u2014 schedule P0 exit achieved from S3 ranges only, zero local source volumes. December Progress kit P1a is in flight on existing C1 scope. FL2 eligibility+inventory landed (A8); 0483B flatten reuses A6. 'in-flight' = active kanban card, not finished. 'blocked' = unmet precondition. 'done' = closed. 'awaiting-human' = Owner must still act.",
+   "note": "Status reflects the action plan plus 2026-12-04 Owner gate decisions, the 2026-12-06 campaign resume on t_fbe0b0fe, and FL2 second target PHerc0483B on t_1de19f9d. P0 C1 (S3 range-read) and C3 (flatten tifxyz + ink render on released weights) are DONE 2026-12-07 (t_f3702c38) — schedule P0 exit achieved from S3 ranges only, zero local source volumes. December Progress kit P1a is in flight on existing C1 scope. FL2 eligibility+inventory landed (A8); 0483B flatten reuses A6. 'in-flight' = active kanban card, not finished. 'blocked' = unmet precondition. 'done' = closed. 'awaiting-human' = Owner must still act. t_3567c7ce 2026-12-09: December Progress kit P1a/G4 HOLD — does not qualify as written (independent verification is the organizers' tutorials).",
    "reconciled_at": "2026-12-07",
    "reconciled_by": "spark on t_f3702c38",
-   "reconciled_note": "FL2 second prize target PHerc0483B (volume 20251124083638, 8.64 \u00b5m) confirmed FL-eligible (17-volume set, not Grand Prize). S3 range-read inventory: CT OME-Zarr v2 + m7 surface prediction, 0 meshes, no lasagna. Note: docs/vesuvius/fl2-target-pherc0483b.md. G5/P0 remains PHerc0826. t_d34955ae 2026-12-06: staffed the second-prize-target lane \u2014 G9 Owner sign-off gate t_8b63191d (awaiting human, default proceed, due 2026-12-12) + A9/H7 + P1b opened; FL2 recon t_1de19f9d (grok) landed A8. Primary target, G5, and the December Progress filing unchanged. t_f3702c38 2026-12-07: A6/P0 C3 DONE \u2014 flattened tifxyz + ink render committed from S3 ranges, schedule P0 exit achieved (P0 window closed 3 days early). Active items now only A7 (Dec form click) + A9 (FL2 sign-off)."
+   "reconciled_note": "FL2 second prize target PHerc0483B (volume 20251124083638, 8.64 µm) confirmed FL-eligible (17-volume set, not Grand Prize). S3 range-read inventory: CT OME-Zarr v2 + m7 surface prediction, 0 meshes, no lasagna. Note: docs/vesuvius/fl2-target-pherc0483b.md. G5/P0 remains PHerc0826. t_d34955ae 2026-12-06: staffed the second-prize-target lane — G9 Owner sign-off gate t_8b63191d (awaiting human, default proceed, due 2026-12-12) + A9/H7 + P1b opened; FL2 recon t_1de19f9d (grok) landed A8. Primary target, G5, and the December Progress filing unchanged. t_f3702c38 2026-12-07: A6/P0 C3 DONE — flattened tifxyz + ink render committed from S3 ranges, schedule P0 exit achieved (P0 window closed 3 days early). Active items now only A7 (Dec form click) + A9 (FL2 sign-off)."
   }
  },
  "gates": [
@@ -42,9 +42,9 @@
    "due": "2026-11-27",
    "owner": "Owner (human)",
    "status": "awaiting-human",
-   "decision_2026_12_04": "GREENLIT \u2014 unlimited compute (subject to system availability only); HITL OK",
+   "decision_2026_12_04": "GREENLIT — unlimited compute (subject to system availability only); HITL OK",
    "gate_dependencies": [],
-   "criticality": "highest \u2014 a G1 'NO' is the only thing that stops the December filing; critical path"
+   "criticality": "highest — a G1 'NO' is the only thing that stops the December filing; critical path"
   },
   {
    "id": "G2",
@@ -54,7 +54,7 @@
    "due": "2026-11-25",
    "owner": "Owner (human)",
    "status": "done",
-   "decision_2026_12_04": "DONE \u2014 Discord joined; prizes terms + data_policy read (Owner on t_a489837d 2026-12-04: 'G2 done ... I have read all that ... I am good to go on pursuing these prizes')",
+   "decision_2026_12_04": "DONE — Discord joined; prizes terms + data_policy read (Owner on t_a489837d 2026-12-04: 'G2 done ... I have read all that ... I am good to go on pursuing these prizes')",
    "gate_dependencies": [],
    "kanban_card": "t_a489837d"
   },
@@ -66,7 +66,7 @@
    "due": "2026-11-27",
    "owner": "Owner (human)",
    "status": "done",
-   "decision_2026_12_04": "SOLE-OWNER \u2014 form owner Jonathan Craven; no backup (Owner comment on t_4ababf11 2026-12-04; may revisit)",
+   "decision_2026_12_04": "SOLE-OWNER — form owner Jonathan Craven; no backup (Owner comment on t_4ababf11 2026-12-04; may revisit)",
    "gate_dependencies": [],
    "kanban_card": "t_4ababf11",
    "form_owner": "Jonathan Craven",
@@ -75,17 +75,18 @@
   },
   {
    "id": "G4",
-   "title": "December Progress Prize form click",
-   "ask": "Owner: click the December Progress Prize submission form (\u226415 min) using docs/vesuvius/kits/2026-12/G4-FILING-CHECKLIST.md, then comment FILED on t_126cada6",
-   "if_silent_default": "no automation (external form, no backup signer); day-5 non-response escalates to triage; a skipped month is unrecoverable revenue",
+   "title": "December Progress Prize form click (HOLD)",
+   "ask": "HOLD — do not click the December Progress form for this kit. Independent verification without our code (kits/2026-12/summary.html#reproduce) is the organizers' own get_started and tutorial5 pages; that is not a contribution. Recast around an original public artifact (a judge can clone and run, or a villa PR) before any Progress filing. Comment HOLD on t_3567c7ce.",
+   "if_silent_default": "HOLD — do not file. Skipping a month is better than submitting the Challenge's own tutorials as our work.",
    "due": "2026-12-10",
    "owner": "Owner (Jonathan Craven, sole)",
    "status": "awaiting-human",
    "gate_dependencies": [],
    "kanban_card": "t_126cada6",
-   "criticality": "revenue-critical; opened 2026-12-06 by P1a KIT READY",
+   "criticality": "do-not-file; opened 2026-12-06 as KIT READY; recast HOLD 2026-12-09 t_3567c7ce",
    "opened_at": "2026-12-06",
-   "kit_path": "/path/to/vesuvius-challenge/docs/vesuvius/kits/2026-12"
+   "kit_path": "/path/to/vesuvius-challenge/docs/vesuvius/kits/2026-12",
+   "decision_2026_12_09": "HOLD — kit as written does not meet Progress Prize bar (original contribution + independently reproducible without substituting official pages)."
   },
   {
    "id": "G5",
@@ -95,19 +96,19 @@
    "due": "2026-11-27",
    "owner": "Owner (human)",
    "status": "done",
-   "decision_2026_12_04": "REQUALIFIED 2026-12-04 \u2014 keep PHerc0826 (scan 20250821151701). Original Nov-2026 criteria still hold.",
+   "decision_2026_12_04": "REQUALIFIED 2026-12-04 — keep PHerc0826 (scan 20250821151701). Original Nov-2026 criteria still hold.",
    "gate_dependencies": [],
    "kanban_card": "t_b872ea3d",
-   "owner_instruction_2026_12_04": "ok for auto-default PHerc0826 \u2014 needs requalification as of the new (re-baselined) starting date. Dashboard 2026-12-04: not a human volume pick; re-verify whether original selection criteria are still valid today.",
+   "owner_instruction_2026_12_04": "ok for auto-default PHerc0826 — needs requalification as of the new (re-baselined) starting date. Dashboard 2026-12-04: not a human volume pick; re-verify whether original selection criteria are still valid today.",
    "volume": "PHerc0826",
    "volume_scan": "20250821151701",
    "requalified_at": "2026-12-04",
    "requalify_notes": [
     "Original criterion (prize-gate-register.md / prize-execution-approach.md, 2026-11-24): PHerc0826 is the published end-to-end First Letters workflow writeup = P0 roadmap (tutorial volume, S3 range-read flatten + ink render).",
     "Live 2026-12-04 https://scrollprize.org/prizes: PHerc0826 still on 2027 Grand Prize eligible set (13 volumes) and First Letters eligible set (17 volumes), volume id 20250821151701. FL still $50k/scroll, max 5 more, deadline 2027-06-25.",
-    "Live 2026-12-04 https://scrollprize.org/data_browser/PHerc0826: prize-eligible, scanned, 9.362 \u00b5m, 1 volume 20250821151701, 1 surface prediction, CC BY-NC 4.0, public S3 prefix s3://vesuvius-challenge-open-data/PHerc0826/ (ListObjects 200, objects present).",
+    "Live 2026-12-04 https://scrollprize.org/data_browser/PHerc0826: prize-eligible, scanned, 9.362 µm, 1 volume 20250821151701, 1 surface prediction, CC BY-NC 4.0, public S3 prefix s3://vesuvius-challenge-open-data/PHerc0826/ (ListObjects 200, objects present).",
     "Official FL start-here still https://scrollprize.substack.com/p/from-ct-scan-to-ancient-text-a-first (linked from prizes). Get Started toy path still live.",
-    "Winners page: Nov 2026 FL prizes were PHerc. 846A, 846B, 211 \u2014 not 0826. A Progress writeup ran the FL workflow on PHerc. 0826 (Lutfiya Miller / Chris M\u00fcller) which is exactly the published-roadmap reason it was chosen; 0826 is still unread for FL.",
+    "Winners page: Nov 2026 FL prizes were PHerc. 846A, 846B, 211 — not 0826. A Progress writeup ran the FL workflow on PHerc. 0826 (Lutfiya Miller / Chris Müller) which is exactly the published-roadmap reason it was chosen; 0826 is still unread for FL.",
     "Eligible set grew (e.g. PHerc0268, PHerc0483B) but that does not displace 0826 as the P0 reproduce volume. Do not change Phase-0 volume."
    ]
   },
@@ -119,7 +120,7 @@
    "due": "2026-11-27",
    "owner": "Owner (human)",
    "status": "done",
-   "decision_2026_12_04": "OK 500 GB \u2014 advise if this becomes an issue",
+   "decision_2026_12_04": "OK 500 GB — advise if this becomes an issue",
    "gate_dependencies": []
   },
   {
@@ -130,7 +131,7 @@
    "due": "2026-11-27",
    "owner": "Owner (human)",
    "status": "done",
-   "decision_2026_12_04": "SIGN-OFF 2026-12-04 \u2014 respect Vesuvius Challenge embargo; CC-BY-NC reuse only as licensed; instruct all agents to follow both strictly (Owner comment on t_aeb17105)",
+   "decision_2026_12_04": "SIGN-OFF 2026-12-04 — respect Vesuvius Challenge embargo; CC-BY-NC reuse only as licensed; instruct all agents to follow both strictly (Owner comment on t_aeb17105)",
    "gate_dependencies": [],
    "kanban_card": "t_aeb17105",
    "decision": "sign-off",
@@ -168,7 +169,7 @@
    "alternate_target": "PHerc0268 (scan 20251110183117)",
    "opened_at": "2026-12-06",
    "criticality": "parallel revenue tap; does NOT change G5 (PHerc0826 stays Phase-0/primary) and does NOT touch the December Progress filing (G4)",
-   "decision_2026_12_07": "APPROVED 2026-12-07 \u2014 Owner 'let's go' on card t_8b63191d locks PHerc0483B (scan 20251124083638) as the second First Letters target, in parallel with PHerc0826. Fallback PHerc0268 stands down unless 0483B is displaced.",
+   "decision_2026_12_07": "APPROVED 2026-12-07 — Owner 'let's go' on card t_8b63191d locks PHerc0483B (scan 20251124083638) as the second First Letters target, in parallel with PHerc0826. Fallback PHerc0268 stands down unless 0483B is displaced.",
    "decided_at": "2026-12-07",
    "due": "2026-12-12 (closed early 2026-12-07)"
   }
@@ -202,7 +203,7 @@
     "t_b872ea3d",
     "t_aeb17105"
    ],
-   "note": "Closed 2026-12-05 (t_fbe0b0fe): all gate_dependencies (G1,G3,G7) resolved 2026-12-04 \u2014 G1 GREENLIT, G3 sole-owner Jonathan Craven, G7 SIGN-OFF. Digest memo delivered; no remaining human decision."
+   "note": "Closed 2026-12-05 (t_fbe0b0fe): all gate_dependencies (G1,G3,G7) resolved 2026-12-04 — G1 GREENLIT, G3 sole-owner Jonathan Craven, G7 SIGN-OFF. Digest memo delivered; no remaining human decision."
   },
   {
    "id": "A2",
@@ -211,7 +212,7 @@
    "owner": "macpro",
    "due": "2026-11-29",
    "status": "done",
-   "description": "Create one implementation card: merge 1946a7f into main AND cherry-pick/merge the five docs/vesuvius/ strategy docs from wt/t_c29f70c4 in the same pass, applying two known fixes on landing: (1) schedule doc's '15 pre-req items' -> 14 (footnoted in master doc; fix at source on main); (2) revalidate .venv-vesuvius (py3.11, numpy+tifffile+pytest+ruff) on main, get 'pytest vesuvius' green (37 tests incl. live-bucket smoke), then push main to origin (the t_5f420c86 sync process applies \u2014 GitHub must not lag again). Gate-independent: proceeds while the Owner cluster is open; removes the bus-factor risk of the strategy living on a worktree branch.",
+   "description": "Create one implementation card: merge 1946a7f into main AND cherry-pick/merge the five docs/vesuvius/ strategy docs from wt/t_c29f70c4 in the same pass, applying two known fixes on landing: (1) schedule doc's '15 pre-req items' -> 14 (footnoted in master doc; fix at source on main); (2) revalidate .venv-vesuvius (py3.11, numpy+tifffile+pytest+ruff) on main, get 'pytest vesuvius' green (37 tests incl. live-bucket smoke), then push main to origin (the t_5f420c86 sync process applies — GitHub must not lag again). Gate-independent: proceeds while the Owner cluster is open; removes the bus-factor risk of the strategy living on a worktree branch.",
    "gate_dependencies": [],
    "note": "Done 2026-12-04 (t_d2dfecf2): merged 1946a7f (f7db635) + docs/vesuvius/ five strategy docs from wt/t_c29f70c4 23af29e (b744e8d) onto main; schedule doc 15->14 pre-req fix landed (2090934); .venv-vesuvius revalidated (py3.11.14, numpy/tifffile/pytest/ruff); pytest vesuvius green: 37 passed incl. live-bucket smoke (VESUVIUS_LIVE=1).",
    "kanban_card": "t_d2dfecf2"
@@ -227,7 +228,7 @@
    "gate_dependencies": [
     "G1"
    ],
-   "note": "Started 2026-12-04 (t_8e4cc300) from main after F1. C1 S3 range-read path reproduced on PHerc0826 scan 20250821151701 (~2.13 MiB, zero local source volumes). Toy path documented (scrollprize.org/get_started). Remaining P0 exit: tifxyz flatten + ink render (C3). G8 CLOSED 2026-12-06: HF login verified (TenaciousWii); C3 ink lane unblocked on HF. Scratch << G6 500 GB. Report: docs/vesuvius/p0-repro-report.md. CLOSED 2026-12-05 (t_fbe0b0fe): P0 card t_8e4cc300 is done on the board \u2014 C1 S3 range-read reproduced on PHerc0826; P0 exit achieved. Reconciled with Kanban.",
+   "note": "Started 2026-12-04 (t_8e4cc300) from main after F1. C1 S3 range-read path reproduced on PHerc0826 scan 20250821151701 (~2.13 MiB, zero local source volumes). Toy path documented (scrollprize.org/get_started). Remaining P0 exit: tifxyz flatten + ink render (C3). G8 CLOSED 2026-12-06: HF login verified (TenaciousWii); C3 ink lane unblocked on HF. Scratch << G6 500 GB. Report: docs/vesuvius/p0-repro-report.md. CLOSED 2026-12-05 (t_fbe0b0fe): P0 card t_8e4cc300 is done on the board — C1 S3 range-read reproduced on PHerc0826; P0 exit achieved. Reconciled with Kanban.",
    "kanban_card": "t_8e4cc300"
   },
   {
@@ -293,7 +294,7 @@
     "G1"
    ],
    "maps_to_action": "A3",
-   "note": "In flight 2026-12-04 (t_8e4cc300): F1 unblocked; C1 S3 probe green (41 pytest incl. live). Full P0 exit (tifxyz + ink render) still open \u2014 C3 / HF / vc_render_tifxyz. See docs/vesuvius/p0-repro-report.md. CLOSED 2026-12-05 (t_fbe0b0fe): t_8e4cc300 is done on the board. P0 reproduce verified. No active work.",
+   "note": "In flight 2026-12-04 (t_8e4cc300): F1 unblocked; C1 S3 probe green (41 pytest incl. live). Full P0 exit (tifxyz + ink render) still open — C3 / HF / vc_render_tifxyz. See docs/vesuvius/p0-repro-report.md. CLOSED 2026-12-05 (t_fbe0b0fe): t_8e4cc300 is done on the board. P0 reproduce verified. No active work.",
    "kanban_card": "t_8e4cc300"
   },
   {
@@ -321,16 +322,16 @@
    "gate_dependencies": [],
    "kanban_card": "t_126cada6",
    "kit_path": "/path/to/vesuvius-challenge/docs/vesuvius/kits/2026-12",
-   "note": "DONE 2026-12-06 (t_126cada6): KIT READY at docs/vesuvius/kits/2026-12/ \u2014 kit README, live probe evidence (2,130,730 B fetched, zero local volumes, re-run 2026-12-06), G4-FILING-CHECKLIST.md for the Owner. 41 live vesuvius tests green on main. G4 December form click remains awaiting-human (A7/H6)."
+   "note": "DONE 2026-12-06 (t_126cada6): KIT READY at docs/vesuvius/kits/2026-12/ — kit README, live probe evidence (2,130,730 B fetched, zero local volumes, re-run 2026-12-06), G4-FILING-CHECKLIST.md for the Owner. 41 live vesuvius tests green on main. G4 December form click remains awaiting-human (A7/H6). SUPERSEDED 2026-12-09 t_3567c7ce: staged kit is not Progress-qualifying as written; G4 HOLD."
   },
   {
    "id": "A7",
    "label": "G4 Dec",
-   "title": "December Progress Prize form click (Owner)",
+   "title": "HOLD December Progress Prize form click",
    "owner": "Owner (Jonathan Craven, sole)",
    "due": "2026-12-10",
    "status": "awaiting-human",
-   "description": "KIT READY 2026-12-06: click the December Progress Prize submission form within the first 10 days of December (hard window through 2026-12-15). One-screen checklist: docs/vesuvius/kits/2026-12/G4-FILING-CHECKLIST.md; evidence: docs/vesuvius/kits/2026-12/probe-evidence-2026-12-06.json. A skipped month is unrecoverable revenue. No backup signer (G3), so day-5 non-response escalates to triage.",
+   "description": "HOLD — do not click the December Progress form for this kit. Independent verification without our code (kits/2026-12/summary.html#reproduce) is the organizers' own get_started and tutorial5 pages; that is not a contribution. Recast around an original public artifact (a judge can clone and run, or a villa PR) before any Progress filing. Comment HOLD on t_3567c7ce.",
    "gate_dependencies": [
     "G4"
    ],
@@ -346,7 +347,7 @@
    "description": "Schedule P0 exit left open by t_8e4cc300: one flattened tifxyz + one ink render from S3 ranges on released weights. Install vc_render_tifxyz on spark. Do not bulk-download level 0.",
    "gate_dependencies": [],
    "kanban_card": "t_f3702c38",
-   "note": "DONE 2026-12-07 (t_f3702c38): schedule P0 exit achieved on spark (Apple M2 Ultra, MPS). vc_render_tifxyz + flatboi + vc_grow_seg_from_seed installed from ScrollPrize/villa stable VC3D-f7756c7 macOS build; vc_reader built from source (blosc/c-blosc2 vendored under ~/tools/native). Pipeline: S3 range-read seed hunt (surface-pred L5 \u2229 CT L5 occupancy; naive surface-only seed hit a masked-zero CT hole and rendered black) -> GrowPatch seed (2944 7680 160) rng-seed 42 -> crop 42x41 -> flatboi 200 (OMP_NUM_THREADS=1 macOS OpenBLAS race) -> flatten.tifxyz -> vc_render_tifxyz 28 slices 28x840x820 streaming CT from S3 https URL -> infer hybrid_3d2d-seed42 step-075000 on MPS, direction both. Artifacts committed under vesuvius/_data/c3/ (pherc0826-p01-*): flattened tifxyz + ink renders + surface zarr + run.json ledger. ~0.27 GB streamed total, zero local source volumes (G6). Honest negative: no legible letters in this 0.6 cm2 patch (C4 top score 0.560 below C5 bar; vision-judged texture). Report: docs/vesuvius/p0-c3-report.md. Closes the P0 exit left open by t_8e4cc300."
+   "note": "DONE 2026-12-07 (t_f3702c38): schedule P0 exit achieved on spark (Apple M2 Ultra, MPS). vc_render_tifxyz + flatboi + vc_grow_seg_from_seed installed from ScrollPrize/villa stable VC3D-f7756c7 macOS build; vc_reader built from source (blosc/c-blosc2 vendored under ~/tools/native). Pipeline: S3 range-read seed hunt (surface-pred L5 ∩ CT L5 occupancy; naive surface-only seed hit a masked-zero CT hole and rendered black) -> GrowPatch seed (2944 7680 160) rng-seed 42 -> crop 42x41 -> flatboi 200 (OMP_NUM_THREADS=1 macOS OpenBLAS race) -> flatten.tifxyz -> vc_render_tifxyz 28 slices 28x840x820 streaming CT from S3 https URL -> infer hybrid_3d2d-seed42 step-075000 on MPS, direction both. Artifacts committed under vesuvius/_data/c3/ (pherc0826-p01-*): flattened tifxyz + ink renders + surface zarr + run.json ledger. ~0.27 GB streamed total, zero local source volumes (G6). Honest negative: no legible letters in this 0.6 cm2 patch (C4 top score 0.560 below C5 bar; vision-judged texture). Report: docs/vesuvius/p0-c3-report.md. Closes the P0 exit left open by t_8e4cc300."
   },
   {
    "id": "A8",
@@ -355,7 +356,7 @@
    "owner": "grok",
    "due": "2026-12-06",
    "status": "done",
-   "description": "Confirm First Letters eligibility and rules for PHerc0483B; inventory CT + surface prediction + meshes via S3 range reads only (G6, no bulk level-0); state A6 pipeline reuse and 8.64 vs 9.362 \u00b5m weight notes; G7 embargo + CC-BY-NC. Do not change G5/P0 PHerc0826. Fallback PHerc0268 if 0483B recon fails.",
+   "description": "Confirm First Letters eligibility and rules for PHerc0483B; inventory CT + surface prediction + meshes via S3 range reads only (G6, no bulk level-0); state A6 pipeline reuse and 8.64 vs 9.362 µm weight notes; G7 embargo + CC-BY-NC. Do not change G5/P0 PHerc0826. Fallback PHerc0268 if 0483B recon fails.",
    "gate_dependencies": [
     "G7",
     "G6"
@@ -367,7 +368,7 @@
    "resolution_um": 8.64,
    "license": "CC BY-NC 4.0",
    "s3_prefix": "s3://vesuvius-challenge-open-data/PHerc0483B/",
-   "note": "DONE 2026-12-06 (t_1de19f9d): live prizes page lists PHerc0483B \u2014 20251124083638 on the FL 17-volume set (not Grand Prize). Data browser prize-eligible, 8.64 \u00b5m, 1 volume, 1 surface prediction, 0 segments, CC BY-NC 4.0. Range-read inventory: OME-Zarr v2 CT 20251124083638-8.640um-1.2m-116keV-masked.zarr (level 0 11880x8343x8343) + m7 L0 th0.2 surface zarr; no lasagna, no published meshes. ~2.7 MiB fetched, zero local source volumes. Flatten+ink reuses A6/t_f3702c38 once vc_render_tifxyz exists. Report: docs/vesuvius/fl2-target-pherc0483b.md."
+   "note": "DONE 2026-12-06 (t_1de19f9d): live prizes page lists PHerc0483B — 20251124083638 on the FL 17-volume set (not Grand Prize). Data browser prize-eligible, 8.64 µm, 1 volume, 1 surface prediction, 0 segments, CC BY-NC 4.0. Range-read inventory: OME-Zarr v2 CT 20251124083638-8.640um-1.2m-116keV-masked.zarr (level 0 11880x8343x8343) + m7 L0 th0.2 surface zarr; no lasagna, no published meshes. ~2.7 MiB fetched, zero local source volumes. Flatten+ink reuses A6/t_f3702c38 once vc_render_tifxyz exists. Report: docs/vesuvius/fl2-target-pherc0483b.md."
   },
   {
    "id": "A9",
@@ -390,14 +391,14 @@
    "owner": "spark",
    "due": "2026-12-08 (closed 2026-12-08)",
    "status": "done",
-   "description": "Execute the FL2 recon on PHerc0483B (prize volume 20251124083638, 8.64 \u00b5m) reusing the A6/0826 pipeline. Grow a recto segment on the m7 L0 th0.2 surface prediction, flatten with vc_render_tifxyz to a bounded tifxyz, run released-weight ink inference (8.64 \u00b5m class, ~9 \u00b5m weights), screen for 10 legible letters in 4 cm\u00b2, and file FL within 72h of a C5 pass. Range reads only (G6), embargoed (G7). Fallback PHerc0268 if recon fails. Do not change G5/P0.",
+   "description": "Execute the FL2 recon on PHerc0483B (prize volume 20251124083638, 8.64 µm) reusing the A6/0826 pipeline. Grow a recto segment on the m7 L0 th0.2 surface prediction, flatten with vc_render_tifxyz to a bounded tifxyz, run released-weight ink inference (8.64 µm class, ~9 µm weights), screen for 10 legible letters in 4 cm², and file FL within 72h of a C5 pass. Range reads only (G6), embargoed (G7). Fallback PHerc0268 if recon fails. Do not change G5/P0.",
    "gate_dependencies": [
     "G6",
     "G7",
     "G8"
    ],
    "kanban_card": "t_17b1e4ec",
-   "note": "DONE 2026-12-08 on t_17b1e4ec: recon executed end-to-end from S3 range reads (zero local source volumes). Seed (surface L5 \u2229 CT occupancy, densest 222/256 window -> fullres 3616,3680,1024) -> vc_grow_seg_from_seed 3.702 cm2 recto patch (57 gens, 0 sheet-jump edges) -> flatboi flatten tifxyz -> vc_render_tifxyz 28x2260x2240 @8.64um -> released ink_9um hybrid_3d2d on MPS, direction both. Honest negative for letters: C4 proxy top 0.78 reverse / 0.71 forward (above the 0826 first-patch negative bar 0.56) but vision review = ridge/grain texture, no letterforms; no C5 pass -> no G10 filing clock. Ink model ALIVE on 8.64um voxels (15.3%/13.9% px>0.5 fwd/rev), so fallback PHerc0268 NOT triggered. Artifacts vesuvius/_data/fl2/; report docs/vesuvius/fl2-pherc0483b-recon.md. Fan-out tracked as A11."
+   "note": "DONE 2026-12-08 on t_17b1e4ec: recon executed end-to-end from S3 range reads (zero local source volumes). Seed (surface L5 ∩ CT occupancy, densest 222/256 window -> fullres 3616,3680,1024) -> vc_grow_seg_from_seed 3.702 cm2 recto patch (57 gens, 0 sheet-jump edges) -> flatboi flatten tifxyz -> vc_render_tifxyz 28x2260x2240 @8.64um -> released ink_9um hybrid_3d2d on MPS, direction both. Honest negative for letters: C4 proxy top 0.78 reverse / 0.71 forward (above the 0826 first-patch negative bar 0.56) but vision review = ridge/grain texture, no letterforms; no C5 pass -> no G10 filing clock. Ink model ALIVE on 8.64um voxels (15.3%/13.9% px>0.5 fwd/rev), so fallback PHerc0268 NOT triggered. Artifacts vesuvius/_data/fl2/; report docs/vesuvius/fl2-pherc0483b-recon.md. Fan-out tracked as A11."
   },
   {
    "id": "A11",
@@ -423,8 +424,8 @@
    "title": "Spend envelope / spend green-light",
    "owner": "Owner (human)",
    "status": "done",
-   "resolution_2026_12_04": "RESOLVED \u2014 GREENLIT: unlimited compute (subject to system availability only), HITL OK Reconciled 2026-12-05 (t_fbe0b0fe): G1 GREENLIT remains the current decision.",
-   "criticality": "highest \u2014 critical path; a 'NO' is the only thing that stops the December filing",
+   "resolution_2026_12_04": "RESOLVED — GREENLIT: unlimited compute (subject to system availability only), HITL OK Reconciled 2026-12-05 (t_fbe0b0fe): G1 GREENLIT remains the current decision.",
+   "criticality": "highest — critical path; a 'NO' is the only thing that stops the December filing",
    "if_silent_default": "NO (fail-closed); calendar shifts day-for-day"
   },
   {
@@ -433,7 +434,7 @@
    "title": "Discord registration + rules/data-agreement read",
    "owner": "Owner (human)",
    "status": "done",
-   "resolution_2026_12_04": "RESOLVED \u2014 Discord joined; prizes terms + data_policy read (Owner comment on t_a489837d 2026-12-04)",
+   "resolution_2026_12_04": "RESOLVED — Discord joined; prizes terms + data_policy read (Owner comment on t_a489837d 2026-12-04)",
    "if_silent_default": "Dec filing slips one cycle past 2026-12-05",
    "kanban_card": "t_a489837d",
    "decision": "done",
@@ -446,7 +447,7 @@
    "title": "Name form owner + backup signer",
    "owner": "Owner (human)",
    "status": "done",
-   "resolution_2026_12_04": "RESOLVED \u2014 sole-owner: form owner Jonathan Craven; no backup (Owner comment on t_4ababf11 2026-12-04; may revisit)",
+   "resolution_2026_12_04": "RESOLVED — sole-owner: form owner Jonathan Craven; no backup (Owner comment on t_4ababf11 2026-12-04; may revisit)",
    "if_silent_default": "Owner sole, no backup",
    "kanban_card": "t_4ababf11",
    "form_owner": "Jonathan Craven",
@@ -459,7 +460,7 @@
    "title": "Embargo + CC-BY-NC reuse sign-off",
    "owner": "Owner (human)",
    "status": "done",
-   "resolution_2026_12_04": "RESOLVED \u2014 SIGN-OFF: respect Vesuvius Challenge embargo; CC-BY-NC reuse only as licensed; instruct all agents to follow both strictly (Owner comment on t_aeb17105 2026-12-04)",
+   "resolution_2026_12_04": "RESOLVED — SIGN-OFF: respect Vesuvius Challenge embargo; CC-BY-NC reuse only as licensed; instruct all agents to follow both strictly (Owner comment on t_aeb17105 2026-12-04)",
    "if_silent_default": "fail-closed: embargoed filings only",
    "kanban_card": "t_aeb17105",
    "decision": "sign-off",
@@ -480,12 +481,12 @@
   {
    "id": "H6",
    "gate": "G4",
-   "title": "December Progress Prize form click (kit ready)",
+   "title": "HOLD December Progress Prize form click",
    "owner": "Owner (Jonathan Craven, sole)",
    "status": "awaiting-human",
-   "if_silent_default": "no automation, no backup signer; day-5 non-response escalates to triage; a skipped month is unrecoverable revenue",
+   "if_silent_default": "HOLD — do not file. Skipping a month is better than submitting the Challenge's own tutorials as our work.",
    "kanban_card": "t_126cada6",
-   "ask": "KIT READY 2026-12-06: click the December Progress Prize form by 2026-12-10 using /path/to/vesuvius-challenge/docs/vesuvius/kits/2026-12/G4-FILING-CHECKLIST.md, then comment FILED on t_126cada6",
+   "ask": "HOLD — do not click the December Progress form for this kit. Independent verification without our code (kits/2026-12/summary.html#reproduce) is the organizers' own get_started and tutorial5 pages; that is not a contribution. Recast around an original public artifact (a judge can clone and run, or a villa PR) before any Progress filing. Comment HOLD on t_3567c7ce.",
    "due": "2026-12-10"
   },
   {
@@ -499,7 +500,7 @@
   }
  ],
  "gate_progress": {
-  "note": "P-1 one-time cluster G1-G3/G5-G7 closed 2026-12-04. G8 closed 2026-12-06: Owner installed HuggingFace login (whoami TenaciousWii); gated ink weights reachable, C3 no longer gated on HF. G4-December opened 2026-12-06: P1a kit is READY, Owner form click is the only remaining step for the December filing. G9 opened 2026-12-06 on t_d34955ae: second First Letters target PHerc0483B selected for parallel work; Owner sign-off requested, default proceed if silent. A6 C3 closed 2026-12-07 (t_f3702c38): P0 schedule exit achieved. G9 closed 2026-12-07: Owner approved (\"let's go\" on t_8b63191d) \u2014 PHerc0483B locked as second FL target.",
+  "note": "P-1 one-time cluster G1-G3/G5-G7 closed 2026-12-04. G8 closed 2026-12-06: Owner installed HuggingFace login (whoami TenaciousWii); gated ink weights reachable, C3 no longer gated on HF. G4-December opened 2026-12-06: P1a kit is READY, Owner form click is the only remaining step for the December filing. G9 opened 2026-12-06 on t_d34955ae: second First Letters target PHerc0483B selected for parallel work; Owner sign-off requested, default proceed if silent. A6 C3 closed 2026-12-07 (t_f3702c38): P0 schedule exit achieved. G9 closed 2026-12-07: Owner approved (\"let's go\" on t_8b63191d) — PHerc0483B locked as second FL target. t_3567c7ce 2026-12-09: G4 HOLD — do not file the December kit as Progress.",
   "gates_total": 9,
   "completed": [
    "G1",
@@ -517,7 +518,7 @@
   ],
   "remaining_count": 1,
   "remaining_detail": {
-   "G4": "Owner: click the December Progress Prize form by 2026-12-10 (kit ready 2026-12-06). Checklist: docs/vesuvius/kits/2026-12/G4-FILING-CHECKLIST.md. Card t_126cada6."
+   "G4": "HOLD 2026-12-09 (t_3567c7ce): do not click the December Progress form. Kit §4.3 independent verification is scrollprize.org/get_started and tutorial5 — the organizers' onboarding, not ours. Card t_126cada6."
   },
   "board_cards": {
    "human": {
@@ -548,32 +549,32 @@
   {
    "item": "P0 window",
    "was": "2026-11-24 -> 12-07",
-   "now": "re-baselined 2026-12-01 -> 12-10 (day-for-day slip rule; 2027-03-31 gate does not move \u2014 compresses Phase 2, risk R2 unchanged)"
+   "now": "re-baselined 2026-12-01 -> 12-10 (day-for-day slip rule; 2027-03-31 gate does not move — compresses Phase 2, risk R2 unchanged)"
   },
   {
    "item": "Nov-30 filing fallback",
    "was": "optional early filing",
-   "now": "DROPPED \u2014 P0 no longer demonstrably met by 11-27"
+   "now": "DROPPED — P0 no longer demonstrably met by 11-27"
   },
   {
    "item": "Dec filing (first revenue)",
    "was": "target",
-   "now": "hard invariant \u2014 kits file on existing scope; only a G1 NO stops it"
+   "now": "hard invariant — kits file on existing scope; only a G1 NO stops it"
   },
   {
    "item": "Doc landing",
    "was": "'fix 15->14 when landing on main' (open item)",
-   "now": "fused into step 2 / F1 card \u2014 no longer an open item"
+   "now": "fused into step 2 / F1 card — no longer an open item"
   },
   {
    "item": "t_d9bd5176 review",
    "was": "open item (awaiting approval)",
-   "now": "CLOSED \u2014 auto-routed Done->Review, archived 2026-11-26"
+   "now": "CLOSED — auto-routed Done->Review, archived 2026-11-26"
   }
  ],
  "verification_2026_11_27": [
   "git merge-base --is-ancestor 1946a7f main -> false (also false for origin/main at 4fe8f8d)",
-  "git ls-tree -r main | grep vesuvius -> 0 files \u2014 strategy docs not on main",
+  "git ls-tree -r main | grep vesuvius -> 0 files — strategy docs not on main",
   "t_d9bd5176 (the other open item) -> archived after review routing",
   "Five strategy docs present and intact on wt/t_c29f70c4 (tip 23af29e)"
  ],
@@ -589,13 +590,13 @@
   ]
  },
  "campaign": {
-  "objective": "Win Vesuvius Challenge prizes: monthly Progress kits (Dec-Mar revenue line) plus First Letters $50k first-to-file on TWO parallel targets \u2014 primary PHerc0826 (G5/P0) and second PHerc0483B (FL2). Hard review 2027-03-31 (top-5 Progress keeps both taps; otherwise idle-only).",
+  "objective": "Win Vesuvius Challenge prizes: monthly Progress kits (Dec-Mar revenue line) plus First Letters $50k first-to-file on TWO parallel targets — primary PHerc0826 (G5/P0) and second PHerc0483B (FL2). Hard review 2027-03-31 (top-5 Progress keeps both taps; otherwise idle-only).",
   "prizes": [
-   "Progress Prize \u2014 monthly kits, file early in each month",
-   "First Letters \u2014 $50k/scroll, first-to-file, deadline 2027-06-25"
+   "Progress Prize — monthly kits, file early in each month",
+   "First Letters — $50k/scroll, first-to-file, deadline 2027-06-25"
   ],
-  "volume": "PHerc0826 / scan 20250821151701 (P0, G5). FL2 second target: PHerc0483B / volume 20251124083638 (8.64 \u00b5m). Fallback if 0483B recon fails: PHerc0268 / 20251110183117.",
-  "invariant": "December Progress filing files on existing C1 scope and does not wait for C3. A skipped month is unrecoverable. P0 past 2026-12-14 cuts P1b villa-PR scope, never the filing.",
+  "volume": "PHerc0826 / scan 20250821151701 (P0, G5). FL2 second target: PHerc0483B / volume 20251124083638 (8.64 µm). Fallback if 0483B recon fails: PHerc0268 / 20251110183117.",
+  "invariant": "Do not file a Progress kit whose independent-verification path is the organizers' own tutorials. A skipped month is better than a non-contribution. P0 past 2026-12-14 cuts P1b villa-PR scope.",
   "milestones": [
    {
     "id": "P-1",
@@ -625,12 +626,14 @@
    },
    {
     "id": "P1a",
-    "title": "December Progress kit #1",
+    "title": "December Progress kit #1 (HOLD — does not qualify as written)",
     "window": "2026-12-01 to 12-15 (file by 12-10)",
-    "status": "in-flight",
-    "exit": "Kit staged; Owner G4 form click in first 10 days of December",
+    "status": "awaiting-human",
+    "exit": "Do not file this kit as Progress. Recast around original, independently runnable work.",
     "kanban_card": "t_126cada6",
-    "note": "KIT READY 2026-12-06 at docs/vesuvius/kits/2026-12/ (kit README + live probe evidence + G4 checklist). Milestone stays in-flight until the Owner clicks the December form (A7/G4/H6, due 2026-12-10). Files on existing C1 scope; does not wait for C3."
+    "note": "NOT QUALIFYING as written (t_3567c7ce 2026-12-09). Kit summary.html#reproduce tells a judge without our code to open scrollprize.org/get_started and tutorial5. That verifies the organizers' onboarding, not us. The C1 2 MiB range-read probe is internal plumbing, not a significant advantage over existing Zarr/S3 tools, and the share repo is still private. G4 form click is HOLD. Do not file this kit as Progress.",
+    "ask": "HOLD — do not click the December Progress form for this kit. Independent verification without our code (kits/2026-12/summary.html#reproduce) is the organizers' own get_started and tutorial5 pages; that is not a contribution. Recast around an original public artifact (a judge can clone and run, or a villa PR) before any Progress filing. Comment HOLD on t_3567c7ce.",
+    "if_silent_default": "HOLD — do not file. Skipping a month is better than submitting the Challenge's own tutorials as our work."
    },
    {
     "id": "P1b",
@@ -638,7 +641,7 @@
     "window": "2026-12-08 to 12-31",
     "status": "in-flight",
     "exit": "2-3 FL-eligible targets; Jan kit filed by Jan 10",
-    "note": "Target selection advanced 2026-12-06 on t_d34955ae + t_1de19f9d: SECOND FL target PHerc0483B (scan 20251124083638) confirmed FL-eligible, S3-inventoried (docs/vesuvius/fl2-target-pherc0483b.md); Owner sign-off gate G9 t_8b63191d APPROVED 2026-12-07 (Owner: \u201clet's go\u201d) \u2014 PHerc0483B locked. Alternate fallback PHerc0268 stands down unless 0483B is displaced. Jan kit work follows."
+    "note": "Target selection advanced 2026-12-06 on t_d34955ae + t_1de19f9d: SECOND FL target PHerc0483B (scan 20251124083638) confirmed FL-eligible, S3-inventoried (docs/vesuvius/fl2-target-pherc0483b.md); Owner sign-off gate G9 t_8b63191d APPROVED 2026-12-07 (Owner: “let's go”) — PHerc0483B locked. Alternate fallback PHerc0268 stands down unless 0483B is displaced. Jan kit work follows."
    },
    {
     "id": "P2a",

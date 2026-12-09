@@ -1,33 +1,26 @@
-# G4 — December Progress Prize form click (Owner, ≤15 min, one screen)
+# G4 — HOLD: do not click the December Progress Prize form
 
 Form owner: Jonathan Craven (sole, no backup — G3 decision 2026-12-04).
-Trigger: **KIT READY** 2026-12-06. Click by **2026-12-10** (hard window
-through 2026-12-15). A skipped month is unrecoverable revenue.
-Escalation: daily reminder from day 3; day-5 non-response → triage (no backup
-signer exists).
+Recast: **HOLD** 2026-12-09 (`t_3567c7ce`). Do **not** file this kit as Progress.
 
-1. [ ] Open the Vesuvius Challenge Discord (joined — G2 done 2026-12-04),
-       find the December Progress Prize submission form (progress-prize
-       channel / link posted by the organizers each month).
-2. [ ] Entry title, e.g.: "Anonymous S3 range-read pipeline on PHerc0826 —
-       zero local volumes (2.13 MiB total fetch)".
-3. [ ] What we did (paste from `docs/vesuvius/kits/2026-12/README.md`
-       "What we are filing"): reproduced CT + lasagna range-read path on
-       PHerc0826 `20250821151701`, chunk-level fetches only, harness
-       `vesuvius/p0.py`, 41 live tests green.
-4. [ ] Honest gaps to state (do not overstate): tifxyz flatten + ink render
-       (C3) not yet run; HuggingFace login pending (G8); `vc_render_tifxyz`
-       not installed. No ink renders exist yet → nothing embargoed is being
-       published.
-5. [ ] Links to include: `https://scrollprize.org/get_started`, First
-       Letters writeup `https://scrollprize.substack.com/p/from-ct-scan-to-ancient-text-a-first`,
-       and the private share repo `https://github.com/joncraven/vesuvius-challenge`
-       (Vesuvius-only; grant judges pull access here, never to other private
-       repos). Paste evidence either way.
-6. [ ] Evidence attachment: `docs/vesuvius/kits/2026-12/probe-evidence-2026-12-06.json`
-       (live probe output, 2026-12-06).
-7. [ ] Submit, then comment **FILED** (with date) on card `t_126cada6` so
-       the gate register closes G4-December.
+The kit's independent-verification path (summary.html §4.3) was: open
+`https://scrollprize.org/get_started` and `https://scrollprize.org/tutorial5`.
+Those are the organizers' own onboarding pages. Confirming they load is not a
+contribution. Progress Prizes are for original open-source work that helps
+read the scrolls, favors early public release and actual use, and asks for
+significant advantages over existing solutions — not for documenting pages
+the judges already run.
 
-Do NOT: publish any render publicly (G7 embargo sign-off), or wait for C3/G8
-before clicking — the kit files on existing scope by design.
+1. [ ] Do **not** open the December Progress Prize submission form for this kit.
+2. [ ] Do **not** paste the C1 2 MiB range-read probe as a Progress entry.
+3. [ ] If a later kit is real: a judge can clone and run *our* commands
+       without substituting official tutorials; the work is public (or a
+       villa PR); the claim is an original advantage, not "their pages work".
+4. [ ] Comment **HOLD** on card `t_3567c7ce` (already the recast) so G4 stays
+       closed to filing until that bar is met.
+
+Silent default: HOLD. Skipping a month is better than submitting the
+Challenge's own tutorials as our work.
+
+Do NOT: publish any render publicly (G7 embargo), or treat "kit staged" as
+"qualifies for Progress".
