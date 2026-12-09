@@ -17,7 +17,7 @@ scope").
    prediction chunks fetched by anonymous HTTPS range reads only, with
    **zero local source volumes** and ~2.13 MiB total transferred.
    - Harness: `vesuvius/p0.py`
-     (`python -m vesuvius/p0 --json`, venv `.venv-vesuvius`).
+     (`python -m vesuvius.p0 --json`, venv `.venv-vesuvius`).
    - Live evidence captured 2026-12-06: `probe-evidence-2026-12-06.json`
      in this folder — 2,130,730 bytes fetched, CT level-5 chunk `(0,0,0)`
      = 2,097,152 B (128³ uint8), lasagna chunk 0 = 28,481 B compressed,
