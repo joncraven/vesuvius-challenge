@@ -32,6 +32,9 @@ dependencies = [
 dev = [
     "pytest>=8.0",
 ]
+hunt = [
+    "numcodecs>=0.11",  # decode compressed chunks (blosc/lz4) in the seed hunt
+]
 
 [project.urls]
 Homepage = "https://github.com/joncraven/vesuvius-challenge"

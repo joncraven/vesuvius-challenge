@@ -16,6 +16,9 @@ the judges already run.
 3. [ ] If a later kit is real: a judge can clone and run *our* commands
        without substituting official tutorials; the work is public (or a
        villa PR); the claim is an original advantage, not "their pages work".
+       Candidate (2026-12-09, `t_626bd9d0`): the streaming seed hunt —
+       `docs/vesuvius/progress-artifact-seedhunt.md`, repo now **public**.
+       Filing remains an owner call against that doc's honest-gaps list.
 4. [ ] Comment **HOLD** on card `t_3567c7ce` (already the recast) so G4 stays
        closed to filing until that bar is met.
 

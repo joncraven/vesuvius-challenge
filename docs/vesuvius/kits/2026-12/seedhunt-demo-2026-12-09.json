@@ -1,0 +1,120 @@
+{
+ "volume_prefix": "PHerc0483B/volumes/20251124083638-8.640um-1.2m-116keV-masked.zarr",
+ "surface_prefix": "PHerc0483B/representations/predictions/surfaces/20251124083638-surface-20260413222639-surface-m7-L0-th0.2.zarr",
+ "level": 5,
+ "params": {
+  "window": 16,
+  "min_solid": 185,
+  "top": 6,
+  "nms_radius": 30.0,
+  "scale": 32,
+  "excluded": [
+   [
+    [
+     32,
+     115,
+     113
+    ],
+    42.0
+   ]
+  ],
+  "flat_band_min": null,
+  "z_band": null
+ },
+ "seeds": [
+  {
+   "l5": [
+    33,
+    148,
+    87
+   ],
+   "window_solid": 212,
+   "fullres_seed_xyz": [
+    2800,
+    4752,
+    1072
+   ]
+  },
+  {
+   "l5": [
+    34,
+    125,
+    154
+   ],
+   "window_solid": 210,
+   "fullres_seed_xyz": [
+    4944,
+    4016,
+    1104
+   ]
+  },
+  {
+   "l5": [
+    302,
+    152,
+    53
+   ],
+   "window_solid": 207,
+   "fullres_seed_xyz": [
+    1712,
+    4880,
+    9680
+   ]
+  },
+  {
+   "l5": [
+    34,
+    83,
+    151
+   ],
+   "window_solid": 206,
+   "fullres_seed_xyz": [
+    4848,
+    2672,
+    1104
+   ]
+  },
+  {
+   "l5": [
+    32,
+    132,
+    244
+   ],
+   "window_solid": 196,
+   "fullres_seed_xyz": [
+    7824,
+    4240,
+    1040
+   ]
+  },
+  {
+   "l5": [
+    32,
+    108,
+    59
+   ],
+   "window_solid": 192,
+   "fullres_seed_xyz": [
+    1904,
+    3472,
+    1040
+   ]
+  }
+ ],
+ "bytes_fetched": 39693470,
+ "surface_shape": [
+  372,
+  261,
+  261
+ ],
+ "ct_shape": [
+  372,
+  261,
+  261
+ ],
+ "windows_scanned": 3013,
+ "notes": [
+  "level-5 range reads only; no level-0 bulk download, no local source volume.",
+  "seeds feed vc_grow_seg_from_seed; occupancy gate prevents masked-hole black renders."
+ ]
+}
