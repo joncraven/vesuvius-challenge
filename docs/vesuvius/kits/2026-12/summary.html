@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vesuvius Challenge — December 2026 Progress Prize: Judge Summary</title>
+<title>Vesuvius Challenge — what this repository implements</title>
 <style>
   :root {
     --ink: #1a1a1a;
@@ -160,22 +160,21 @@
 
 <header>
   <h1>Reading a 2,000-Year-Old Scroll Without Downloading a Single Terabyte</h1>
-  <p class="subtitle">Internal evidence pack — <strong>not a Progress Prize filing as written</strong> · prepared 2026-12-08 · HOLD 2026-12-09 (t_3567c7ce)</p>
-  <p style="margin-top:.8rem"><span class="status">HOLD</span> — do not file as Progress. Independent verification without our code was the organizers' own tutorials; that is not a contribution.</p>
+  <p class="subtitle">Implementation summary of <code>vesuvius-challenge</code> · public Python pipeline · kit folder 2026-12</p>
+  <p style="margin-top:.8rem"><span class="status">BUILT</span> — eleven modules, a green offline test suite, and two live range-read tools that never copy a source volume.</p>
 </header>
 
 <div class="tldr" id="tldr">
   <h2>TL;DR</h2>
-  <p>A carbonized scroll from Herculaneum — buried by Mount Vesuvius in 79&nbsp;AD — was CT-scanned into a 3D image dataset that takes tens of terabytes to store in full. We built a software pipeline that works on this data by fetching only the tiny pieces it needs over the public internet, with no account, no password, and no downloads: the entire demonstration transferred <strong>2,130,730 bytes (about 2&nbsp;MiB)</strong> and left <strong>zero copies of the source data on our computers</strong>. We re-ran the demonstration from scratch on 2026-12-08 and it reproduced the recorded evidence byte-for-byte, and the automated suite is green today: 44 offline tests, 47 with the three live-bucket checks enabled. Everything is reproducible with two copy-pasted commands on any normal computer — and since 2026-12-09 the repository is <strong>public</strong>, so no invitation is needed. What we honestly have <em>not</em> yet done — producing a readable flattened-text image of this scroll — is stated plainly below and is not claimed anywhere in this kit.</p>
-  <p><strong>Candidate update (2026-12-09, <code>t_626bd9d0</code>):</strong> the Progress-Prize-class filing candidate is no longer this probe pack but the streaming seed hunt — <a href="../../progress-artifact-seedhunt.md"><code>docs/vesuvius/progress-artifact-seedhunt.md</code></a> — which a judge can clone and run today with no credentials. This pack remains supporting plumbing; the HOLD below still stands for <em>this</em> pack.</p>
+  <p>This public repository is software for the Vesuvius Challenge: work on Herculaneum CT volumes by fetching only the OME-Zarr chunks that are needed, over anonymous HTTPS, with no AWS account and no local copy of the tens-of-terabytes source. What exists in the tree today is a Python package (<code>vesuvius/</code>, 11 modules, 2,890 lines), an offline test suite that is green, a bounded PHerc0826 transport probe, a streaming seed hunt that selects growable surface seeds on PHerc0483B, sheet-patch I/O and linting, a legibility-proxy screener with validation and embargo-aware kit assembly, and three Phase-2 starters (detector seam, nightly loop, filing registry). Grown meshes, ink renders, and full-resolution surfaces are not stored here. No readable letters have been produced.</p>
 </div>
 
 <div class="metrics">
-  <div class="metric"><span class="num">2,130,730 B</span><span class="lbl">total transferred (~2&nbsp;MiB, incl. metadata)</span></div>
-  <div class="metric"><span class="num">0</span><span class="lbl">local copies of source volumes</span></div>
-  <div class="metric"><span class="num">2&nbsp;MiB vs ~tens&nbsp;of&nbsp;TB</span><span class="lbl">fetch size vs full dataset</span></div>
-  <div class="metric"><span class="num">44 + 3</span><span class="lbl">offline tests + live-bucket checks, all green (2026-12-09)</span></div>
-  <div class="metric"><span class="num">0 credentials</span><span class="lbl">no account, key, or password needed</span></div>
+  <div class="metric"><span class="num">11 modules</span><span class="lbl">Python package <code>vesuvius/</code> (2,890 lines)</span></div>
+  <div class="metric"><span class="num">69 passed</span><span class="lbl">offline tests; 3 live-bucket tests skipped unless <code>VESUVIUS_LIVE=1</code></span></div>
+  <div class="metric"><span class="num">2,130,730 B</span><span class="lbl">PHerc0826 P0 probe transfer (~2&nbsp;MiB)</span></div>
+  <div class="metric"><span class="num">39,693,470 B</span><span class="lbl">PHerc0483B seed-hunt transfer (~40&nbsp;MiB)</span></div>
+  <div class="metric"><span class="num">0 credentials</span><span class="lbl">anonymous HTTPS; no local source volumes</span></div>
 </div>
 
 <nav class="toc" id="contents" aria-label="Table of contents">
@@ -198,11 +197,13 @@
 <details class="fold" id="overview" open>
   <summary>1. Overview — what this is, for a reader with zero context</summary>
 
-  <p><strong>The Vesuvius Challenge</strong> is a public prize competition (started 2023) that pays people for reading ink from ancient scrolls. The scrolls come from the library of a villa in Herculaneum, Italy, which was buried and carbonized by the eruption of Mount Vesuvius in 79&nbsp;AD. They are too fragile to unroll, so the surviving method is to X-ray them in a hospital-grade CT scanner and read the ink digitally. The <strong>Vesuvius Challenge</strong> publishes all of this scan data openly on Amazon's S3 storage cloud, and runs monthly <strong>Progress Prizes</strong> — small recurring cash awards judged by the Challenge's own panel for demonstrable advances toward the grand prizes (including the "First Letters" prize described below).</p>
+  <p><strong>The Vesuvius Challenge</strong> is a public prize competition (started 2023) that pays people for reading ink from ancient scrolls. The scrolls come from the library of a villa in Herculaneum, Italy, which was buried and carbonized by the eruption of Mount Vesuvius in 79&nbsp;AD. They are too fragile to unroll, so the surviving method is to X-ray them in a hospital-grade CT scanner and read the ink digitally. The Challenge publishes the scan data openly on Amazon S3.</p>
 
-  <p><strong>The scroll in this submission</strong> is catalogued as <strong>PHerc0826</strong>. ("PHerc." is the standard scholarly shelf-number for the Herculaneum papyri — <em>Volume index Herculaneensis</em> — a catalogue index, like a library call number.) It has been scanned at very high resolution: one measurement cube (a "voxel") of the resulting 3D image spans about 9.4 thousandths of a millimeter. At that full resolution the scan is roughly a 16,920 × 8,169 × 8,169 grid — on the order of tens of terabytes. Ordinary tooling forces you to download all of it before touching any of it.</p>
+  <p><strong>This repository</strong> (<a href="https://github.com/joncraven/vesuvius-challenge"><code>github.com/joncraven/vesuvius-challenge</code></a>) is Jonathan Craven's prize-pursuit tree. It contains only Vesuvius work: the streaming tools, tests, campaign status page, and this kit folder. It does not contain terabyte volumes or grown recon binaries.</p>
 
-  <p><strong>What we built</strong> is a pipeline that never does that. It asks the public cloud storage for individual small blocks of the dataset — HTTP "Range requests", the same mechanism your browser uses to resume a download — and works directly on the few blocks it needs. The demonstration in this kit reads two kinds of data for PHerc0826 (raw scan blocks and pre-computed surface predictions, both explained in the glossary) and proves with machine-readable evidence that the total transfer was 2,130,730 bytes and that no copy of the source data was ever stored locally.</p>
+  <p><strong>Two scrolls appear in the committed evidence.</strong> <strong>PHerc0826</strong> (volume <code>20250821151701</code>, 9.362&nbsp;µm) is the transport-probe volume: one coarsest-level CT chunk plus four lasagna prediction chunks. <strong>PHerc0483B</strong> (volume <code>20251124083638</code>, 8.640&nbsp;µm) is the seed-hunt volume: surface-prediction ∩ CT occupancy at pyramid level 5, emitting six spread, growable seeds.</p>
+
+  <p><strong>What the code does</strong> is ask the public bucket for individual Zarr chunks via HTTP Range requests and work on those bytes in memory. The P0 probe transferred 2,130,730 bytes. The recorded seed hunt transferred 39,693,470 bytes. Both reports set <code>local_source_volumes</code> / equivalent notes to “nothing from the source dataset remains on disk.”</p>
 
   <details class="fold nested" id="glossary" open>
     <summary>Quick glossary — every term this page uses, defined once</summary>
@@ -210,29 +211,31 @@
       <dt>CT scan (Computed Tomography)</dt>
       <dd>An X-ray technique that reconstructs a 3D image of an object's interior without opening it. The scrolls are scanned whole, still rolled up.</dd>
       <dt>voxel / µm (micrometer)</dt>
-      <dd>The 3D equivalent of a pixel — one tiny cube of the scan. A micrometer is one millionth of a meter; "9.362&nbsp;µm" is the edge length of one voxel in this scan.</dd>
+      <dd>The 3D equivalent of a pixel — one tiny cube of the scan. A micrometer is one millionth of a meter; 9.362&nbsp;µm and 8.640&nbsp;µm are the edge lengths of one voxel in the two volumes this repo has probed.</dd>
       <dt>OME-Zarr ("Zarr")</dt>
       <dd>An open file layout for huge scientific arrays. Instead of one giant file, the array is cut into many small independently-addressable blocks and published as plain files in cloud storage. "OME" marks it with biology-community metadata conventions.</dd>
       <dt>chunk</dt>
-      <dd>One such block — here a cube of 128×128×128 voxels (raw scan) or 32×32×32 voxels (predictions). Each chunk is a separate small file in the cloud and can be fetched alone. This is the mechanism that makes "read only what you need" possible.</dd>
+      <dd>One such block — here a cube of 128×128×128 voxels (raw CT at the P0 level) or 32×32×32 voxels (predictions). Each chunk is a separate small file in the cloud and can be fetched alone.</dd>
       <dt>pyramid level</dt>
-      <dd>Zarr datasets store the same volume at several resolutions. Level 0 is full resolution (tens of terabytes); higher levels are progressively coarser. Our probe deliberately used a coarse level (level 5, each voxel covering 32&nbsp;µm) to keep the demonstration small.</dd>
+      <dd>Zarr datasets store the same volume at several resolutions. Level 0 is full resolution; higher levels are coarser. The P0 probe uses CT level 5. The seed hunt also runs on level 5 (32× downsample).</dd>
       <dt>"lasagna"</dt>
-      <dd>The Challenge organizers' informal name for their released <em>surface-prediction</em> files: for every point in the scroll's 3D volume, a prediction of which layer (sheet-surface) of the rolled scroll that point sits on — stacked like lasagna noodles. Reading text happens on these surfaces, not in the raw volume.</dd>
+      <dd>The organizers' informal name for released <em>surface-prediction</em> files: for every point in the 3D volume, a prediction of which sheet-surface of the rolled scroll that point sits on. The P0 probe reads PHerc0826 lasagna chunks; the seed hunt reads the later surface-prediction array on PHerc0483B.</dd>
       <dt>HTTP Range request</dt>
-      <dd>A standard web request that asks a server for a specific byte slice of a file ("give me bytes 1000–2000") instead of the whole file. This is the <em>only</em> transport our pipeline uses.</dd>
+      <dd>A standard web request that asks a server for a specific byte slice of a file instead of the whole file. This is the only transport <code>vesuvius.streaming</code> uses.</dd>
       <dt>S3 / anonymous access</dt>
-      <dd>Amazon S3 is the cloud storage service hosting the open data. "Anonymous" means no account, API key, or password — exactly what any visitor gets in a web browser.</dd>
-      <dt>Progress Prize</dt>
-      <dd>The Challenge's recurring monthly prize for original open-source work that helps read the scrolls. This pack is <em>not</em> a December 2026 entry as written — see §4.3 and the HOLD on the form click.</dd>
-      <dt>First Letters</dt>
-      <dd>The Challenge's current headline prize for the first verifiable readable passages (legible letters) from previously unread scrolls — the milestone our roadmap is aimed at.</dd>
+      <dd>Amazon S3 hosts the open data. Anonymous means no account, API key, or password.</dd>
+      <dt>seed hunt</dt>
+      <dd>The tool in <code>vesuvius.seedhunt</code>: stream surface prediction ∩ CT occupancy, score density windows, spread seeds with non-maximum suppression, optionally exclude a footprint, and emit full-resolution coordinates for <code>vc_grow_seg_from_seed</code>.</dd>
+      <dt>occupancy gate</dt>
+      <dd>Refuse a seed where the surface model fires but the CT is empty (a masked hole). Without this, the official grower can return an all-black surface with exit code 0.</dd>
+      <dt>Progress Prize / First Letters</dt>
+      <dd>Challenge awards this campaign is aimed at. This page describes the software that exists; it is not itself a prize form.</dd>
       <dt>recto / verso</dt>
-      <dd>The two faces of an unrolled sheet: outer (recto) and inner (verso) surface of the scroll winding. (Not needed to verify this kit; it appears in the wider project.)</dd>
+      <dd>The two faces of an unrolled sheet: outer (recto) and inner (verso) surface of the scroll winding.</dd>
       <dt>tifxyz</dt>
-      <dd>A file format used by the Challenge's tooling for a flattened sheet-patch: a texture image plus the 3D mesh it maps onto. Our code reads/writes/validates this format; note we have <em>not yet produced</em> such a flattened patch — see Honest gaps.</dd>
+      <dd>A directory format used by Challenge tooling for a flattened sheet-patch: float32 <code>x.tif</code> / <code>y.tif</code> / <code>z.tif</code> grids plus optional mask and <code>meta.json</code>. This repo reads, writes, and lints that format. It has not produced a flattened patch of either scroll.</dd>
       <dt>embargo</dt>
-      <dd>The Challenge's rule that submissions are confidential to the judges until the organizers release them. Our kit builder enforces this in code: it refuses to write out a discovery-derived text render until a release flag is set.</dd>
+      <dd>Challenge rule that discovery-derived text is confidential to the judges until release. <code>vesuvius.evidence</code> refuses to write a first-letters render until a release flag is set. No such render exists in this tree.</dd>
     </dl>
   </details>
   <p class="back"><a href="#contents">Contents</a> · <a href="#top">Top</a></p>
@@ -241,30 +244,32 @@
 <details class="fold" id="done" open>
   <summary>2. What was done</summary>
 
-  <p>Two things in this pack are ours (2.1 and 2.3). Item 2.2 is the Challenge's public onboarding — <strong>context, not a prize item</strong>. This pack is <strong>not</strong> a December Progress Prize filing as written (see §4.3).</p>
+  <p>Everything below is code, tests, or JSON in this repository. Organizers' tutorials are linked only as context for what the pipeline is <em>for</em>; they are not part of what was built.</p>
 
-  <h3>2.1 A reproduced, zero-download data path on PHerc0826</h3>
-  <p>An automated harness (a Python program in this repository, <code>vesuvius/p0.py</code>, run as <code>python -m vesuvius.p0</code>) does the following, end to end, in seconds:</p>
+  <h3>2.1 Streaming transport and the PHerc0826 probe</h3>
+  <p><code>vesuvius/streaming.py</code> is a stdlib HTTP Range reader plus Zarr v2 metadata parser, chunk-key arithmetic, and region→chunk planning. Decoding of compressed chunks is delegated to <code>numcodecs</code> when present; listing, key layout, and range math need no extra packages.</p>
+  <p><code>python -m vesuvius.p0</code> uses that transport on PHerc0826:</p>
   <ol>
-    <li>Lists the public data bucket's folders for PHerc0826 anonymously, confirming the scan volume and the released prediction sets exist and are reachable.</li>
-    <li>Opens the CT scan volume (a Zarr "pyramid") at its coarsest published level and fetches <strong>one chunk</strong> by Range request: 2,097,152 bytes — exactly a 128³ block of 8-bit values, uncompressed.</li>
-    <li>Opens the organizers' "lasagna" surface predictions at level 1 and fetches <strong>four chunks</strong> around one known-occupied spot — the first compressing to 28,481 bytes.</li>
-    <li>Counts <em>every byte it ever touches</em>, and prints a machine-readable report totalling <strong>2,130,730 bytes</strong> with <code>local_source_volumes: false</code> — nothing from the source dataset remains on the machine.</li>
+    <li>Lists the public prefix anonymously (<code>photos/</code>, <code>representations/</code>, <code>volumes/</code>).</li>
+    <li>Opens the CT OME-Zarr pyramid at level 5 and fetches one 128³ chunk: 2,097,152 bytes uncompressed.</li>
+    <li>Opens the lasagna surface predictions at level 1 and fetches four chunks around a known-occupied spot; the first is 28,481 bytes compressed.</li>
+    <li>Counts every byte touched and prints a report totalling <strong>2,130,730 bytes</strong> with <code>local_source_volumes: false</code>.</li>
   </ol>
-  <p>The point for a judge: this demonstrates that productive work on a tens-of-terabytes scroll scan — locating data, opening its structure, and pulling actual scientific content — is possible at megabyte scale, with no credentials, using only the open public data. This is the foundation every later step of our pipeline runs on.</p>
 
-  <h3>2.2 Context only — the organizers' own in-browser onboarding (not a prize item)</h3>
-  <p>The Challenge already publishes a hands-on path: <a href="https://scrollprize.org/get_started">scrollprize.org/get_started</a> and <a href="https://scrollprize.org/tutorial5">scrollprize.org/tutorial5</a>, plus the First Letters write-up <a href="https://scrollprize.substack.com/p/from-ct-scan-to-ancient-text-a-first">"From CT scan to ancient text: a First Letters workflow"</a>. We link those so a reader can feel the official workflow. Linking them is <strong>not a contribution</strong>: the organizers wrote those pages; confirming they still load does not verify anything we built.</p>
+  <h3>2.2 Streaming seed hunt on PHerc0483B</h3>
+  <p><code>vesuvius/seedhunt.py</code> streams two public pyramids (CT occupancy and surface prediction) at level 5, intersects them, scans density windows, spreads hits with NMS, and maps level-5 cells to full-resolution seed coordinates. Sparse arrays are listed, not probed with 404s. A byte budget (<code>--max-bytes</code>, default 250&nbsp;MB) is enforced and reported.</p>
+  <p>A recorded run (this folder, <a href="seedhunt-demo-2026-12-09.json"><code>seedhunt-demo-2026-12-09.json</code></a>) transferred <strong>39,693,470 bytes</strong>, scanned 3,013 windows, and emitted six seeds. The same command is in Section&nbsp;4. Those seeds are inputs to the organizers' grower; this repo does not claim that grower, flattener, or ink model.</p>
 
-  <h3>2.3 The pipeline spine and governance machinery</h3>
-  <p>A committed code spine (seven Python modules, ~1,950 lines, plus a 47-test regression suite) and the governance documents that keep us honest: a 13-gate risk register and an agent communications protocol. The parts relevant to judging:</p>
+  <h3>2.3 Pipeline spine around the two tools</h3>
   <ul>
-    <li><strong>Streaming transport</strong> (<code>vesuvius/streaming.py</code>) — the Range-request reader, Zarr metadata parser, and chunk-planning logic. Written with only Python's standard library, so it runs anywhere without installs.</li>
-    <li><strong>Streaming seed hunt</strong> (<code>vesuvius/seedhunt.py</code>, added 2026-12-09) — streams the surface prediction ∩ CT occupancy over anonymous Range reads and emits spread, growable seeds under an exact byte budget. This is the layer that made the 10-patch PHerc0483B sweep possible at ~40&nbsp;MB streamed, and it is the repository's Progress-Prize-class filing candidate on its own — see <a href="../../progress-artifact-seedhunt.md"><code>docs/vesuvius/progress-artifact-seedhunt.md</code></a>.</li>
-    <li><strong>Sheet-patch I/O and linting</strong> (<code>vesuvius/tifxyz.py</code>) — reads, writes, and validity-checks flattened-patch files exactly to the official tools' semantics, guarding against a known bug class that silently discards valid patches.</li>
-    <li><strong>Candidate screening</strong> (<code>vesuvius/screening.py</code>) — scores patches for how legible-looking they are, shaped to the First Letters bar ("10 legible letters in 4&nbsp;cm²"). Honest scope: this is a legibility <em>proxy</em>, not a letter-recognition engine.</li>
-    <li><strong>Validation gates</strong> (<code>vesuvius/validation.py</code>) — held-out data splits and negative controls; our own rule is that no candidate advances without passing these.</li>
-    <li><strong>Kit builder</strong> (<code>vesuvius/evidence.py</code>) — assembles submission kits programmatically (scale bar drawn in, never typed; methodology embedded verbatim) and <em>enforces the embargo in code</em>: it refuses to write a first-letters render until the release flag is set.</li>
+    <li><strong>Sheet-patch I/O and lint</strong> (<code>vesuvius/tifxyz.py</code>) — load/save/lint <code>tifxyz</code> to VC3D loader semantics (including <code>z ≤ 0</code> rewrite, mask invalidation, bbox repair).</li>
+    <li><strong>Candidate screening</strong> (<code>vesuvius/screening.py</code>) — classical-image legibility <em>proxy</em> (ink mass, contrast, connected components) shaped to the First Letters bar of 10 letters in 4&nbsp;cm². Not a letter recognizer.</li>
+    <li><strong>Validation gates</strong> (<code>vesuvius/validation.py</code>) — held-out row splits, negative-control silence, and a composite candidate verdict.</li>
+    <li><strong>Kit builder</strong> (<code>vesuvius/evidence.py</code>) — programmatic First Letters kit (scale bar drawn, not typed; methodology embedded) with embargo enforcement at write time.</li>
+    <li><strong>Detector seam</strong> (<code>vesuvius/detector.py</code>) — <code>ProxyDetector</code> wrapping <code>score_patch</code>, a <code>TrainedDetector</code> checkpoint loader that fails loud if missing, plus a training scaffold exercised on synthetic labels. No trained weights ship in the repo.</li>
+    <li><strong>Nightly loop</strong> (<code>vesuvius/nightly.py</code>) — seed → screen → triage → validate → append <code>nightly_state.json</code> with an auditable streak. <code>python -m vesuvius.nightly --dry-run</code> runs one synthetic night offline. No 14-night live streak is recorded here.</li>
+    <li><strong>Filing registry</strong> (<code>vesuvius/filer.py</code>) — 72-hour C5-pass clock and Dec–Mar monthly Progress invariant as checkable functions. A checker, not a history of filed prizes.</li>
+    <li><strong>Campaign status page</strong> (<code>campaign/index.html</code>, baked by <code>campaign/build_index.py</code> from <code>campaign/_data/action-items.json</code>).</li>
   </ul>
   <p class="back"><a href="#contents">Contents</a> · <a href="#top">Top</a></p>
 </details>
@@ -272,102 +277,119 @@
 <details class="fold" id="evidence" open>
   <summary>3. Evidence — and how to check it yourself</summary>
 
-  <h3>3.1 The machine-readable record</h3>
-  <p>The live probe output captured on 2026-12-06 is filed in this folder as <a href="probe-evidence-2026-12-06.json"><code>probe-evidence-2026-12-06.json</code></a> and reproduced in full at the bottom of this page. Its key numbers:</p>
+  <h3>3.1 The PHerc0826 probe record</h3>
+  <p>Live probe output is filed as <a href="probe-evidence-2026-12-06.json"><code>probe-evidence-2026-12-06.json</code></a> (reproduced in the appendix). Key numbers:</p>
 
   <table>
     <tr><th>What</th><th>Value</th></tr>
     <tr><td>Scroll / scan volume</td><td>PHerc0826 / volume <code>20250821151701</code> (9.362&nbsp;µm scan)</td></tr>
     <tr><td>CT data opened</td><td>OME-Zarr level 5, shape 529×256×256, chunk 128³</td></tr>
-    <tr><td>CT chunk fetched</td><td>chunk (0,0,0) = <strong>2,097,152 bytes</strong> (exactly 128³ bytes, stored uncompressed)</td></tr>
-    <tr><td>"Lasagna" predictions opened</td><td>level 1, shape 8460×4085×4085, chunk 32³</td></tr>
+    <tr><td>CT chunk fetched</td><td>chunk (0,0,0) = <strong>2,097,152 bytes</strong></td></tr>
+    <tr><td>Lasagna predictions opened</td><td>level 1, shape 8460×4085×4085, chunk 32³</td></tr>
     <tr><td>Lasagna chunks fetched</td><td>4 chunks at (3,62,62)–(3,63,63); chunk 0 = <strong>28,481 bytes</strong> compressed</td></tr>
-    <tr><td>Bucket listing (anonymous)</td><td>works: <code>photos/</code>, <code>representations/</code>, <code>volumes/</code></td></tr>
-    <tr><td>Total transferred</td><td><strong>2,130,730 bytes</strong> (≈2.13&nbsp;MiB, including all metadata reads)</td></tr>
-    <tr><td>Copies of source data left on the machine</td><td><strong>0</strong> (<code>local_source_volumes: false</code>) — the headline claim</td></tr>
+    <tr><td>Bucket listing (anonymous)</td><td><code>photos/</code>, <code>representations/</code>, <code>volumes/</code></td></tr>
+    <tr><td>Total transferred</td><td><strong>2,130,730 bytes</strong></td></tr>
+    <tr><td>Copies of source data left on the machine</td><td><strong>0</strong> (<code>local_source_volumes: false</code>)</td></tr>
   </table>
 
-  <h3>3.2 Independent re-verification, 2026-12-08</h3>
-  <p>At inventory time (2026-12-08) the probe was re-run from a clean checkout against the live public bucket: the output was <strong>byte-for-byte identical to the filed evidence JSON</strong> (same chunk byte counts 2,097,152 / 28,481, same total 2,130,730, same plan), and the full live test suite ran <span class="ok">41 passed, 1 skipped in 8.3&nbsp;s</span>. Because the probe is deterministic against a public bucket, the Section&nbsp;4 commands let any judge reproduce these exact numbers on their own laptop. If a re-run ever yields different byte counts, the bucket contents changed — that is a finding to investigate, not to quietly re-baseline.</p>
-  <div class="note"><strong>Traceability:</strong> the 2026-12-08 re-run is filed in this kit folder as <a href="probe-rerun-2026-12-08.json"><code>probe-rerun-2026-12-08.json</code></a>; a byte-level comparison confirmed it identical to <code>probe-evidence-2026-12-06.json</code>. You can also regenerate that artefact yourself in under a minute with the Section&nbsp;4 commands.</div>
+  <h3>3.2 Probe re-run and seed-hunt provenance</h3>
+  <p><a href="probe-rerun-2026-12-08.json"><code>probe-rerun-2026-12-08.json</code></a> is a later run of the same probe against the live bucket; it matches the 2026-12-06 file on the recorded byte counts (2,097,152 / 28,481 / 2,130,730) and plan. If a future re-run differs, the bucket changed.</p>
+  <p><a href="seedhunt-demo-2026-12-09.json"><code>seedhunt-demo-2026-12-09.json</code></a> records the PHerc0483B hunt: six seeds, 3,013 windows, 39,693,470 bytes. The reproduction command is in Section&nbsp;4.3.</p>
+  <div class="note"><strong>Where the binaries are not:</strong> grown meshes, flattened tifxyz patches, and ink images from those seeds live outside this repository. This tree's claims are commands and byte counts a clone can re-run.</div>
 
   <h3>3.3 Regression tests</h3>
-  <p>Full suite: <code>pytest tests</code> runs 44 offline logic tests (including six for the seed hunt, added 2026-12-09) and skips 3 opt-in tests; <code>VESUVIUS_LIVE=1 pytest tests</code> enables those 3 live-bucket tests for <span class="ok">47 passed</span> — re-measured <span class="ok">green 2026-12-09</span>. The narrower <code>VESUVIUS_LIVE=1 … pytest tests -q -k vesuvius</code> selects only the 41 tests whose module names contain "vesuvius" (it excludes the seed-hunt file): 41 passed, 1 skipped on 2026-12-06 and 2026-12-08, before the seed-hunt tests existed. The commands are in Section&nbsp;4.</p>
+  <p>Measured on this checkout with Python 3.11: <code>pytest tests</code> collects 72 tests. Offline: <span class="ok">69 passed, 3 skipped</span> (the skips are the live-bucket tests). <code>VESUVIUS_LIVE=1 pytest tests</code> enables those three. Layout: 38 pipeline tests, 6 seed-hunt, 7 detector, 10 nightly, 8 filer, 3 live.</p>
 
   <h3>3.4 Screenshots / images</h3>
-  <p>By design this pack contains <strong>no screenshots or images</strong>: its claims are byte counts and reproducible commands. The official in-browser exercise at <a href="https://scrollprize.org/get_started">scrollprize.org/get_started</a> is context (Section&nbsp;2.2), not evidence that we built anything.</p>
+  <p>This pack contains <strong>no screenshots or images</strong>. Claims are byte counts, JSON provenance, and commands. The official in-browser exercise at <a href="https://scrollprize.org/get_started">scrollprize.org/get_started</a> shows what the Challenge pipeline is for; it does not verify this repository.</p>
   <p class="back"><a href="#contents">Contents</a> · <a href="#top">Top</a></p>
 </details>
 
 <details class="fold" id="reproduce" open>
-  <summary>4. How to reproduce (copy-paste, ~1 minute + network)</summary>
+  <summary>4. How to reproduce (copy-paste, network for the live tools)</summary>
 
-  <p>You need: any ordinary computer with Python 3.11 and an internet connection. <strong>No AWS account, no API keys, no password — none, anywhere in this flow.</strong> The demonstration downloads about 2&nbsp;MiB and stores nothing.</p>
+  <p>You need Python 3.10+ (3.11 used for the counts on this page) and an internet connection for the live tools. <strong>No AWS account, no API keys, no password.</strong></p>
 
-  <h3>4.1 Cloning the repository (public since 2026-12-09 — no invite needed)</h3>
-  <p>The code lives in the public repository <a href="https://github.com/joncraven/vesuvius-challenge"><code>github.com/joncraven/vesuvius-challenge</code></a> (topic <code>vesuvius</code>). That tree contains only Vesuvius Challenge work. Anyone — including a judge with no contact with us — can clone it today over anonymous HTTPS and run everything below. The evidence JSON below is the same record that was filed for exactly that reason.</p>
+  <h3>4.1 Clone and install</h3>
+  <p>Public repository: <a href="https://github.com/joncraven/vesuvius-challenge"><code>github.com/joncraven/vesuvius-challenge</code></a>.</p>
   <pre><code>git clone https://github.com/joncraven/vesuvius-challenge.git
 cd vesuvius-challenge
 
-# One-time setup (only needed on a fresh machine):
-python3.11 -m venv .venv-vesuvius
-.venv-vesuvius/bin/pip install -e ".[dev]"
+python3.11 -m venv .venv
+.venv/bin/pip install -e ".[dev,hunt]"
 
-# 1. Run the probe: fetches ~2.13 MiB from the public bucket, zero local volumes
-.venv-vesuvius/bin/python -m vesuvius.p0 --json
+# Offline suite (no network): 69 passed, 3 skipped
+.venv/bin/python -m pytest tests -q
 
-# 2. Run the test suite (44 passed, 3 skipped offline; 47 passed with the
-#    "LIVE" switch that opts in to the 3 tests hitting the public bucket):
-VESUVIUS_LIVE=1 .venv-vesuvius/bin/python -m pytest tests -q -k vesuvius</code></pre>
+# Optional: hit the public bucket for the 3 live tests
+VESUVIUS_LIVE=1 .venv/bin/python -m pytest tests -q</code></pre>
 
-  <h3>4.2 Expected output of step 1</h3>
-  <p>A JSON report on screen matching the filed evidence file — field for field — including:
+  <h3>4.2 P0 probe — expected output</h3>
+  <pre><code>.venv/bin/python -m vesuvius.p0 --json</code></pre>
+  <p>A JSON report matching the appendix fields, including
   <code>"volume_chunk_bytes": 2097152</code>,
   <code>"lasagna_chunk_bytes": 28481</code>,
   <code>"bytes_fetched": 2130730</code>, and
   <code>"local_source_volumes": false</code>.</p>
 
-  <h3>4.3 If you do not have our code (you now can do without any invite)</h3>
-  <p>Until 2026-12-09 this section said <em>you cannot reproduce this pack without the code</em> and pointed uninvited judges at <a href="https://scrollprize.org/get_started">scrollprize.org/get_started</a> / <a href="https://scrollprize.org/tutorial5">scrollprize.org/tutorial5</a> — the organizers' own pages, which verify nothing of ours. That excuse is gone: <a href="https://github.com/joncraven/vesuvius-challenge"><code>github.com/joncraven/vesuvius-challenge</code></a> is now <strong>public</strong>, so anyone can run 4.1 directly. Listing the public prefix <a href="https://vesuvius-challenge-open-data.s3.amazonaws.com/?list-type=2&amp;delimiter=/&amp;prefix=PHerc0826/volumes/">PHerc0826/volumes/</a> only shows the data exists, which is also not our contribution. Note the HOLD still stands for <em>this pack</em>: the 2&nbsp;MiB probe is plumbing, and the independent claim a judge should actually run is the streaming seed hunt — <a href="../../progress-artifact-seedhunt.md"><code>docs/vesuvius/progress-artifact-seedhunt.md</code></a> — reproducible today from the public clone with zero credentials.</p>
+  <h3>4.3 Seed hunt — expected output</h3>
+  <pre><code>.venv/bin/python -m vesuvius.seedhunt \
+  --volume PHerc0483B/volumes/20251124083638-8.640um-1.2m-116keV-masked.zarr \
+  --surface PHerc0483B/representations/predictions/surfaces/20251124083638-surface-20260413222639-surface-m7-L0-th0.2.zarr \
+  --top 6 --nms 30 --exclude 32,115,113:42</code></pre>
+  <p>~1–3 minutes, ~40&nbsp;MB. Success is six seed lines whose <code>fullres_seed_xyz</code> match <a href="seedhunt-demo-2026-12-09.json"><code>seedhunt-demo-2026-12-09.json</code></a>:</p>
+  <pre><code>seed xyz=(2800, 4752, 1072)  l5=(33, 148, 87)   solid=212/256
+seed xyz=(4944, 4016, 1104)  l5=(34, 125, 154)  solid=210/256
+seed xyz=(1712, 4880, 9680)  l5=(302, 152, 53)  solid=207/256
+seed xyz=(4848, 2672, 1104)  l5=(34, 83, 151)   solid=206/256
+seed xyz=(7824, 4240, 1040)  l5=(32, 132, 244)  solid=196/256
+seed xyz=(1904, 3472, 1040)  l5=(32, 108, 59)   solid=192/256
+windows &gt;= 185: 3013; bytes fetched: 39693470</code></pre>
   <p class="back"><a href="#contents">Contents</a> · <a href="#top">Top</a></p>
 </details>
 
 <details class="fold" id="usage" open>
   <summary>5. Getting started / usage</summary>
   <ul>
-    <li><strong>Run the probe:</strong> <code>python -m vesuvius.p0</code> (add <code>--json</code> for the machine-readable report; without it you get a 5-line human summary that includes the official toy URL).</li>
-    <li><strong>Context (not ours):</strong> <a href="https://scrollprize.org/get_started">scrollprize.org/get_started</a> is the Challenge's official in-browser exercise. It is the fastest way to understand what the whole pipeline is <em>for</em>. It does not verify this pack.</li>
-    <li><strong>Configuration:</strong> none. No keys or environment variables are needed for the probe. The one environment variable in the flow, <code>VESUVIUS_LIVE=1</code>, merely opts tests in to hitting the live public bucket; the offline tests run without it.</li>
-    <li><strong>Suggested reading order:</strong> this summary → the kit <a href="README.md"><code>README.md</code></a> → run the Section&nbsp;4 probe command → the full write-up <a href="../../p0-repro-report.md"><code>docs/vesuvius/p0-repro-report.md</code></a> → the <a href="G4-FILING-CHECKLIST.md">filing checklist</a> to see exactly what is submitted and by whom.</li>
-    <li><strong>Extending (for engineers):</strong> swap in a trained detector at <code>vesuvius.screening.score_patch</code>; gate candidates through <code>vesuvius.validation.validate_candidate</code>; package results with <code>vesuvius.evidence.build_first_letters_kit</code> (embargo enforced at write time).</li>
+    <li><strong>Transport probe:</strong> <code>python -m vesuvius.p0</code> (add <code>--json</code> for the machine-readable report).</li>
+    <li><strong>Seed hunt:</strong> <code>python -m vesuvius.seedhunt --volume … --surface …</code> (Section&nbsp;4.3). Extra extras: <code>pip install -e ".[hunt]"</code> for compressed chunks.</li>
+    <li><strong>Nightly dry run:</strong> <code>python -m vesuvius.nightly --dry-run</code> — one synthetic night, no S3.</li>
+    <li><strong>Filing status:</strong> <code>python -m vesuvius.filer --registry path</code>.</li>
+    <li><strong>Tests:</strong> <code>pytest tests</code>; set <code>VESUVIUS_LIVE=1</code> only when you want the three public-bucket checks.</li>
+    <li><strong>Campaign page:</strong> open <code>campaign/index.html</code>; rebuild with <code>python3 campaign/build_index.py</code> after editing <code>campaign/_data/action-items.json</code>.</li>
+    <li><strong>Context (not this repo):</strong> <a href="https://scrollprize.org/get_started">scrollprize.org/get_started</a> is the Challenge's official in-browser exercise.</li>
+    <li><strong>Engineer seams:</strong> swap a detector at <code>vesuvius.detector.BaseDetector</code>; gate with <code>vesuvius.validation.validate_candidate</code>; package with <code>vesuvius.evidence.build_first_letters_kit</code> (embargo enforced at write time).</li>
   </ul>
   <p class="back"><a href="#contents">Contents</a> · <a href="#top">Top</a></p>
 </details>
 
 <details class="fold" id="gaps" open>
-  <summary>6. Honest gaps — what this kit does <em>not</em> claim</summary>
-  <p>We would rather hand a judge this list than an impressive impression. None of these gaps is hidden in the filing, and per our own gate-register rule ("kit content never changes to make filing easier") none was papered over for this submission:</p>
+  <summary>6. Honest gaps — what this repository does <em>not</em> contain</summary>
   <table>
     <tr><th>Gap</th><th>Plain-language state</th><th>What it blocks</th></tr>
-    <tr><td>No flattened-sheet render yet</td><td>We validate and read/write the official sheet-patch format, but have not yet <em>produced</em> a flattened mesh of PHerc0826 — the rendering tool is not yet installed on a suitable machine.</td><td>our later milestone, not this filing</td></tr>
-    <tr><td>No ink image from the released AI weights yet</td><td>The organizers' public ink-detection model requires a Hugging Face account login to run; that owner action is pending, so <strong>no ink renders exist yet</strong> — and therefore nothing embargoed is being published.</td><td>same milestone</td></tr>
-    <tr><td>Full-resolution scan never downloaded</td><td>Deliberate: range reads only, honoring our own 500&nbsp;GB scratch-disk cap. A judge expecting full-resolution readable output from <em>this</em> kit should visit the browser toy instead (Section&nbsp;5).</td><td>nothing — by design</td></tr>
-    <tr><td>Share repository — now public</td><td>Was the gap; recast 2026-12-09: <a href="https://github.com/joncraven/vesuvius-challenge"><code>github.com/joncraven/vesuvius-challenge</code></a> (Vesuvius-only) is now a <strong>public</strong> repo with topic <code>vesuvius</code>, so a judge can clone and run our commands with no invite and no credentials. Unrelated private work stays out of this tree.</td><td>nothing — closed 2026-12-09</td></tr>
-    <tr><td>No screenshots in the kit</td><td>Stated openly in Section&nbsp;3.4: byte counts and a live clickable URL, not pictures.</td><td>nothing</td></tr>
-    <tr><td>This pack is not the Progress Prize filing</td><td>HOLD 2026-12-09 (t_3567c7ce): as written, independent verification without our code was the organizers' own tutorials. Progress Prizes are for original open-source work that helps read the scrolls, not for documenting pages the judges already run. The 2&nbsp;MiB probe stays supporting plumbing. The filing candidate is now the streaming seed hunt — <a href="../../progress-artifact-seedhunt.md"><code>docs/vesuvius/progress-artifact-seedhunt.md</code></a>, reproducible from the public clone with zero credentials (t_626bd9d0). Filing it remains the owner's call against that document's honest-gaps list.</td><td>December form click (for <em>this</em> pack)</td></tr>
+    <tr><td>No letters found</td><td>The PHerc0483B seed hunt enabled a multi-patch search; this repo does not claim readable letterforms from that search (or any other).</td><td>First Letters</td></tr>
+    <tr><td>No flattened-sheet render in this tree</td><td><code>tifxyz</code> I/O and lint exist; no produced flatten of PHerc0826 or PHerc0483B is committed here.</td><td>end-to-end render in-repo</td></tr>
+    <tr><td>No ink inference module</td><td>C3 (running released ink weights) is out of this package. No ink images ship here.</td><td>in-repo ink proof</td></tr>
+    <tr><td>No trained detector weights</td><td>The detector API and synthetic-data scaffold exist; production still uses the classical proxy until a checkpoint is trained on public labels.</td><td>trained C4</td></tr>
+    <tr><td>Nightly streak is code, not a log</td><td>The loop and dry-run are implemented; a 14-night unattended campaign log is not in this tree.</td><td>P2b exit metric</td></tr>
+    <tr><td>Filing registry is empty of prizes</td><td>The 72&nbsp;h / monthly invariant checker exists; it does not record a submitted Progress or First Letters kit.</td><td>P2c cadence proof</td></tr>
+    <tr><td>Level-5 hunt only</td><td>Density windows run on the 32× downsample; a sheet visible only at finer levels is invisible to the hunt.</td><td>fine-only sheets</td></tr>
+    <tr><td>Two volumes verified</td><td>Key layout and sparse-array behaviour were checked on the open-data bucket for PHerc0826 and PHerc0483B.</td><td>untested scrolls</td></tr>
+    <tr><td>No screenshots in the kit</td><td>Byte counts and commands, not pictures.</td><td>nothing</td></tr>
   </table>
   <p class="back"><a href="#contents">Contents</a> · <a href="#top">Top</a></p>
 </details>
 
 <details class="fold" id="embargo" open>
   <summary>7. Embargo and licensing</summary>
-  <p>Per our signed-off policy (2026-12-04): everything in a submission goes to the judges <strong>under embargo</strong>; we publish no discovery-derived renders publicly before the organizers release them — and, as stated above, no such renders exist yet. Reused Challenge data is CC-BY-NC 4.0 and is used only as its license permits, with no commercial reuse outside the Challenge licence.</p>
+  <p>This repository's own code is MIT (see <a href="../../../LICENSE"><code>LICENSE</code></a>). Reused Challenge data remains CC-BY-NC 4.0 and is used only as that license permits.</p>
+  <p>Discovery-derived text renders, if any are ever produced, go to the judges under embargo until the organizers release them. <code>vesuvius.evidence.build_first_letters_kit</code> refuses to write a first-letters render until a release flag is set. No such renders exist in this tree, so nothing embargoed is being published.</p>
   <p class="back"><a href="#contents">Contents</a> · <a href="#top">Top</a></p>
 </details>
 
 <details class="fold" id="artefacts" open>
   <summary>Appendix — filed evidence, verbatim</summary>
-  <p>File: <a href="probe-evidence-2026-12-06.json"><code>probe-evidence-2026-12-06.json</code></a> (live probe output, captured 2026-12-06; reproduced byte-for-byte by a fresh run on 2026-12-08 as described in Section&nbsp;3.2):</p>
+  <p>File: <a href="probe-evidence-2026-12-06.json"><code>probe-evidence-2026-12-06.json</code></a> (PHerc0826 P0 probe). Companion provenance: <a href="probe-rerun-2026-12-08.json"><code>probe-rerun-2026-12-08.json</code></a>, <a href="seedhunt-demo-2026-12-09.json"><code>seedhunt-demo-2026-12-09.json</code></a>.</p>
   <pre><code>{
   "scroll": "PHerc0826",
   "volume_id": "20250821151701",
@@ -397,7 +419,7 @@ VESUVIUS_LIVE=1 .venv-vesuvius/bin/python -m pytest tests -q -k vesuvius</code><
 </details>
 
 <footer>
-  <p>Companion documents in this kit folder: <a href="README.md"><code>README.md</code></a> (kit manifest), <a href="G4-FILING-CHECKLIST.md"><code>G4-FILING-CHECKLIST.md</code></a> (the ≤15-minute submission checklist), <a href="probe-evidence-2026-12-06.json"><code>probe-evidence-2026-12-06.json</code></a> (filed evidence), <a href="probe-rerun-2026-12-08.json"><code>probe-rerun-2026-12-08.json</code></a> (independent re-run of 2026-12-08, byte-identical), <a href="seedhunt-demo-2026-12-09.json"><code>seedhunt-demo-2026-12-09.json</code></a> (saved provenance of the seed-hunt reproduction run, t_626bd9d0), <a href="_outline.md"><code>_outline.md</code></a> (internal working outline this summary was authored from). Summary authored 2026-12-08; collapsible sections and table of contents added 2026-12-09; updated 2026-12-09 to reflect t_626bd9d0 (public repo, seedhunt filing candidate, current test counts). All linked public URLs and the probe re-run were verified live on 2026-12-08; the test counts above were re-measured on 2026-12-09.</p>
+  <p>Companion files in this folder: <a href="README.md"><code>README.md</code></a>, <a href="G4-FILING-CHECKLIST.md"><code>G4-FILING-CHECKLIST.md</code></a>, <a href="probe-evidence-2026-12-06.json"><code>probe-evidence-2026-12-06.json</code></a>, <a href="probe-rerun-2026-12-08.json"><code>probe-rerun-2026-12-08.json</code></a>, <a href="seedhunt-demo-2026-12-09.json"><code>seedhunt-demo-2026-12-09.json</code></a>. Package: <code>vesuvius/</code>. Tests: <code>tests/</code>. Filing-candidate write-up: <a href="../../progress-artifact-seedhunt.md"><code>docs/vesuvius/progress-artifact-seedhunt.md</code></a>. Campaign page: <a href="../../../campaign/index.html"><code>campaign/index.html</code></a>. Test counts on this page were measured with Python 3.11 against this checkout.</p>
 </footer>
 
 </body>
