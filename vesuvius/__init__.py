@@ -15,6 +15,12 @@ Implements the plumbing layers of the prize-pursuit architecture plan
   control, and train/predict-overlap gates a candidate must pass.
 - C6 :mod:`vesuvius.evidence` — submission-kit builder with
   embargo enforcement generated programmatically, not assembled by hand.
+- P2a :mod:`vesuvius.detector` — C4 detector seam (proxy + trained
+  checkpoint) with the C5-style eval harness and training scaffold.
+- P2b :mod:`vesuvius.nightly` — unattended nightly screening loop with
+  an auditable state file and streak counter (14-night exit metric).
+- P2c :mod:`vesuvius.filer` — 72 h First Letters filing registry and
+  the Dec–Mar monthly Progress invariant checker.
 
 C3 (ink model inference) and C7 (submission packaging/discord) are out of
 scope for this card; see the plan §7.

@@ -41,11 +41,13 @@ It is plumbing, not the filing claim — see the HOLD note in
 
 ## Layout
 
-- `vesuvius/` — Python package (streaming, **seedhunt**, tifxyz, screening,
-  validation, evidence, P0 probe)
+- `vesuvius/` — Python package (streaming, **seedhunt**, tifxyz,
+  screening, validation, evidence, P0 probe, and the P2 starters:
+  **detector** (P2a), **nightly** (P2b), **filer** (P2c))
 - `tests/` — offline suite plus opt-in live bucket tests (`VESUVIUS_LIVE=1`)
-- `docs/vesuvius/` — architecture, gate register, FL2 notes, kits, and
-  `progress-artifact-seedhunt.md` (the filing candidate)
+- `docs/vesuvius/` — architecture, gate register, FL2 notes, kits,
+  `p2-execution-plan.md` / `p2-starter-report.md` (the P2 kickoff),
+  and `progress-artifact-seedhunt.md` (the filing candidate)
 - `campaign/` — status page (`index.html` baked from `_data/action-items.json`)
 
 Large recon binaries (grown meshes, ink renders, zarr surfaces) live in
