@@ -130,3 +130,9 @@ and is *not* resurrected here. This document supersedes the probe pack as
 the filing candidate. The C1 2 MiB range-read probe stays in the repo as
 supporting plumbing (it demos the transport layer the hunt builds on),
 never as the claim.
+
+December 2026 Owner decision on `t_ccb38bfd`: **SKIP**. The January 2027
+Progress pack that points judges at *this* artifact is
+`docs/vesuvius/kits/2027-01/` (card `t_d7ff29f5`). Do not resubmit the
+HOLD probe pack. Owner G4 for January is `kits/2027-01/G4-FILING-CHECKLIST.md`.
+The hunt command above remains the independent verification.

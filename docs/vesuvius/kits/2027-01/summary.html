@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesuvius Challenge — January 2027 Progress kit #2</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #5a5a5a;
+    --accent: #7a2e1d;
+    --rule: #d8d3cb;
+    --bg: #fbfaf7;
+    --code-bg: #f1efe9;
+    --ok: #1d6b34;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    max-width: 52rem;
+    padding: 1.5rem 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.55;
+  }
+  h1 { font-size: 1.7rem; margin: 0 0 .25rem; color: var(--accent); }
+  .subtitle { color: var(--muted); font-style: italic; margin: 0 0 1rem; }
+  h2 { font-size: 1.25rem; margin-top: 2.2rem; border-bottom: 1px solid var(--rule); padding-bottom: .25rem; }
+  p, li { max-width: 68ch; }
+  a { color: var(--accent); }
+  .tldr {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+  }
+  .note {
+    background: #fff8ec; border: 1px solid #e3c98a; border-radius: 6px;
+    padding: .8rem 1rem; margin: 1rem 0;
+  }
+  .ok { color: var(--ok); font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .92rem; background: #fff; }
+  th, td { border: 1px solid var(--rule); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+  code, pre { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .85em; }
+  code { background: var(--code-bg); padding: .1em .3em; border-radius: 3px; }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--rule); border-radius: 6px;
+    padding: .9rem 1rem; overflow-x: auto; line-height: 1.4;
+    white-space: pre-wrap;
+  }
+  footer { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 1rem;
+    color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>January 2027 Progress kit #2</h1>
+  <p class="subtitle">Original public work in <code>joncraven/vesuvius-challenge</code>. Not the HOLD December probe pack.</p>
+</header>
+
+<div class="tldr">
+  <p><strong>Claim.</strong> A dependency-light, credential-free seed hunt that streams two public OME-Zarr pyramids over anonymous HTTP Range reads and emits growable surface seeds (surface-prediction ∩ CT-occupancy, NMS-spread). That is the step that made a 10-patch / ~29 cm² First-Letters search of PHerc0483B possible without downloading the 30+ GB source volume.</p>
+  <p><strong>Independent verification</strong> is a judge clone of <em>this</em> repository and the commands in <a href="#reproduce">§Reproduce</a>. It is <strong>not</strong> <code>scrollprize.org/get_started</code> and <strong>not</strong> tutorial5.</p>
+</div>
+
+<div class="note">
+  December 2026: Owner <strong>SKIP</strong> on card <code>t_ccb38bfd</code>. The C1 2 MiB range-read probe and any “open the organizers’ pages” path stay HOLD. Do not resubmit that pack.
+</div>
+
+<h2 id="reproduce">Reproduce (judge)</h2>
+<p>No AWS account, no API key, no private invite. ~1–3 minutes and ~40 MB for the hunt.</p>
+<pre><code>git clone https://github.com/joncraven/vesuvius-challenge.git
+cd vesuvius-challenge
+python3.11 -m venv .venv
+.venv/bin/pip install -e ".[dev,hunt]"
+.venv/bin/python -m pytest tests -q
+.venv/bin/python -m vesuvius.seedhunt \
+  --volume PHerc0483B/volumes/20251124083638-8.640um-1.2m-116keV-masked.zarr \
+  --surface PHerc0483B/representations/predictions/surfaces/20251124083638-surface-20260413222639-surface-m7-L0-th0.2.zarr \
+  --top 6 --nms 30 --exclude 32,115,113:42
+.venv/bin/python -m vesuvius.nightly --dry-run --state /tmp/nightly.json</code></pre>
+<p>Success for the hunt = these six seed lines and <code>bytes fetched: 39693470</code>:</p>
+<pre><code>seed xyz=(2800, 4752, 1072)  l5=(33, 148, 87)   solid=212/256
+seed xyz=(4944, 4016, 1104)  l5=(34, 125, 154)  solid=210/256
+seed xyz=(1712, 4880, 9680)  l5=(302, 152, 53)  solid=207/256
+seed xyz=(4848, 2672, 1104)  l5=(34, 83, 151)   solid=206/256
+seed xyz=(7824, 4240, 1040)  l5=(32, 132, 244)  solid=196/256
+seed xyz=(1904, 3472, 1040)  l5=(32, 108, 59)   solid=192/256</code></pre>
+<p>Full claim and honest gaps: <code>docs/vesuvius/progress-artifact-seedhunt.md</code>.</p>
+
+<h2>Why this is original</h2>
+<ol>
+  <li><strong>Occupancy gate</strong> — surface prediction ∩ CT matter at level 5 before seeding. A seed on a masked-zero CT hole makes the official renderer return an all-black surface with exit 0 (PHerc0826, 2026-12-07).</li>
+  <li><strong>Sparse-array discipline</strong> — ListObjectsV2 is authoritative; never GET a missing key.</li>
+  <li><strong>Integral-image density + NMS + footprint exclusion</strong> — one ~40 MB scan → independent patch candidates with a stated geometric separation.</li>
+  <li><strong>Bounded-budget streaming</strong> — <code>--max-bytes</code> (default 250 MB) reported exactly.</li>
+</ol>
+<p>None of these are steps in official onboarding. We do not claim <code>vc_grow_seg_from_seed</code>, <code>flatboi</code>, <code>vc_render_tifxyz</code>, or released ink weights — those are the organizers’ tools. Our claim is the seed-selection layer in front of them.</p>
+
+<h2>Bundled starters (same public repo)</h2>
+<table>
+  <tr><th>Piece</th><th>Run</th><th>Honest scope</th></tr>
+  <tr><td>P2a detector seam</td><td><code>vesuvius.detector</code> (offline tests)</td><td>Proxy + checkpoint contract; not a trained letter model</td></tr>
+  <tr><td>P2b nightly loop</td><td><code>python -m vesuvius.nightly --dry-run</code></td><td>One synthetic night; live window opens 2027-01-04</td></tr>
+  <tr><td>P2c filer</td><td><code>python -m vesuvius.filer --registry …</code></td><td>72 h + monthly kit invariant; zero FL kits until a C5 pass</td></tr>
+  <tr><td>Honest negatives</td><td><a href="honest-negatives.md">honest-negatives.md</a></td><td>0483B p01–p06 ink-dead; 0826 first patch negative</td></tr>
+</table>
+<p>Starter ledger: <code>docs/vesuvius/p2-starter-report.md</code>.</p>
+
+<h2>FL targets</h2>
+<p>PHerc0826 (scan 20250821151701) + PHerc0483B (volume 20251124083638). Fallback PHerc0268. G6 ≤500 GB scratch, range-reads only. G7 embargo + CC-BY-NC.</p>
+
+<h2>Out of this kit</h2>
+<ul>
+  <li>The HOLD December probe pack and its tutorial verification path.</li>
+  <li>3D Ink Detection (written NO-GO, separate card).</li>
+  <li>Grand Prize staffing.</li>
+  <li>Villa PRs — file even if none have merged.</li>
+</ul>
+
+<footer>
+  Staged 2026-12-11 on latin card t_d7ff29f5. Owner G4 click is not this HTML.
+  Form: G4-FILING-CHECKLIST.md.
+</footer>
+</body>
+</html>

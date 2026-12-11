@@ -28,6 +28,13 @@ Expected output and the full claim (with honest gaps) are in
 `docs/vesuvius/progress-artifact-seedhunt.md`. Saved provenance of a
 reference run: `docs/vesuvius/kits/2026-12/seedhunt-demo-2026-12-09.json`.
 
+January 2027 Progress kit #2 (the filing pack after December SKIP) is
+`docs/vesuvius/kits/2027-01/`. Independent verification is clone + the
+commands in that `summary.html` — not `scrollprize.org/get_started`.
+Owner G4 click: `docs/vesuvius/kits/2027-01/G4-FILING-CHECKLIST.md`.
+The HOLD December probe pack in `docs/vesuvius/kits/2026-12/` is not
+this submission.
+
 ## Supporting plumbing: the C1 range-read probe
 
 ```
