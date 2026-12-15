@@ -1,0 +1,165 @@
+epoch 00 loss 0.3482 ink 0.140 bg 0.124 auc None [10.6s]
+epoch 01 loss 0.3369 ink 0.152 bg 0.135 auc None [23.7s]
+epoch 02 loss 0.3260 ink 0.148 bg 0.121 auc None [28.9s]
+epoch 03 loss 0.3201 ink 0.140 bg 0.096 auc None [34.2s]
+epoch 04 loss 0.3223 ink 0.162 bg 0.122 auc None [38.3s]
+epoch 05 loss 0.3195 ink 0.129 bg 0.094 auc None [42.8s]
+epoch 06 loss 0.3174 ink 0.157 bg 0.121 auc None [46.9s]
+epoch 07 loss 0.3191 ink 0.118 bg 0.083 auc None [58.1s]
+epoch 08 loss 0.3190 ink 0.122 bg 0.092 auc None [64.8s]
+epoch 09 loss 0.3176 ink 0.132 bg 0.089 auc 0.6636 [93.0s]
+epoch 10 loss 0.3176 ink 0.120 bg 0.083 auc None [103.4s]
+epoch 11 loss 0.3191 ink 0.156 bg 0.113 auc None [115.2s]
+epoch 12 loss 0.3179 ink 0.135 bg 0.099 auc None [122.6s]
+epoch 13 loss 0.3180 ink 0.176 bg 0.131 auc None [127.8s]
+epoch 14 loss 0.3185 ink 0.116 bg 0.083 auc None [132.4s]
+epoch 15 loss 0.3176 ink 0.124 bg 0.083 auc None [137.9s]
+epoch 16 loss 0.3188 ink 0.132 bg 0.097 auc None [140.9s]
+epoch 17 loss 0.3178 ink 0.134 bg 0.092 auc None [159.3s]
+epoch 18 loss 0.3175 ink 0.151 bg 0.108 auc None [183.5s]
+epoch 19 loss 0.3181 ink 0.151 bg 0.109 auc 0.6672 [221.2s]
+epoch 20 loss 0.3170 ink 0.114 bg 0.084 auc None [264.3s]
+epoch 21 loss 0.3167 ink 0.128 bg 0.094 auc None [367.4s]
+epoch 22 loss 0.3172 ink 0.120 bg 0.088 auc None [466.3s]
+epoch 23 loss 0.3173 ink 0.155 bg 0.116 auc None [538.4s]
+epoch 24 loss 0.3165 ink 0.126 bg 0.107 auc None [610.7s]
+epoch 25 loss 0.3160 ink 0.135 bg 0.094 auc None [736.6s]
+epoch 26 loss 0.3161 ink 0.130 bg 0.128 auc None [775.3s]
+epoch 27 loss 0.3168 ink 0.110 bg 0.074 auc None [840.8s]
+epoch 28 loss 0.3171 ink 0.118 bg 0.089 auc None [890.9s]
+epoch 29 loss 0.3162 ink 0.121 bg nan auc 0.6693 [902.7s]
+epoch 30 loss 0.3154 ink 0.159 bg 0.109 auc None [913.6s]
+epoch 31 loss 0.3157 ink 0.133 bg 0.089 auc None [922.7s]
+epoch 32 loss 0.3166 ink 0.158 bg 0.122 auc None [933.5s]
+epoch 33 loss 0.3178 ink 0.128 bg 0.094 auc None [943.6s]
+epoch 34 loss 0.3164 ink 0.146 bg 0.173 auc None [954.0s]
+epoch 35 loss 0.3150 ink 0.108 bg 0.076 auc None [964.0s]
+epoch 36 loss 0.3166 ink 0.156 bg 0.109 auc None [974.3s]
+epoch 37 loss 0.3154 ink 0.144 bg 0.100 auc None [984.6s]
+epoch 38 loss 0.3152 ink 0.100 bg 0.079 auc None [997.2s]
+epoch 39 loss 0.3153 ink 0.156 bg 0.107 auc 0.6772 [1009.6s]
+epoch 40 loss 0.3154 ink 0.151 bg 0.106 auc None [1021.3s]
+epoch 41 loss 0.3146 ink 0.131 bg 0.133 auc None [1035.0s]
+epoch 42 loss 0.3149 ink 0.149 bg 0.107 auc None [1048.2s]
+epoch 43 loss 0.3147 ink 0.244 bg 0.099 auc None [1063.4s]
+epoch 44 loss 0.3140 ink 0.141 bg 0.092 auc None [1093.1s]
+epoch 45 loss 0.3147 ink 0.124 bg 0.082 auc None [1115.5s]
+epoch 46 loss 0.3133 ink 0.109 bg 0.111 auc None [1134.2s]
+epoch 47 loss 0.3136 ink 0.177 bg 0.122 auc None [1144.6s]
+epoch 48 loss 0.3141 ink 0.158 bg 0.117 auc None [1161.2s]
+epoch 49 loss 0.3129 ink 0.151 bg 0.099 auc 0.7002 [1181.7s]
+epoch 50 loss 0.3143 ink 0.135 bg nan auc None [1198.4s]
+epoch 51 loss 0.3138 ink 0.162 bg 0.107 auc None [1224.2s]
+epoch 52 loss 0.3139 ink 0.149 bg 0.104 auc None [1242.6s]
+epoch 53 loss 0.3134 ink 0.162 bg 0.111 auc None [1261.9s]
+epoch 54 loss 0.3125 ink 0.179 bg 0.117 auc None [1303.7s]
+epoch 55 loss 0.3127 ink 0.132 bg 0.087 auc None [1316.1s]
+epoch 56 loss 0.3125 ink 0.150 bg 0.101 auc None [1331.8s]
+epoch 57 loss 0.3120 ink 0.134 bg 0.091 auc None [1341.7s]
+epoch 58 loss 0.3122 ink 0.172 bg 0.125 auc None [1344.6s]
+epoch 59 loss 0.3120 ink 0.179 bg 0.117 auc 0.6904 [1349.2s]
+epoch 60 loss 0.3119 ink 0.163 bg 0.104 auc None [1355.9s]
+epoch 61 loss 0.3117 ink 0.159 bg 0.104 auc None [1361.8s]
+epoch 62 loss 0.3117 ink 0.154 bg 0.101 auc None [1367.3s]
+epoch 63 loss 0.3112 ink 0.128 bg 0.088 auc None [1371.3s]
+epoch 64 loss 0.3114 ink 0.149 bg 0.103 auc None [1379.4s]
+epoch 65 loss 0.3105 ink 0.171 bg 0.111 auc None [1383.0s]
+epoch 66 loss 0.3107 ink 0.161 bg 0.095 auc None [1389.4s]
+epoch 67 loss 0.3103 ink 0.176 bg 0.121 auc None [1395.3s]
+epoch 68 loss 0.3103 ink 0.180 bg 0.112 auc None [1398.9s]
+epoch 69 loss 0.3099 ink 0.166 bg 0.110 auc 0.6957 [1405.1s]
+epoch 70 loss 0.3100 ink 0.144 bg 0.089 auc None [1418.2s]
+epoch 71 loss 0.3097 ink 0.155 bg 0.094 auc None [1442.6s]
+epoch 72 loss 0.3092 ink 0.161 bg 0.101 auc None [1445.6s]
+epoch 73 loss 0.3092 ink 0.158 bg 0.099 auc None [1449.7s]
+epoch 74 loss 0.3100 ink 0.162 bg 0.102 auc None [1455.6s]
+epoch 75 loss 0.3092 ink 0.167 bg 0.091 auc None [1459.0s]
+epoch 76 loss 0.3087 ink 0.132 bg 0.079 auc None [1467.4s]
+epoch 77 loss 0.3091 ink 0.168 bg 0.148 auc None [1471.6s]
+epoch 78 loss 0.3082 ink 0.150 bg 0.086 auc None [1479.5s]
+epoch 79 loss 0.3089 ink 0.168 bg 0.096 auc 0.6991 [1483.8s]
+epoch 80 loss 0.3088 ink 0.164 bg 0.105 auc None [1494.1s]
+epoch 81 loss 0.3079 ink 0.165 bg 0.096 auc None [1498.4s]
+epoch 82 loss 0.3078 ink 0.167 bg 0.100 auc None [1505.6s]
+epoch 83 loss 0.3082 ink 0.170 bg 0.100 auc None [1511.9s]
+epoch 84 loss 0.3082 ink 0.183 bg 0.104 auc None [1519.7s]
+epoch 85 loss 0.3075 ink 0.156 bg 0.091 auc None [1523.1s]
+epoch 86 loss 0.3071 ink 0.199 bg 0.116 auc None [1530.5s]
+epoch 87 loss 0.3063 ink 0.156 bg 0.089 auc None [1538.6s]
+epoch 88 loss 0.3071 ink 0.132 bg 0.080 auc None [1547.6s]
+epoch 89 loss 0.3068 ink 0.158 bg 0.091 auc 0.7029 [1558.3s]
+epoch 90 loss 0.3066 ink 0.180 bg 0.101 auc None [1569.4s]
+epoch 91 loss 0.3074 ink 0.176 bg 0.096 auc None [1576.5s]
+epoch 92 loss 0.3071 ink 0.172 bg 0.105 auc None [1585.1s]
+epoch 93 loss 0.3077 ink 0.184 bg 0.114 auc None [1588.4s]
+epoch 94 loss 0.3058 ink 0.128 bg 0.075 auc None [1591.8s]
+epoch 95 loss 0.3053 ink 0.173 bg 0.099 auc None [1594.9s]
+epoch 96 loss 0.3047 ink 0.157 bg 0.095 auc None [1597.9s]
+epoch 97 loss 0.3060 ink 0.144 bg 0.086 auc None [1601.3s]
+epoch 98 loss 0.3076 ink 0.168 bg 0.091 auc None [1604.8s]
+epoch 99 loss 0.3055 ink 0.150 bg 0.076 auc 0.7071 [1616.1s]
+epoch 100 loss 0.3059 ink 0.146 bg 0.080 auc None [1640.9s]
+epoch 101 loss 0.3051 ink 0.150 bg 0.094 auc None [1647.9s]
+epoch 102 loss 0.3049 ink 0.150 bg 0.084 auc None [1650.8s]
+epoch 103 loss 0.3040 ink 0.168 bg 0.087 auc None [1656.7s]
+epoch 104 loss 0.3042 ink 0.135 bg 0.085 auc None [1660.6s]
+epoch 105 loss 0.3043 ink 0.181 bg 0.103 auc None [1664.5s]
+epoch 106 loss 0.3042 ink 0.182 bg 0.102 auc None [1668.7s]
+epoch 107 loss 0.3032 ink 0.189 bg 0.100 auc None [1672.6s]
+epoch 108 loss 0.3036 ink 0.155 bg 0.076 auc None [1675.8s]
+epoch 109 loss 0.3035 ink 0.172 bg 0.099 auc 0.7145 [1690.4s]
+epoch 110 loss 0.3030 ink 0.171 bg 0.088 auc None [1707.0s]
+epoch 111 loss 0.3030 ink 0.176 bg 0.098 auc None [1731.0s]
+epoch 112 loss 0.3027 ink 0.145 bg 0.077 auc None [1734.6s]
+epoch 113 loss 0.3026 ink 0.171 bg 0.092 auc None [1738.1s]
+epoch 114 loss 0.3031 ink 0.165 bg 0.091 auc None [1742.1s]
+epoch 115 loss 0.3035 ink 0.124 bg 0.076 auc None [1745.3s]
+epoch 116 loss 0.3032 ink 0.169 bg 0.089 auc None [1749.5s]
+epoch 117 loss 0.3025 ink 0.164 bg 0.090 auc None [1755.8s]
+epoch 118 loss 0.3027 ink 0.193 bg 0.109 auc None [1761.3s]
+epoch 119 loss 0.3025 ink 0.151 bg 0.084 auc 0.7168 [1774.0s]
+heldout fragment3-exposed      AUC 0.5347 AP 0.1513
+heldout fragment4-exposed      AUC 0.6073 AP 0.1579
+heldout fragment5-exposed      AUC 0.5846 AP 0.1164
+heldout pherc1667-w028         AUC 0.5717 AP 0.0748
+heldout fragment6-exposed      AUC 0.6242 AP 0.1864
+{
+  "checkpoint": "checkpoints/c4_cnn_v1.json",
+  "infer": "cnn_v1",
+  "objects": [
+    {
+      "object": "fragment3-exposed",
+      "tiles": 196,
+      "roc_auc": 0.5347,
+      "avg_precision": 0.1513
+    },
+    {
+      "object": "fragment4-exposed",
+      "tiles": 354,
+      "roc_auc": 0.6073,
+      "avg_precision": 0.1579
+    },
+    {
+      "object": "fragment5-exposed",
+      "tiles": 170,
+      "roc_auc": 0.5846,
+      "avg_precision": 0.1164
+    },
+    {
+      "object": "pherc1667-w028",
+      "tiles": 417,
+      "roc_auc": 0.5717,
+      "avg_precision": 0.0748
+    },
+    {
+      "object": "fragment6-exposed",
+      "tiles": 284,
+      "roc_auc": 0.6242,
+      "avg_precision": 0.1864
+    }
+  ],
+  "mean_roc_auc": 0.5845,
+  "mean_avg_precision": 0.1374,
+  "model_version": "cnn_v1"
+}
+C5 harness passed: False

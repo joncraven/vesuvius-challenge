@@ -174,10 +174,19 @@ class TrainedDetector(BaseDetector):
             )
         self.params = payload.get("params", {})
         self.model_name = payload.get("name", "trained")
+        self._infer_name = infer_name
         self._infer = INFERENCE_REGISTRY[infer_name]
         self.name = self.model_name
 
     def ink_map(self, window) -> np.ndarray:
+        if getattr(self, "_infer_name", "stub") == "cnn_v1":
+            from .c4_model import cnn_ink_map
+
+            return cnn_ink_map(
+                self._build_model(),
+                np.asarray(window, dtype=np.float32),
+                channels=int(self.params.get("channels", 1)),
+            )
         arr = np.asarray(window, dtype=np.float64)
         if arr.ndim != 2:
             raise ValueError("ink_map needs a 2-D window")
@@ -185,12 +194,51 @@ class TrainedDetector(BaseDetector):
         return model.predict(arr)
 
     def _build_model(self):
+        if getattr(self, "_infer_name", "stub") == "cnn_v1":
+            from .c4_model import load_cnn
+
+            weights = Path(self.params.get("weights", ""))
+            if not weights.is_absolute():
+                weights = self.checkpoint.parent / weights
+            return load_cnn(weights, self.params)
         return _StubModel(
             threshold=float(self.params.get("threshold", 0.5)),
             gain=float(self.params.get("gain", 1.0)),
         )
 
     def score(self, window, um_per_px: float, **kwargs) -> PatchScore:
+        if getattr(self, "_infer_name", None) == "cnn_v1":
+            # The CNN emits a probability map; the operating point is the
+            # calibrated p >= 0.5 (a pixel is ink if the model is more
+            # likely than not). The PatchScore is built directly from the
+            # binarized map with the shared component rules — re-threshold
+            # via score_patch would re-apply an absolute 0.5 to values
+            # already in {0,1}, and silence dense ink tiles.
+            from .screening import (
+                DEFAULT_MAX_COMPONENT_SIZE_PX,
+                DEFAULT_MIN_COMPONENT_SIZE_PX,
+                _component_sizes,
+                connected_components,
+            )
+
+            p = self.ink_map(window)
+            ink = p >= 0.5
+            labels, n = connected_components(ink)
+            sizes = _component_sizes(labels, n)
+            mn = int(kwargs.get("min_size_px", DEFAULT_MIN_COMPONENT_SIZE_PX))
+            mx = int(kwargs.get("max_size_px", DEFAULT_MAX_COMPONENT_SIZE_PX))
+            letter_like = sum(1 for s in sizes if mn <= s <= mx)
+            return PatchScore(
+                row_start=0,
+                col_start=0,
+                side_px=int(ink.shape[0]) if ink.ndim == 2 else 128,
+                um_per_px=um_per_px,
+                ink_mass=float(ink.mean()),
+                local_contrast=float(p.std()),
+                component_count=n,
+                letter_like_count=letter_like,
+                provenance="cnn_v1",
+            )
         # Trained detectors emit an ink map; fold it into the same
         # PatchScore shape via the proxy scorer so C5 sees one contract.
         return PROXY_SCORER(self.ink_map(window), um_per_px, **kwargs)
@@ -208,7 +256,13 @@ def _infer_stub(model: _StubModel, window) -> np.ndarray:
     return model.predict(window)
 
 
-INFERENCE_REGISTRY: dict[str, Callable] = {"stub": _infer_stub}
+def _infer_cnn_v1(model, window) -> np.ndarray:
+    from .c4_model import cnn_ink_map
+
+    return cnn_ink_map(model, window)
+
+
+INFERENCE_REGISTRY: dict[str, Callable] = {"stub": _infer_stub, "cnn_v1": _infer_cnn_v1}
 
 
 def train(
@@ -335,6 +389,7 @@ def eval_report(
     volume: str,
     n_folds: int = 4,
     community_baselines: Sequence[str] | None = None,
+    baseline_windows=None,
 ) -> EvalReport:
     """Grade a detector the way P2a's exit criterion asks: C5 harness on
     held-out fragments, with the proxy as the in-repo baseline.
@@ -345,9 +400,14 @@ def eval_report(
       detector must stay silent on known-inkless windows.
     - The proxy detector's P/R/F1 on the *same* folds is reported as the
       baseline so a trained detector's gain is a number, not an assertion.
+      ``baseline_windows`` (same length/order as ``windows``) lets a
+      CT-tile-fed trained detector be compared on the 2-D render view the
+      proxy consumes; defaults to ``windows``.
     - ``passed`` = negative control silent AND detector f1 >= proxy f1.
     """
     n = len(windows)
+    if baseline_windows is None:
+        baseline_windows = windows
     folds = heldout_split(n, n_folds=n_folds)
     fold_reports = []
     det_f1_sum = 0.0
@@ -355,10 +415,11 @@ def eval_report(
     base_f1_sum = 0.0
     for i, (train_spans, predict_spans) in enumerate(folds):
         pred_windows = [windows[j] for sp in predict_spans for j in range(*sp)]
+        pred_base = [baseline_windows[j] for sp in predict_spans for j in range(*sp)]
         pred_labels = [labels[j] for sp in predict_spans for j in range(*sp)]
         audit = audit_split(train_spans, predict_spans)
         det_prf = _prf(detector, pred_windows, um_per_px, pred_labels)
-        base_prf = _prf(base, pred_windows, um_per_px, pred_labels)
+        base_prf = _prf(base, pred_base, um_per_px, pred_labels)
         det_f1_sum += det_prf["f1"]
         base_f1_sum += base_prf["f1"]
         fold_reports.append(
@@ -369,7 +430,9 @@ def eval_report(
                 "baseline_proxy": base_prf,
             }
         )
-    nc: NegativeControlReport = negative_control_audit(negative_controls, um_per_px)
+    nc: NegativeControlReport = negative_control_audit(
+        negative_controls, um_per_px, scorer=lambda w: detector.score(w, um_per_px).score
+    )
     det_f1 = det_f1_sum / len(folds)
     base_f1 = base_f1_sum / len(folds)
     passed = nc.silent and det_f1 >= base_f1

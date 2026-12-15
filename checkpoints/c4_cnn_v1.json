@@ -1,0 +1,32 @@
+{
+  "infer": "cnn_v1",
+  "name": "c4-cnn-v1",
+  "params": {
+    "weights": "c4_cnn_v1.pt",
+    "channels": 16,
+    "base": 32,
+    "epochs": 120,
+    "lr": 0.003,
+    "seed": 0,
+    "device": "mps",
+    "corpus": "/tmp/p2a/corpus",
+    "train_objects": [
+      "pherc0139-w016",
+      "pherc0139-w017",
+      "pherc0139-w028",
+      "pherc0139-w039",
+      "fragment1-exposed",
+      "fragment2-exposed",
+      "phercparis4-w00",
+      "pherc0814-46527"
+    ],
+    "heldout_objects": [
+      "fragment3-exposed",
+      "fragment4-exposed",
+      "fragment5-exposed",
+      "pherc1667-w028",
+      "fragment6-exposed"
+    ],
+    "final_train_loss": 0.30254
+  }
+}

@@ -1,0 +1,14 @@
+train tiles torch.Size([3446, 16, 128, 128]) mps
+params 235457
+ep 25 loss 0.3149 ink 0.149 bg 0.106 sep 0.043 [239s]
+ep 50 loss 0.3068 ink 0.187 bg 0.100 sep 0.087 [405s]
+ep 75 loss 0.3039 ink 0.183 bg 0.101 sep 0.082 [566s]
+ep 100 loss 0.2988 ink 0.168 bg 0.071 sep 0.097 [727s]
+ep 125 loss 0.2962 ink 0.182 bg 0.095 sep 0.087 [884s]
+ep 150 loss 0.2905 ink 0.219 bg 0.099 sep 0.119 [1218s]
+== heldout eval
+fragment3-exposed      tile-AUC 0.6239 p>=.5 frac: pos 0.163 iso-neg nan worst nan
+fragment4-exposed      tile-AUC 0.6183 p>=.5 frac: pos 0.121 iso-neg nan worst nan
+fragment5-exposed      tile-AUC 0.6942 p>=.5 frac: pos 0.247 iso-neg 0.0355 worst 0.0355
+pherc1667-w028         tile-AUC 0.4259 p>=.5 frac: pos 0.003 iso-neg 0.0008 worst 0.0135
+fragment6-exposed      tile-AUC 0.5947 p>=.5 frac: pos 0.747 iso-neg 0.4039 worst 0.8078

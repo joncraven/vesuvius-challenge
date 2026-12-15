@@ -1,0 +1,39 @@
+{
+  "checkpoint": "checkpoints/c4_cnn_v1.json",
+  "infer": "cnn_v1",
+  "objects": [
+    {
+      "object": "fragment3-exposed",
+      "tiles": 196,
+      "roc_auc": 0.5347,
+      "avg_precision": 0.1513
+    },
+    {
+      "object": "fragment4-exposed",
+      "tiles": 354,
+      "roc_auc": 0.6073,
+      "avg_precision": 0.1579
+    },
+    {
+      "object": "fragment5-exposed",
+      "tiles": 170,
+      "roc_auc": 0.5846,
+      "avg_precision": 0.1164
+    },
+    {
+      "object": "pherc1667-w028",
+      "tiles": 417,
+      "roc_auc": 0.5717,
+      "avg_precision": 0.0748
+    },
+    {
+      "object": "fragment6-exposed",
+      "tiles": 284,
+      "roc_auc": 0.6242,
+      "avg_precision": 0.1864
+    }
+  ],
+  "mean_roc_auc": 0.5845,
+  "mean_avg_precision": 0.1374,
+  "model_version": "cnn_v1"
+}

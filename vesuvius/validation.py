@@ -19,7 +19,7 @@ gates as data, not memory:
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 
 from .screening import PatchScore, score_patch
@@ -89,15 +89,19 @@ def negative_control_audit(
     control_windows: Sequence,
     um_per_px: float,
     threshold: float = NEGATIVE_CONTROL_MAX_SCORE,
+    scorer: Callable | None = None,
 ) -> NegativeControlReport:
     """Run the scorer on known-inkless controls; require silence.
 
     ``control_windows`` are flattened renders of regions with no ink
     (different scroll's interior, or compressed/no-signal regions).
+    ``scorer`` overrides the proxy :func:`score_patch` so a trained
+    detector can be audited through its own :meth:`score` contract.
     """
     if not control_windows:
         raise ValueError("negative control needs at least one window (never certify on nothing)")
-    scores = [score_patch(w, um_per_px).score for w in control_windows]
+    score_fn = scorer or (lambda w: score_patch(w, um_per_px).score)
+    scores = [float(score_fn(w)) for w in control_windows]
     mean_top = max(scores)  # worst-case single control is what matters
     return NegativeControlReport(
         mean_top_score=mean_top,
