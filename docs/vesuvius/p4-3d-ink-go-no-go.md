@@ -120,6 +120,34 @@ risk the rules reward against ("works across many scrolls").
   the restart evidence; the prize itself stays open to anyone until the
   deadline.
 
+## Re-check addendum — 2026-12-16 (early look; verdict UNCHANGED: NO-GO)
+
+The dispatcher pulled the card forward of the planned 2026-12-20 written
+look, so the T1 re-check on disk was run today instead. Result is the same
+and one new datum deserves recording honestly:
+
+- **T1 (crop-only prototype) re-verified unmet.** No entrypoint in this repo
+  takes a raw ≤256³ CT cube and emits an ink volume (grep for a crop-only
+  path: zero hits in `vesuvius/`). Villa still ships `full_3d` plumbing
+  only, unaudited by us.
+- **New since 10 Dec: C4 ink CNN** (`c4_model.py`, `c4_train.py`, main @
+  435a22c, 2026-12-15). This is real 3D-aware ink work — per-plane
+  z-scored 16-plane CT input, InkNet v1 + v2-probe, leave-objects-out
+  cross-scroll eval (heldout Paris1/1667/0051), heldout tile-AUC 0.666,
+  P2a/C5 gate currently RED on negative-control silence. But it is **not**
+  the P4 prototype: it consumes *prepared* Expanded9 128×128×16 tile
+  stacks (a prepared-representation dependency, not a raw crop), and its
+  **train split includes PHerc0139 objects** — a 2027 Grand Prize reserved
+  volume — with no highest-z-third carve audit, so it is ineligible for P4
+  training data as-is. It does not meet T1/R1/R2 and does not flip the
+  verdict.
+- **R1, R2 unchanged** (no in-repo crop-only trainer, no reserved-region
+  smoke). **R3 (Owner compute/G14 reopen) still unanswered** as of this
+  look; the 15 Dec dashboard comment is a reschedule, not R3.
+
+The 2026-12-20 look should re-check T1/R1/R2 on disk again (C4 lineage
+notably) and restate R3 state. Restart conditions above are unchanged.
+
 ## Constraints check (card compliance)
 
 - G6 (scratch cap): honored — this determination streamed no volumes beyond
