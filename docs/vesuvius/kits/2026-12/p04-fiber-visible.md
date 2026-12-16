@@ -30,3 +30,17 @@ grown tifxyz, 28-slice zarr, and ink TIFFs stay outside this repository.
 VC3D binaries are used, not authored). G4 HOLD is unchanged: this patch does
 not by itself lift the filing decision, which remains an owner call against
 the seedhunt claim in `docs/vesuvius/progress-artifact-seedhunt.md`.
+
+## Changelog
+
+- 2026-12-16 — packet item **done** (`t_c3b4cf8f` verification pass against
+  `8de5988`): full offline suite `81 passed, 6 skipped` (3 live + 3 torch
+  skips); `VESUVIUS_LIVE=1 pytest tests -k vesuvius` → `41 passed`; kit test
+  file `tests/test_kit_2026_12_fiber_patch.py` 5/5. Independent vision
+  re-check on this committed PNG: fiber banding visible, zero letterforms —
+  honest negative for C5 stands. Jump-check cross-checked against the p04
+  rows in `docs/vesuvius/fl2-pherc0483b-fanout.md` (seed `(1712, 4880,
+  9680)`, 9.411 cm², 0 edges > 45). Note: "fiber" here is papyrus grain per
+  the design doc, not software-fiber logs/metrics (auto-decompose wording,
+  out of scope). No regressions in existing packet items; G4 HOLD and G7
+  embargo unchanged.

@@ -79,13 +79,21 @@ On any failure:
 
 ## Acceptance checklist (implement card)
 
-- [ ] Source was (1) internal p04 display artifacts or (2) one documented re-grow from seed `(1712, 4880, 9680)` — not upstream meshes, not tutorials.
-- [ ] Kit contains PNG + jump-check JSON + caption only; no tifxyz/zarr/ink binaries.
-- [ ] Caption states: grown from seedhunt p04 seed; fibers visible; 0 sheet-jump edges; honest negative for letters; grower not claimed.
-- [ ] Offline tests cover seed identity, jump-check, PNG size; no grower in CI.
-- [ ] `summary.html` does not send independent verification to official onboarding pages.
-- [ ] G4 stays HOLD unless the owner separately files seedhunt.
-- [ ] No software-fiber logs/metrics work.
-- [ ] On validation fail, kit files reverted; seedhunt provenance intact.
+Verified 2026-12-16 by `t_c3b4cf8f` against commit `8de5988`: full offline
+suite `81 passed, 6 skipped` (3 live + 3 torch); `VESUVIUS_LIVE=1 pytest
+tests -k vesuvius` → `41 passed`; `tests/test_kit_2026_12_fiber_patch.py`
+5/5; independent vision re-check on the committed PNG (1,173,756 B < 2 MiB
+cap): fiber banding visible, zero letterforms; jump-check JSON cross-checked
+against `docs/vesuvius/fl2-pherc0483b-fanout.md` p04 rows (seed, 9.411 cm²,
+0 edges > 45). Kit folder holds display artifacts only.
+
+- [x] Source was (1) internal p04 display artifacts or (2) one documented re-grow from seed `(1712, 4880, 9680)` — not upstream meshes, not tutorials.
+- [x] Kit contains PNG + jump-check JSON + caption only; no tifxyz/zarr/ink binaries.
+- [x] Caption states: grown from seedhunt p04 seed; fibers visible; 0 sheet-jump edges; honest negative for letters; grower not claimed.
+- [x] Offline tests cover seed identity, jump-check, PNG size; no grower in CI.
+- [x] `summary.html` does not send independent verification to official onboarding pages.
+- [x] G4 stays HOLD unless the owner separately files seedhunt.
+- [x] No software-fiber logs/metrics work.
+- [x] On validation fail, kit files reverted; seedhunt provenance intact. (n/a — validation passed)
 
 Downstream: `t_2bc55b1c` implements this spec; `t_c3b4cf8f` verifies. Audit `t_c918a26e` may still NO-GO a *new grow* if p04 display files are recovered — that is compatible with source step (1).
