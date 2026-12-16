@@ -19,6 +19,9 @@ the judges already run.
        Candidate (2026-12-09, `t_626bd9d0`): the streaming seed hunt —
        `docs/vesuvius/progress-artifact-seedhunt.md`, repo now **public**.
        Filing remains an owner call against that doc's honest-gaps list.
+       Update (`t_2bc55b1c`): the in-kit p04 fiber-visible patch
+       (`p04-fiber-visible.md`) evidences growability for one seed but does
+       **not** lift this HOLD by itself.
 4. [ ] Comment **HOLD** on card `t_3567c7ce` (already the recast) so G4 stays
        closed to filing until that bar is met.
 

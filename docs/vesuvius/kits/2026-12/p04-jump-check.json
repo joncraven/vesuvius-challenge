@@ -1,0 +1,18 @@
+{
+  "patch": "p04",
+  "scroll": "PHerc0483B",
+  "volume_id": "20251124083638",
+  "fullres_seed_xyz": [
+    1712,
+    4880,
+    9680
+  ],
+  "grown_area_cm2": 9.411089,
+  "source": "pherc0483b-fanout-jump-checks.json (t_ed3ab9e3, 2026-12-09), p04 row",
+  "edges": 62971,
+  "p50": 20.07,
+  "p99": 20.1,
+  "p100": 20.16,
+  "edges_gt45": 0,
+  "verdict": "no sheet jumps"
+}

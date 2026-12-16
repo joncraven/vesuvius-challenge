@@ -300,8 +300,21 @@
   <h3>3.3 Regression tests</h3>
   <p>Measured on this checkout with Python 3.11: <code>pytest tests</code> collects 72 tests. Offline: <span class="ok">69 passed, 3 skipped</span> (the skips are the live-bucket tests). <code>VESUVIUS_LIVE=1 pytest tests</code> enables those three. Layout: 38 pipeline tests, 6 seed-hunt, 7 detector, 10 nightly, 8 filer, 3 live.</p>
 
-  <h3>3.4 Screenshots / images</h3>
-  <p>This pack contains <strong>no screenshots or images</strong>. Claims are byte counts, JSON provenance, and commands. The official in-browser exercise at <a href="https://scrollprize.org/get_started">scrollprize.org/get_started</a> shows what the Challenge pipeline is for; it does not verify this repository.</p>
+  <h3>3.4 A fiber-visible grown patch (p04)</h3>
+  <p>Growability of one listed seed is now evidenced in-kit. Seed&nbsp;3 of
+  <a href="seedhunt-demo-2026-12-09.json"><code>seedhunt-demo-2026-12-09.json</code></a>
+  — full-res <code>(1712, 4880, 9680)</code> — was grown with
+  <code>vc_grow_seg_from_seed</code> into a 9.41&nbsp;cm² patch, flattened, and
+  rendered. <a href="p04-fiber-maxproj.png"><code>p04-fiber-maxproj.png</code></a>
+  is the flatten's max-intensity projection with papyrus fiber banding visible;
+  <a href="p04-jump-check.json"><code>p04-jump-check.json</code></a> records the
+  sheet-jump check (0 edges &gt; 45&nbsp;voxels); the caption
+  <a href="p04-fiber-visible.md"><code>p04-fiber-visible.md</code></a> ties seed,
+  PNG and jump-check together. It is an honest negative for letters (no
+  letterforms), and we do not claim the organizers' grower.</p>
+
+  <h3>3.5 Screenshots / images</h3>
+  <p>Aside from the single p04 flatten view in Section&nbsp;3.4, this pack contains no screenshots. Claims are byte counts, JSON provenance, and commands. The official in-browser exercise at <a href="https://scrollprize.org/get_started">scrollprize.org/get_started</a> shows what the Challenge pipeline is for; it does not verify this repository.</p>
   <p class="back"><a href="#contents">Contents</a> · <a href="#top">Top</a></p>
 </details>
 

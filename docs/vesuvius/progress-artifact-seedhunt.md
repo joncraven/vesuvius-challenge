@@ -107,7 +107,11 @@ seed-selection layer in front of them, and the command above verifies
    not "we found letters."
 2. **Validation is indirect.** The hunt reproduces our own committed seed
    provenance; the letters-proof loop (C5, 10 legible letters in 4 cm²)
-   has not yet fired on any volume.
+   has not yet fired on any volume. Update (`t_2bc55b1c`, 2026-12):
+   growability for **one** listed seed (p04, `(1712, 4880, 9680)`) is now
+   evidenced in-kit — a fiber-visible grown flatten with a clean sheet-jump
+   check in `docs/vesuvius/kits/2026-12/p04-fiber-visible.md`. Letters
+   remain unfound; that honest negative stands.
 3. **Level-5 grid assumption.** Density windows run on the 32× downsample;
    a sheet visible only at finer levels is invisible to the hunt. Not
    tested against a volume where that matters.
