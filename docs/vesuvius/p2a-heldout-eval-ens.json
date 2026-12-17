@@ -1,0 +1,66 @@
+{
+  "checkpoint": "checkpoints/c4_cnn_tile_ens_v1.json",
+  "infer": "cnn_tile_ens_v1",
+  "tile_theta": 0.77653,
+  "ink_thresh": 0.02,
+  "objects": [
+    {
+      "object": "fragment3-exposed",
+      "tiles": 196,
+      "roc_auc": 0.6237,
+      "avg_precision": 0.6781,
+      "inked_tiles": 112,
+      "isolated_controls": 0,
+      "controls_fired": 0,
+      "max_control_prob": 0.0,
+      "recall_at_theta": 0.6607
+    },
+    {
+      "object": "fragment4-exposed",
+      "tiles": 354,
+      "roc_auc": 0.5849,
+      "avg_precision": 0.5531,
+      "inked_tiles": 176,
+      "isolated_controls": 0,
+      "controls_fired": 0,
+      "max_control_prob": 0.0,
+      "recall_at_theta": 0.9205
+    },
+    {
+      "object": "fragment5-exposed",
+      "tiles": 170,
+      "roc_auc": 0.6864,
+      "avg_precision": 0.5482,
+      "inked_tiles": 65,
+      "isolated_controls": 1,
+      "controls_fired": 0,
+      "max_control_prob": 0.7763,
+      "recall_at_theta": 0.8923
+    },
+    {
+      "object": "pherc1667-w028",
+      "tiles": 417,
+      "roc_auc": 0.4918,
+      "avg_precision": 0.1646,
+      "inked_tiles": 60,
+      "isolated_controls": 104,
+      "controls_fired": 0,
+      "max_control_prob": 0.4494,
+      "recall_at_theta": 0.0
+    },
+    {
+      "object": "fragment6-exposed",
+      "tiles": 284,
+      "roc_auc": 0.6149,
+      "avg_precision": 0.5872,
+      "inked_tiles": 136,
+      "isolated_controls": 2,
+      "controls_fired": 1,
+      "max_control_prob": 0.9187,
+      "recall_at_theta": 0.9632
+    }
+  ],
+  "mean_roc_auc": 0.6003,
+  "mean_avg_precision": 0.5062,
+  "model_version": "cnn_tile_ens_v1"
+}

@@ -1,0 +1,97 @@
+{
+  "detector_version": "0.1.0",
+  "detector_name": "c4-cnn-tile-ens-v1",
+  "volume": "expanded9-heldout",
+  "n_folds": 4,
+  "folds": [
+    {
+      "fold": 0,
+      "overlap_finding": null,
+      "detector": {
+        "precision": 1.0,
+        "recall": 0.6957,
+        "f1": 0.8205
+      },
+      "baseline_proxy": {
+        "precision": 1.0,
+        "recall": 0.6087,
+        "f1": 0.7568
+      }
+    },
+    {
+      "fold": 1,
+      "overlap_finding": null,
+      "detector": {
+        "precision": 1.0,
+        "recall": 0.9565,
+        "f1": 0.9778
+      },
+      "baseline_proxy": {
+        "precision": 1.0,
+        "recall": 0.9565,
+        "f1": 0.9778
+      }
+    },
+    {
+      "fold": 2,
+      "overlap_finding": null,
+      "detector": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      },
+      "baseline_proxy": {
+        "precision": 0.6364,
+        "recall": 1.0,
+        "f1": 0.7778
+      }
+    },
+    {
+      "fold": 3,
+      "overlap_finding": null,
+      "detector": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "baseline_proxy": {
+        "precision": 0.8696,
+        "recall": 1.0,
+        "f1": 0.9302
+      }
+    }
+  ],
+  "negative_control": {
+    "mean_top_score": 0.0,
+    "max_score": 0.0,
+    "n_controls": 13,
+    "silent": true,
+    "threshold": 0.05
+  },
+  "baseline_proxy": {
+    "f1": 0.8607
+  },
+  "community_baselines": [
+    "Vesuvius Challenge ink models (GGNN/VX-series) \u2014 pixel-ink F1 on in-domain holdouts; not re-run here, cited only"
+  ],
+  "passed": true,
+  "heldout_objects": [
+    "fragment3-exposed",
+    "fragment4-exposed",
+    "fragment5-exposed",
+    "pherc1667-w028",
+    "fragment6-exposed"
+  ],
+  "train_objects": [
+    "pherc0139-w016",
+    "pherc0139-w017",
+    "pherc0139-w028",
+    "pherc0139-w039",
+    "fragment1-exposed",
+    "fragment2-exposed",
+    "phercparis4-w00",
+    "pherc0814-46527"
+  ],
+  "n_windows": 93,
+  "n_negative_controls": 13
+}

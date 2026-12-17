@@ -527,12 +527,22 @@ def evaluate_heldout_tiles(corpus_dir: Path | str, checkpoint: Path | str) -> di
     import torch
 
     payload = json.loads(Path(checkpoint).read_text())
-    weights = Path(payload["params"]["weights"])
-    if not weights.is_absolute():
-        weights = Path(checkpoint).parent / weights
-    net = load_tile_cnn(weights, payload["params"])
-    theta = float(payload["params"].get("tile_theta", 0.5))
     persistence = bool(payload["params"].get("persistence", False))
+    if payload.get("infer") == "cnn_tile_ens_v1":
+        from .c4_model import load_tile_ensemble
+
+        nets = load_tile_ensemble(payload["params"], base_dir=Path(checkpoint).parent)
+        agg = payload["params"].get("agg", "mean")
+    else:
+        nets = None
+        net = None
+        agg = "mean"
+    if nets is None:
+        weights = Path(payload["params"]["weights"])
+        if not weights.is_absolute():
+            weights = Path(checkpoint).parent / weights
+        net = load_tile_cnn(weights, payload["params"])
+    theta = float(payload["params"].get("tile_theta", 0.5))
     corpus_dir = Path(corpus_dir)
 
     report = {
@@ -543,7 +553,13 @@ def evaluate_heldout_tiles(corpus_dir: Path | str, checkpoint: Path | str) -> di
     for obj in HELDOUT_OBJECTS:
         with np.load(corpus_dir / f"{obj}.npz") as z:
             X, Y, M, RC = z["X"], z["Y"], z["M"], z["RC"]
-        p = _tile_probs_on(net, derive_channels(X, persistence=persistence), torch.device("cpu"))
+        Xd = derive_channels(X, persistence=persistence)
+        if nets is not None:
+            from .c4_model import ens_tile_probs
+
+            p = ens_tile_probs(nets, Xd.astype(np.float32), agg=agg)
+        else:
+            p = _tile_probs_on(net, Xd, torch.device("cpu"))
         inkf = (Y & M).sum((1, 2)) / np.maximum(M.sum((1, 2)), 1)
         has = (inkf > report["ink_thresh"]).astype(np.float32)
         auc, ap = _pixel_roc(has, p) if 0 < has.sum() < len(has) else (float("nan"),) * 2

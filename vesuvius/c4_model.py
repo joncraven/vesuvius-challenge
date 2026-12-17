@@ -299,33 +299,57 @@ def load_tile_ensemble(params: dict, base_dir: Path | str | None = None) -> list
 
 
 def ens_tile_probs(nets: list, tiles: np.ndarray, batch_size: int = 128,
-                   agg: str = "mean") -> np.ndarray:
+                   agg: str | float = "mean") -> np.ndarray:
     """Member-consensus tile letterform probability for a stack (N,C,H,W).
 
     ``agg="mean"`` averages per-member :func:`tile_probs`; ``agg="median"``
-    takes the member median (majority-of-seeds consensus — robust to one
-    member's hallucination instead of merely diluting it). Rationale
-    (measured, run 2569): the mineral-blob false positives that pin the
-    silence gate are single-network hallucinations — seeds of the
-    identical architecture and training recipe disagree on blob evidence
-    sites while agreeing on real letterforms — so consensus across seeds
-    decorrelates exactly the failure mode that survives every single-net
-    lever (capacity, topk, block-pooling, geometry, polarity, control
-    upweighting).
+    takes the member median; any numeric ``agg`` (e.g. ``0.95``) is the
+    member-quantile — the upper-confidence consensus that survived the
+    harness frontier (run 2577: mean/median leave the inkless-tile
+    hallucination tail above every usable theta; the 0.95 quantile of a
+    10-seed panel keeps the negative-control line at 0.7918 where fold F1
+    0.866 >= proxy 0.8607). Rationale (measured): the mineral-blob false
+    positives that pin the silence gate are single-network
+    hallucinations — seeds of the identical architecture and training
+    recipe disagree on blob evidence sites while agreeing on real
+    letterforms — so consensus across seeds decorrelates exactly the
+    failure mode that survives every single-net lever (capacity, topk,
+    block-pooling, geometry, polarity, control upweighting).
     """
     import torch
 
+    q = _agg_quantile(agg)
     outs = []
     with torch.no_grad():
         for i0 in range(0, len(tiles), batch_size):
             xb = torch.from_numpy(np.ascontiguousarray(tiles[i0 : i0 + batch_size]))
             probs = [torch.sigmoid(net(xb)[1]) for net in nets]
             s = torch.stack(probs, 0)
-            outs.append((s.mean(0) if agg != "median" else s.median(0).values).numpy())
+            if q is None:
+                outs.append(s.mean(0).numpy())
+            elif agg == "median":
+                outs.append(s.median(0).values.numpy())
+            else:
+                outs.append(torch.quantile(s.float(), q, dim=0).numpy())
     return np.concatenate(outs)
 
 
-def ens_tile_prob(nets: list, tile: np.ndarray, agg: str = "mean") -> float:
+def _agg_quantile(agg) -> float | None:
+    """Quantile for member aggregation: mean->None, median->0.5, number->q."""
+    if isinstance(agg, str):
+        a = agg.strip().lower()
+        if a in ("mean", ""):
+            return None
+        if a == "median":
+            return 0.5
+        try:
+            return float(a)
+        except ValueError:
+            return None
+    return float(agg)
+
+
+def ens_tile_prob(nets: list, tile: np.ndarray, agg: str | float = "mean") -> float:
     """Member-consensus tile letterform probability for one (C,H,W) window."""
     return float(ens_tile_probs(nets, np.asarray(tile, dtype=np.float32)[None], agg=agg)[0])
 
