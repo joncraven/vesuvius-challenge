@@ -1,0 +1,40 @@
+{
+  "infer": "cnn_tile_v1",
+  "name": "c4-cnn-tile-v1",
+  "params": {
+    "weights": "c4_cnn_tile_v1.pt",
+    "channels": 18,
+    "base": 32,
+    "epochs": 120,
+    "lr": 0.003,
+    "seed": 0,
+    "device": "mps",
+    "corpus": "/tmp/p2a/corpus",
+    "ink_thresh": 0.02,
+    "topk": 8,
+    "arch": "v1",
+    "persistence": true,
+    "signflip": true,
+    "tile_theta": 0.93246,
+    "theta_calib_tiles": 390,
+    "theta_margin": 1.05,
+    "train_objects": [
+      "pherc0139-w016",
+      "pherc0139-w017",
+      "pherc0139-w028",
+      "pherc0139-w039",
+      "fragment1-exposed",
+      "fragment2-exposed",
+      "phercparis4-w00",
+      "pherc0814-46527"
+    ],
+    "heldout_objects": [
+      "fragment3-exposed",
+      "fragment4-exposed",
+      "fragment5-exposed",
+      "pherc1667-w028",
+      "fragment6-exposed"
+    ],
+    "final_train_loss": 0.83597
+  }
+}

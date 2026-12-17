@@ -1,0 +1,112 @@
+epoch 00 loss 0.8105 tile pos 0.518 neg 0.239 negmax 0.892 sep 0.279 [6.0s]
+epoch 01 loss 0.8084 tile pos 0.521 neg 0.239 negmax 0.900 sep 0.282 [11.5s]
+epoch 02 loss 0.8052 tile pos 0.531 neg 0.241 negmax 0.903 sep 0.290 [17.0s]
+epoch 03 loss 0.8074 tile pos 0.512 neg 0.228 negmax 0.883 sep 0.284 [23.3s]
+epoch 04 loss 0.8026 tile pos 0.519 neg 0.236 negmax 0.904 sep 0.283 [28.9s]
+epoch 05 loss 0.8008 tile pos 0.535 neg 0.251 negmax 0.905 sep 0.284 [34.9s]
+epoch 06 loss 0.8013 tile pos 0.539 neg 0.242 negmax 0.920 sep 0.297 [40.7s]
+epoch 07 loss 0.8060 tile pos 0.535 neg 0.240 negmax 0.915 sep 0.295 [46.2s]
+epoch 08 loss 0.8018 tile pos 0.519 neg 0.228 negmax 0.898 sep 0.291 [51.9s]
+epoch 09 loss 0.8000 tile pos 0.527 neg 0.234 negmax 0.910 sep 0.293 [57.6s]
+epoch 10 loss 0.7994 tile pos 0.526 neg 0.226 negmax 0.917 sep 0.300 [63.7s]
+epoch 11 loss 0.8036 tile pos 0.524 neg 0.227 negmax 0.918 sep 0.296 [69.4s]
+epoch 12 loss 0.8033 tile pos 0.522 neg 0.224 negmax 0.907 sep 0.298 [75.0s]
+epoch 13 loss 0.7970 tile pos 0.541 neg 0.242 negmax 0.928 sep 0.299 [80.3s]
+epoch 14 loss 0.8023 tile pos 0.520 neg 0.224 negmax 0.921 sep 0.296 [86.6s]
+epoch 15 loss 0.8001 tile pos 0.529 neg 0.232 negmax 0.912 sep 0.297 [92.2s]
+epoch 16 loss 0.8026 tile pos 0.528 neg 0.242 negmax 0.913 sep 0.286 [97.9s]
+epoch 17 loss 0.8014 tile pos 0.524 neg 0.238 negmax 0.904 sep 0.287 [103.7s]
+epoch 18 loss 0.8000 tile pos 0.523 neg 0.230 negmax 0.913 sep 0.293 [109.7s]
+epoch 19 loss 0.8015 tile pos 0.534 neg 0.236 negmax 0.916 sep 0.298 [115.3s]
+epoch 20 loss 0.7980 tile pos 0.526 neg 0.233 negmax 0.913 sep 0.293 [121.1s]
+epoch 21 loss 0.8015 tile pos 0.529 neg 0.232 negmax 0.911 sep 0.297 [126.8s]
+epoch 22 loss 0.8036 tile pos 0.522 neg 0.231 negmax 0.910 sep 0.291 [132.5s]
+epoch 23 loss 0.7998 tile pos 0.525 neg 0.238 negmax 0.906 sep 0.287 [138.0s]
+epoch 24 loss 0.8002 tile pos 0.532 neg 0.239 negmax 0.922 sep 0.294 [143.8s]
+epoch 25 loss 0.7975 tile pos 0.530 neg 0.233 negmax 0.913 sep 0.298 [149.5s]
+epoch 26 loss 0.7988 tile pos 0.506 neg 0.216 negmax 0.909 sep 0.290 [155.1s]
+epoch 27 loss 0.8020 tile pos 0.527 neg 0.230 negmax 0.922 sep 0.297 [160.9s]
+epoch 28 loss 0.7983 tile pos 0.536 neg 0.238 negmax 0.917 sep 0.298 [166.6s]
+epoch 29 loss 0.7995 tile pos 0.529 neg 0.241 negmax 0.915 sep 0.289 [172.3s]
+epoch 30 loss 0.8009 tile pos 0.534 neg 0.246 negmax 0.902 sep 0.287 [195.3s]
+epoch 31 loss 0.8020 tile pos 0.518 neg 0.225 negmax 0.914 sep 0.293 [218.5s]
+epoch 32 loss 0.7974 tile pos 0.517 neg 0.229 negmax 0.915 sep 0.288 [240.8s]
+epoch 33 loss 0.7974 tile pos 0.528 neg 0.232 negmax 0.926 sep 0.296 [260.6s]
+epoch 34 loss 0.8004 tile pos 0.534 neg 0.236 negmax 0.932 sep 0.298 [279.0s]
+epoch 35 loss 0.7987 tile pos 0.537 neg 0.243 negmax 0.931 sep 0.294 [298.5s]
+epoch 36 loss 0.7991 tile pos 0.502 neg 0.216 negmax 0.895 sep 0.285 [314.7s]
+epoch 37 loss 0.7950 tile pos 0.529 neg 0.226 negmax 0.916 sep 0.302 [338.1s]
+epoch 38 loss 0.7982 tile pos 0.543 neg 0.244 negmax 0.935 sep 0.299 [358.4s]
+epoch 39 loss 0.8009 tile pos 0.526 neg 0.236 negmax 0.932 sep 0.290 [376.6s]
+heldout fragment3-exposed      tileAUC 0.6114 AP 0.6665 recall@theta 0.0 controls 0/0 fired
+heldout fragment4-exposed      tileAUC 0.5709 AP 0.5347 recall@theta 0.0 controls 0/0 fired
+heldout fragment5-exposed      tileAUC 0.6809 AP 0.5325 recall@theta 0.0 controls 0/1 fired
+heldout pherc1667-w028         tileAUC 0.4972 AP 0.1705 recall@theta 0.0 controls 0/104 fired
+heldout fragment6-exposed      tileAUC 0.6230 AP 0.5858 recall@theta 0.0 controls 0/2 fired
+{
+  "checkpoint": "/tmp/p2a/finetune/c4_cnn_tile_v1.json",
+  "infer": "cnn_tile_v1",
+  "tile_theta": 0.979087,
+  "ink_thresh": 0.02,
+  "objects": [
+    {
+      "object": "fragment3-exposed",
+      "tiles": 196,
+      "roc_auc": 0.6114,
+      "avg_precision": 0.6665,
+      "inked_tiles": 112,
+      "isolated_controls": 0,
+      "controls_fired": 0,
+      "max_control_prob": 0.0,
+      "recall_at_theta": 0.0
+    },
+    {
+      "object": "fragment4-exposed",
+      "tiles": 354,
+      "roc_auc": 0.5709,
+      "avg_precision": 0.5347,
+      "inked_tiles": 176,
+      "isolated_controls": 0,
+      "controls_fired": 0,
+      "max_control_prob": 0.0,
+      "recall_at_theta": 0.0
+    },
+    {
+      "object": "fragment5-exposed",
+      "tiles": 170,
+      "roc_auc": 0.6809,
+      "avg_precision": 0.5325,
+      "inked_tiles": 65,
+      "isolated_controls": 1,
+      "controls_fired": 0,
+      "max_control_prob": 0.7517,
+      "recall_at_theta": 0.0
+    },
+    {
+      "object": "pherc1667-w028",
+      "tiles": 417,
+      "roc_auc": 0.4972,
+      "avg_precision": 0.1705,
+      "inked_tiles": 60,
+      "isolated_controls": 104,
+      "controls_fired": 0,
+      "max_control_prob": 0.4084,
+      "recall_at_theta": 0.0
+    },
+    {
+      "object": "fragment6-exposed",
+      "tiles": 284,
+      "roc_auc": 0.623,
+      "avg_precision": 0.5858,
+      "inked_tiles": 136,
+      "isolated_controls": 2,
+      "controls_fired": 0,
+      "max_control_prob": 0.8941,
+      "recall_at_theta": 0.0
+    }
+  ],
+  "mean_roc_auc": 0.5967,
+  "mean_avg_precision": 0.498,
+  "model_version": "cnn_tile_v1"
+}
+C5 harness passed: False

@@ -1,0 +1,15 @@
+== TRAIN (blob-gate calibration pool) ==
+pherc0139-w016 pos dense_hi mean/p95: [0.086, 0.115]
+pherc0139-w017 pos dense_hi mean/p95: [0.082, 0.106]
+pherc0139-w028 pos dense_hi mean/p95: [0.068, 0.094]
+pherc0139-w039 pos dense_hi mean/p95: [0.069, 0.091]
+fragment1-exposed pos dense_hi mean/p95: [0.058, 0.067]
+fragment2-exposed pos dense_hi mean/p95: [0.059, 0.07]
+phercparis4-w00 pos dense_hi mean/p95: [0.071, 0.089]
+pherc0814-46527 pos dense_hi mean/p95: [0.068, 0.093]
+== HELDOUT ==
+fragment3-exposed pos: [0.058, 0.075] fired(iso,p,feat): []
+fragment4-exposed pos: [0.054, 0.064] fired(iso,p,feat): []
+fragment5-exposed pos: [0.066, 0.08] fired(iso,p,feat): []
+pherc1667-w028 pos: [0.066, 0.093] fired(iso,p,feat): []
+fragment6-exposed pos: [0.059, 0.066] fired(iso,p,feat): []
