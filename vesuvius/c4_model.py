@@ -40,6 +40,7 @@ import numpy as np
 
 MODEL_VERSION = "cnn_v1"
 TILE_MODEL_VERSION = "cnn_tile_v1"
+TILE_ENS_MODEL_VERSION = "cnn_tile_ens_v1"
 CT_PLANES = 16
 
 
@@ -274,6 +275,65 @@ def tile_probs(net, tiles: np.ndarray, batch_size: int = 256) -> np.ndarray:
             )
             out.append(torch.sigmoid(logit).numpy())
     return np.concatenate(out)
+
+
+def load_tile_ensemble(params: dict, base_dir: Path | str | None = None) -> list:
+    """Rebuild every member net of a ``cnn_tile_ens_v1`` checkpoint.
+
+    ``params["members"]`` is a list of single-model param dicts (each with
+    its own ``weights`` and architecture params). Relative weight paths
+    resolve against ``base_dir`` (the checkpoint directory), keeping the
+    checkpoint portable. All members share the corpus channel derivation
+    (per-plane z, optional persistence channels), so one derived window
+    feeds every member unchanged.
+    """
+    nets = []
+    for m in params.get("members", []):
+        w = Path(m.get("weights", ""))
+        if not w.is_absolute() and base_dir is not None:
+            w = Path(base_dir) / w
+        nets.append(load_tile_cnn(w, m))
+    if not nets:
+        raise ValueError("ensemble checkpoint has no members")
+    return nets
+
+
+def ens_tile_probs(nets: list, tiles: np.ndarray, batch_size: int = 128,
+                   agg: str = "mean") -> np.ndarray:
+    """Member-consensus tile letterform probability for a stack (N,C,H,W).
+
+    ``agg="mean"`` averages per-member :func:`tile_probs`; ``agg="median"``
+    takes the member median (majority-of-seeds consensus — robust to one
+    member's hallucination instead of merely diluting it). Rationale
+    (measured, run 2569): the mineral-blob false positives that pin the
+    silence gate are single-network hallucinations — seeds of the
+    identical architecture and training recipe disagree on blob evidence
+    sites while agreeing on real letterforms — so consensus across seeds
+    decorrelates exactly the failure mode that survives every single-net
+    lever (capacity, topk, block-pooling, geometry, polarity, control
+    upweighting).
+    """
+    import torch
+
+    outs = []
+    with torch.no_grad():
+        for i0 in range(0, len(tiles), batch_size):
+            xb = torch.from_numpy(np.ascontiguousarray(tiles[i0 : i0 + batch_size]))
+            probs = [torch.sigmoid(net(xb)[1]) for net in nets]
+            s = torch.stack(probs, 0)
+            outs.append((s.mean(0) if agg != "median" else s.median(0).values).numpy())
+    return np.concatenate(outs)
+
+
+def ens_tile_prob(nets: list, tile: np.ndarray, agg: str = "mean") -> float:
+    """Member-consensus tile letterform probability for one (C,H,W) window."""
+    return float(ens_tile_probs(nets, np.asarray(tile, dtype=np.float32)[None], agg=agg)[0])
+
+
+def ens_ink_map(nets: list, window, channels: int = 1) -> np.ndarray:
+    """Member-mean ink map (audit view; the decision head is the tile head)."""
+    maps = [cnn_ink_map(net, window, channels=channels) for net in nets]
+    return np.mean(np.stack(maps, 0), axis=0)
 
 
 def cnn_ink_map(net, window, channels: int = 1) -> np.ndarray:

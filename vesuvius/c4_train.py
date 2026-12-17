@@ -626,9 +626,14 @@ def run_c5_harness(
     from .detector import TrainedDetector, eval_report
 
     payload = json.loads(Path(checkpoint).read_text())
-    weights = Path(payload["params"]["weights"])
-    if not weights.is_absolute():
-        weights = Path(checkpoint).parent / weights
+    if payload.get("infer") == "cnn_tile_ens_v1":
+        # Ensemble: weights live inside each params["members"] entry;
+        # load_tile_ensemble resolves them relative to the checkpoint dir.
+        pass
+    else:
+        weights = Path(payload["params"]["weights"])
+        if not weights.is_absolute():
+            weights = Path(checkpoint).parent / weights
     det = TrainedDetector(checkpoint)
 
     rng = np.random.default_rng(seed)

@@ -179,6 +179,12 @@ class TrainedDetector(BaseDetector):
         self.name = self.model_name
 
     def ink_map(self, window) -> np.ndarray:
+        if getattr(self, "_infer_name", "stub") == "cnn_tile_ens_v1":
+            from .c4_model import ens_ink_map
+
+            members = self.params.get("members", [])
+            channels = int(members[0].get("channels", self.params.get("channels", 1))) if members else 1
+            return ens_ink_map(self._build_model(), window, channels=channels)
         if getattr(self, "_infer_name", "stub") in ("cnn_v1", "cnn_tile_v1"):
             from .c4_model import cnn_ink_map
 
@@ -194,6 +200,14 @@ class TrainedDetector(BaseDetector):
         return model.predict(arr)
 
     def _build_model(self):
+        if getattr(self, "_infer_name", "stub") == "cnn_tile_ens_v1":
+            from .c4_model import load_tile_ensemble
+
+            cached = getattr(self, "_ens_cache", None)
+            if cached is None:
+                cached = load_tile_ensemble(self.params, base_dir=self.checkpoint.parent)
+                self._ens_cache = cached
+            return cached
         if getattr(self, "_infer_name", "stub") == "cnn_tile_v1":
             from .c4_model import load_tile_cnn
 
@@ -214,6 +228,33 @@ class TrainedDetector(BaseDetector):
         )
 
     def score(self, window, um_per_px: float, **kwargs) -> PatchScore:
+        if getattr(self, "_infer_name", None) == "cnn_tile_ens_v1":
+            # Same tile-decision contract as cnn_tile_v1, but p is the mean
+            # over ensemble members (see c4_model.ens_tile_probs). theta is
+            # calibrated on TRAIN isolated inkless tiles under the same
+            # ensemble scoring, so the silence promise transfers exactly.
+            from .c4_model import ens_tile_prob
+            from .screening import PRIZE_LETTERS_REQUIRED
+
+            p = ens_tile_prob(self._build_model(), np.asarray(window, dtype=np.float32),
+                              agg=str(self.params.get("agg", "mean")))
+            theta = float(self.params.get("tile_theta", 0.5))
+            pmap = self.ink_map(window)
+            fire = p >= theta
+            return PatchScore(
+                row_start=0,
+                col_start=0,
+                side_px=int(np.asarray(window).shape[-1]),
+                um_per_px=um_per_px,
+                ink_mass=float(pmap.mean()),
+                local_contrast=float(pmap.std()),
+                component_count=PRIZE_LETTERS_REQUIRED if fire else 0,
+                letter_like_count=PRIZE_LETTERS_REQUIRED if fire else 0,
+                provenance=(
+                    f"cnn_tile_ens_v1 n={len(self.params.get('members', []))} "
+                    f"p={p:.4f} theta={theta:.4f}"
+                ),
+            )
         if getattr(self, "_infer_name", None) == "cnn_tile_v1":
             # Tile-decision contract: the fused net's tile head answers the
             # exact question the C5 harness grades — "does this window
@@ -303,10 +344,17 @@ def _infer_cnn_tile_v1(model, window) -> np.ndarray:
     return cnn_ink_map(model, window)
 
 
+def _infer_cnn_tile_ens_v1(model, window) -> np.ndarray:
+    from .c4_model import ens_ink_map
+
+    return ens_ink_map(model, window)
+
+
 INFERENCE_REGISTRY: dict[str, Callable] = {
     "stub": _infer_stub,
     "cnn_v1": _infer_cnn_v1,
     "cnn_tile_v1": _infer_cnn_tile_v1,
+    "cnn_tile_ens_v1": _infer_cnn_tile_ens_v1,
 }
 
 

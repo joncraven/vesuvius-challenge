@@ -182,6 +182,48 @@ def test_theta_calibration_is_heldout_blind():
     assert "HELDOUT_OBJECTS" not in src
 
 
+def test_tile_ensemble_contract(tmp_path):
+    """cnn_tile_ens_v1 checkpoint: member nets load, mean-p score, fire/silence."""
+    pytest.importorskip("torch")
+    import torch
+
+    from vesuvius.c4_model import build_tile_net, ens_tile_prob
+    from vesuvius.screening import PRIZE_LETTERS_REQUIRED
+
+    member_params = []
+    for i in range(2):
+        net = build_tile_net(channels=4, base=2)
+        w = tmp_path / f"m{i}.pt"
+        torch.save(net.state_dict(), w)
+        member_params.append({"weights": f"m{i}.pt", "channels": 4, "base": 2})
+    ck = tmp_path / "ens.json"
+    ck.write_text(json.dumps({
+        "infer": "cnn_tile_ens_v1", "name": "c4-cnn-tile-ens-v1",
+        "params": {"members": member_params, "tile_theta": 0.5, "channels": 4},
+    }))
+    det = TrainedDetector(ck)
+    window = np.random.default_rng(11).normal(size=(4, 64, 64)).astype(np.float32)
+    p = ens_tile_prob(det._build_model(), window)
+    assert 0.0 <= p <= 1.0
+    sc = det.score(window, um_per_px=9.0)
+    assert sc.provenance.startswith("cnn_tile_ens_v1 n=2")
+    if p >= 0.5:
+        assert sc.letter_like_count == PRIZE_LETTERS_REQUIRED
+    else:
+        assert sc.letter_like_count == 0
+        assert sc.score == 0.0
+    # mean ink map through the shared seam
+    assert det.ink_map(window).shape == (64, 64)
+    # ensemble mean equals mean of member probs (decorrelation contract)
+    from vesuvius.c4_model import load_tile_cnn, tile_prob
+
+    manual = float(np.mean([
+        tile_prob(load_tile_cnn(tmp_path / f"m{i}.pt", member_params[i]), window)
+        for i in range(2)
+    ]))
+    assert abs(manual - p) < 1e-6
+
+
 def test_checkpoint_from_weights_absolute_elsewhere(tmp_path):
     """Weights outside the checkpoint dir keep an absolute path reference."""
     from vesuvius.c4_model import checkpoint_from_weights
