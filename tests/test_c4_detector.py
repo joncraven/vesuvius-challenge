@@ -122,7 +122,64 @@ def test_cnn_ink_map_2d_backcompat(tmp_path):
 
 def test_registry_has_cnn_entry():
     assert "cnn_v1" in dt.INFERENCE_REGISTRY
+    assert "cnn_tile_v1" in dt.INFERENCE_REGISTRY
     assert "stub" in dt.INFERENCE_REGISTRY
+
+
+# ------------------------------------------------------------- tile model
+
+def test_tile_net_forward_shapes():
+    pytest.importorskip("torch")
+    import torch
+
+    from vesuvius.c4_model import build_tile_net
+
+    net = build_tile_net(channels=16, base=4)
+    x = torch.randn(2, 16, 128, 128)
+    m, t = net(x)
+    assert m.shape == (2, 1, 128, 128)  # pixel map head
+    assert t.shape == (2,)  # tile logit
+
+
+def test_tile_checkpoint_roundtrip_and_fire(tmp_path):
+    """Fused net checkpoint → TrainedDetector fires/silences at theta."""
+    pytest.importorskip("torch")
+    import torch
+
+    from vesuvius.c4_model import build_tile_net, checkpoint_from_weights, tile_prob
+    from vesuvius.screening import PRIZE_LETTERS_REQUIRED
+
+    net = build_tile_net(channels=4, base=2)
+    w = tmp_path / "t.pt"
+    torch.save(net.state_dict(), w)
+    ck = checkpoint_from_weights(
+        w, tmp_path / "t.json", {"channels": 4, "base": 2, "tile_theta": 0.5},
+        name="c4-cnn-tile-v1", infer="cnn_tile_v1",
+    )
+    det = TrainedDetector(ck)
+    assert det.name == "c4-cnn-tile-v1"
+    window = np.random.default_rng(5).normal(size=(4, 64, 64)).astype(np.float32)
+    p = tile_prob(det._build_model(), window)
+    sc = det.score(window, um_per_px=9.0)
+    assert sc.provenance.startswith("cnn_tile_v1")
+    if p >= 0.5:
+        assert sc.letter_like_count == PRIZE_LETTERS_REQUIRED
+    else:
+        assert sc.letter_like_count == 0
+        assert sc.score == 0.0
+    # ink_map still works through the shared seam
+    assert det.ink_map(window).shape == (64, 64)
+
+
+def test_theta_calibration_is_heldout_blind():
+    """calibrate_tile_theta only consumes TRAIN objects (source-level check)."""
+    import inspect
+
+    from vesuvius import c4_train
+
+    src = inspect.getsource(c4_train.calibrate_tile_theta)
+    assert "TRAIN_OBJECTS" in src
+    assert "HELDOUT_OBJECTS" not in src
 
 
 def test_checkpoint_from_weights_absolute_elsewhere(tmp_path):

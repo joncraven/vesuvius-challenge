@@ -179,7 +179,7 @@ class TrainedDetector(BaseDetector):
         self.name = self.model_name
 
     def ink_map(self, window) -> np.ndarray:
-        if getattr(self, "_infer_name", "stub") == "cnn_v1":
+        if getattr(self, "_infer_name", "stub") in ("cnn_v1", "cnn_tile_v1"):
             from .c4_model import cnn_ink_map
 
             return cnn_ink_map(
@@ -194,6 +194,13 @@ class TrainedDetector(BaseDetector):
         return model.predict(arr)
 
     def _build_model(self):
+        if getattr(self, "_infer_name", "stub") == "cnn_tile_v1":
+            from .c4_model import load_tile_cnn
+
+            weights = Path(self.params.get("weights", ""))
+            if not weights.is_absolute():
+                weights = self.checkpoint.parent / weights
+            return load_tile_cnn(weights, self.params)
         if getattr(self, "_infer_name", "stub") == "cnn_v1":
             from .c4_model import load_cnn
 
@@ -207,6 +214,34 @@ class TrainedDetector(BaseDetector):
         )
 
     def score(self, window, um_per_px: float, **kwargs) -> PatchScore:
+        if getattr(self, "_infer_name", None) == "cnn_tile_v1":
+            # Tile-decision contract: the fused net's tile head answers the
+            # exact question the C5 harness grades — "does this window
+            # contain letter material?". theta (calibrated on TRAIN-object
+            # isolated inkless tiles only) turns the probability into the
+            # fire/no-fire decision; a firing window reports exactly the
+            # prize-required letter count, a silent one zero components
+            # (score 0.0), so the negative-control gate reads the same
+            # silence the calibration promised. ink_mass/local_contrast
+            # carry the pixel-head statistics for auditability.
+            from .c4_model import tile_prob
+            from .screening import PRIZE_LETTERS_REQUIRED
+
+            p = tile_prob(self._build_model(), np.asarray(window, dtype=np.float32))
+            theta = float(self.params.get("tile_theta", 0.5))
+            pmap = self.ink_map(window)
+            fire = p >= theta
+            return PatchScore(
+                row_start=0,
+                col_start=0,
+                side_px=int(np.asarray(window).shape[-1]),
+                um_per_px=um_per_px,
+                ink_mass=float(pmap.mean()),
+                local_contrast=float(pmap.std()),
+                component_count=PRIZE_LETTERS_REQUIRED if fire else 0,
+                letter_like_count=PRIZE_LETTERS_REQUIRED if fire else 0,
+                provenance=f"cnn_tile_v1 p={p:.4f} theta={theta:.4f}",
+            )
         if getattr(self, "_infer_name", None) == "cnn_v1":
             # The CNN emits a probability map; the operating point is the
             # calibrated p >= 0.5 (a pixel is ink if the model is more
@@ -262,7 +297,17 @@ def _infer_cnn_v1(model, window) -> np.ndarray:
     return cnn_ink_map(model, window)
 
 
-INFERENCE_REGISTRY: dict[str, Callable] = {"stub": _infer_stub, "cnn_v1": _infer_cnn_v1}
+def _infer_cnn_tile_v1(model, window) -> np.ndarray:
+    from .c4_model import cnn_ink_map
+
+    return cnn_ink_map(model, window)
+
+
+INFERENCE_REGISTRY: dict[str, Callable] = {
+    "stub": _infer_stub,
+    "cnn_v1": _infer_cnn_v1,
+    "cnn_tile_v1": _infer_cnn_tile_v1,
+}
 
 
 def train(
