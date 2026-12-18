@@ -148,6 +148,39 @@ and one new datum deserves recording honestly:
 The 2026-12-20 look should re-check T1/R1/R2 on disk again (C4 lineage
 notably) and restate R3 state. Restart conditions above are unchanged.
 
+## Re-check addendum — 2026-12-18 (R3 ANSWERED; verdict on disk UNCHANGED: NO-GO; restart lane OPEN)
+
+The Owner answered the R3 question on the card (2026-12-18): **"R3" was
+never a real gate.** Compute is delegated by kanban dispatch — if a task
+exists and is prioritized, the resource is allocated. No budget re-open was
+ever owed, and no work was being held back pending approval. The blockage
+was ours: the technical bars (T1 crop-only prototype, T2 segmentation-free
+inference, T3 reserved-z ban audit) are engineering work, not funding.
+
+Disk re-check today (not the calendar):
+
+- **T1 still unmet.** No entrypoint in `vesuvius/` takes a raw ≤256³ CT
+  cube and emits an ink volume. Villa still ships `full_3d` plumbing only.
+- **New since 16 Dec, assessed honestly: C5 harness went GREEN**
+  (`cnn_tile_ens_v1`, 10-seed consensus, theta 0.77653, fold F1 0.8662,
+  vesuvius-challenge main @ 2b09294). Still **not** the P4 prototype: same
+  two disqualifiers as the 16 Dec addendum — it consumes prepared
+  Expanded9 tile stacks, not a raw crop, and `c4_corpus.py` trains on
+  pherc0139 objects with no highest-z-third carve audit.
+- **R1/R2 unmet.** No crop-only trainer wired to a carve list; no
+  reserved-region smoke.
+
+**Because R3 evaporated, the restart path is now kanban work, not an Owner
+gate.** The NO-GO stays the written verdict (it is accurate on disk), but
+the lane is OPEN and executing: Week-1 cards are on the board under
+t_6f013e83 — t_82abad32 (init lineage audit), t_44a602ca (reserved-z carve
+inventory), t_a6e02866 (crop-only stub + carve-filtered `full_3d` trainer
+wiring, depends on both), t_65437100 (final written checkpoint at execution
+day). The scheduled 2026-12-20 "written look" duty moved to t_65437100.
+Per the Owner's directive, do not expect the P4 lane to idle until 2027-01-10;
+GO is posted only when R1+R2 hold on evidence. No G14 click. Prize facts
+unchanged: $150,000, 2027-01-10 23:59 PT.
+
 ## Constraints check (card compliance)
 
 - G6 (scratch cap): honored — this determination streamed no volumes beyond
