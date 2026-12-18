@@ -7,8 +7,11 @@ kind of cadence that survives an overnight campaign. This module keeps
 the audit trail that proves them and fails loud when either breaks.
 
 - :class:`FilingRegistry` — one entry per C5 pass:
-  ``(c5_pass_id, pass_ts, kit_id, filed_ts)``. The 72 h invariant is a
-  derived boolean (``within_72h``), never typed by hand.
+  ``(c5_pass_id, pass_ts, kit_id, kit_frozen_ts, g11, filed_ts)``. The
+  72 h invariant is a derived boolean (``within_72h``), never typed by
+  hand. The G10 click (``close_filing``) refuses to land before the G11
+  spot-check clears (explicit approval or the 48 h default-pass), so the
+  gate register's ordering is enforced by the audit trail, not memory.
 - :func:`check_filing_invariant` — any pass older than 72 h with no kit
   is a violation; wire it into the nightly loop as a pre-ship gate so a
   broken cadence blocks the next filing instead of quietly accruing.
@@ -32,9 +35,12 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-FILER_VERSION = "0.1.0"
+FILER_VERSION = "0.2.0"
 
 FILING_WINDOW = timedelta(hours=72)
+
+# G11 visual spot-check: async-approved, default-pass after 48 h (gate register).
+G11_DEFAULT_PASS_H = 48.0
 
 # The monthly Progress cadence window (schedule P2c exit: Dec–Mar).
 PROGRESS_MONTHS = ("2026-12", "2027-01", "2027-02", "2027-03")
@@ -44,6 +50,10 @@ KITS_ROOT_DEFAULT = "docs/vesuvius/kits"
 
 class FilingError(RuntimeError):
     pass
+
+
+class OwnerActionError(FilingError):
+    """An owner-gate action (G9/G10/G11) recorded out of order or out of window."""
 
 
 def _ts(value: str | datetime) -> datetime:
@@ -59,9 +69,17 @@ def _ts(value: str | datetime) -> datetime:
 @dataclass
 class FilingEntry:
     c5_pass_id: str
-    pass_ts: str            # ISO-8601 UTC when C5 cleared
+    pass_ts: str            # ISO-8601 UTC when C5 cleared — the clock starts here
+    volume: str = ""
     kit_id: str | None = None
-    filed_ts: str | None = None  # ISO-8601 UTC when the kit was actually filed
+    kit_path: str | None = None
+    kit_frozen_ts: str | None = None   # when evidence.build_first_letters_kit froze the kit
+    g11_approved_ts: str | None = None # explicit Owner approval; else default-pass at +48 h
+    vetoed: bool = False               # G11 reject: kit cleared, C5 must re-run
+    veto_ts: str | None = None         # when the veto landed (audit trail)
+    g9_release_ts: str | None = None   # embargo un-flags (G9); optional, owner's leisure
+    filed_ts: str | None = None        # G10 form click — closes the 72 h clock
+    filed_by: str | None = None        # who clicked (owner or backup signer)
 
     def within_72h(self) -> bool | None:
         """True/False once filed; None while the 72 h clock is still open."""
@@ -76,12 +94,31 @@ class FilingEntry:
         """Unfiled and already past the 72 h window."""
         return self.filed_ts is None and self.age_hours(as_of) > FILING_WINDOW.total_seconds() / 3600.0
 
+    def g11_clear_ts(self) -> datetime | None:
+        """When the spot-check gate opens: explicit approval, or default-pass
+        48 h after the kit freeze (gate register: async-approved default-pass)."""
+        if self.vetoed:
+            return None
+        if self.g11_approved_ts:
+            return _ts(self.g11_approved_ts)
+        if self.kit_frozen_ts:
+            return _ts(self.kit_frozen_ts) + timedelta(hours=G11_DEFAULT_PASS_H)
+        return None
+
     def as_dict(self) -> dict:
         return {
             "c5_pass_id": self.c5_pass_id,
             "pass_ts": self.pass_ts,
+            "volume": self.volume,
             "kit_id": self.kit_id,
+            "kit_path": self.kit_path,
+            "kit_frozen_ts": self.kit_frozen_ts,
+            "g11_approved_ts": self.g11_approved_ts,
+            "vetoed": self.vetoed,
+            "veto_ts": self.veto_ts,
+            "g9_release_ts": self.g9_release_ts,
             "filed_ts": self.filed_ts,
+            "filed_by": self.filed_by,
             "within_72h": self.within_72h(),
         }
 
@@ -92,27 +129,109 @@ def as_of_dt(dt: datetime) -> datetime:
 
 @dataclass
 class FilingRegistry:
-    """The audit trail behind the 72 h invariant."""
+    """The audit trail behind the 72 h invariant.
+
+    Lifecycle per C5 pass (the P2c runbook in
+    ``docs/vesuvius/p2c-filing-runbook.md`` walks each call):
+
+    - :meth:`record_pass` — clock starts at the C5 pass timestamp;
+    - :meth:`record_kit_frozen` — the evidence kit (mesh + render +
+      overlay + dims + methodology + manifest) is frozen in the repo;
+    - :meth:`record_g11` / :meth:`veto` — the 48 h default-pass spot check;
+    - :meth:`close_filing` — the owner's G10 form click (agents never click);
+    - :meth:`record_g9` — optional embargo un-flag, never blocks filing.
+    """
 
     entries: list[FilingEntry] = field(default_factory=list)
 
-    def record_pass(self, c5_pass_id: str, pass_ts: str | datetime) -> FilingEntry:
+    def record_pass(self, c5_pass_id: str, pass_ts: str | datetime,
+                    volume: str = "") -> FilingEntry:
         existing = self.get(c5_pass_id)
         if existing:
             return existing
-        e = FilingEntry(c5_pass_id=c5_pass_id, pass_ts=_ts(pass_ts).isoformat())
+        e = FilingEntry(c5_pass_id=c5_pass_id, pass_ts=_ts(pass_ts).isoformat(),
+                        volume=volume)
         self.entries.append(e)
         return e
 
-    def record_filing(self, c5_pass_id: str, kit_id: str,
-                      filed_ts: str | datetime) -> FilingEntry:
+    def _require(self, c5_pass_id: str) -> FilingEntry:
         e = self.get(c5_pass_id)
         if e is None:
             raise FilingError(f"no recorded C5 pass {c5_pass_id!r}; a filing "
                               "without a recorded pass is how cadence dies")
-        e.kit_id = kit_id
-        e.filed_ts = _ts(filed_ts).isoformat()
         return e
+
+    def record_kit_frozen(self, c5_pass_id: str, kit_id: str, kit_path: str,
+                          frozen_ts: str | datetime) -> FilingEntry:
+        e = self._require(c5_pass_id)
+        if e.kit_frozen_ts and e.kit_id == kit_id:
+            return e  # idempotent rebuild of the same kit keeps the first freeze
+        e.kit_id = kit_id
+        e.kit_path = str(kit_path)
+        e.kit_frozen_ts = _ts(frozen_ts).isoformat()
+        e.vetoed = False  # a re-frozen kit is a fresh spot-check object
+        e.g11_approved_ts = None
+        return e
+
+    def record_g11(self, c5_pass_id: str, approved_ts: str | datetime) -> FilingEntry:
+        e = self._require(c5_pass_id)
+        if e.kit_frozen_ts is None:
+            raise OwnerActionError(f"{c5_pass_id}: nothing to spot-check — no frozen kit")
+        e.g11_approved_ts = _ts(approved_ts).isoformat()
+        e.vetoed = False
+        return e
+
+    def veto(self, c5_pass_id: str, veto_ts: str | datetime) -> FilingEntry:
+        """G11 reject: the render failed the visual spot-check. The filing
+        is cleared; C5 must re-run before any refiling (gate register)."""
+        e = self._require(c5_pass_id)
+        e.vetoed = True
+        e.veto_ts = _ts(veto_ts).isoformat()  # audit only; a re-frozen kit re-opens the clock check
+        e.kit_id = None
+        e.kit_path = None
+        e.kit_frozen_ts = None
+        e.g11_approved_ts = None
+        return e
+
+    def record_g9(self, c5_pass_id: str, release_ts: str | datetime) -> FilingEntry:
+        e = self._require(c5_pass_id)
+        e.g9_release_ts = _ts(release_ts).isoformat()
+        return e
+
+    def close_filing(self, c5_pass_id: str, filed_ts: str | datetime,
+                     filed_by: str = "owner") -> FilingEntry:
+        """Record the G10 form click. Fails loud if the spot-check gate
+        (explicit approval or the 48 h default-pass) has not opened — a
+        filing that skipped G11 is exactly the cadence bug the registry
+        exists to catch."""
+        e = self._require(c5_pass_id)
+        clear = e.g11_clear_ts()
+        when = _ts(filed_ts)
+        if clear is None:
+            raise OwnerActionError(
+                f"{c5_pass_id}: cannot file — kit not frozen or G11 vetoed"
+                + (f" (filed_ts {when.isoformat()} ignored)" if e.filed_ts is None else ""))
+        if when < clear:
+            raise OwnerActionError(
+                f"{c5_pass_id}: G10 click at {when.isoformat()} precedes G11 "
+                f"clear at {clear.isoformat()} — wait for approval or the 48 h default-pass")
+        e.filed_ts = when.isoformat()
+        e.filed_by = filed_by
+        return e
+
+    def record_filing(self, c5_pass_id: str, kit_id: str,
+                      filed_ts: str | datetime) -> FilingEntry:
+        """Legacy two-step (pass -> filed) recording; also freezes the kit
+        at the filing timestamp so a kit-less historical entry still
+        satisfies the gate ordering."""
+        e = self._require(c5_pass_id)
+        if e.kit_frozen_ts is None:
+            e.kit_id = kit_id
+            e.kit_frozen_ts = _ts(filed_ts).isoformat()
+            # legacy entries carry no separate spot-check record; treat the
+            # filing itself as G11-cleared so the ordering gate stays honest
+            e.g11_approved_ts = _ts(filed_ts).isoformat()
+        return self.close_filing(c5_pass_id, filed_ts)
 
     def get(self, c5_pass_id: str) -> FilingEntry | None:
         return next((e for e in self.entries if e.c5_pass_id == c5_pass_id), None)
@@ -134,8 +253,7 @@ class FilingRegistry:
     @classmethod
     def load(cls, path: Path | str) -> "FilingRegistry":
         payload = json.loads(Path(path).read_text(encoding="utf-8"))
-        entries = [FilingEntry(c5_pass_id=e["c5_pass_id"], pass_ts=e["pass_ts"],
-                               kit_id=e.get("kit_id"), filed_ts=e.get("filed_ts"))
+        entries = [FilingEntry(**{k: v for k, v in e.items() if k != "within_72h"})
                    for e in payload.get("entries", [])]
         return cls(entries=entries)
 

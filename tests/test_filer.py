@@ -8,6 +8,7 @@ from vesuvius import filer as fl
 from vesuvius.filer import (
     FilingError,
     FilingRegistry,
+    OwnerActionError,
     check_filing_invariant,
     monthly_invariant,
     monthly_progress_tracker,
@@ -89,6 +90,86 @@ def test_monthly_tracker_finds_kits(tmp_path):
     (tmp_path / "2027-03").mkdir()
     (tmp_path / "2027-03" / "summary.html").write_text("x")
     assert monthly_invariant(kits_root=tmp_path)
+
+
+# ------------------------------------------------ v0.2 filing lifecycle (P2c)
+
+
+def test_clock_starts_at_pass_not_kit():
+    """The 72 h invariant is pass_ts -> filed_ts, even if the kit freezes late."""
+    reg = FilingRegistry()
+    reg.record_pass("p01", T0, volume="PHerc0826")
+    reg.record_kit_frozen("p01", "kit-p01", "docs/vesuvius/kits/2027-01/kit-p01",
+                          "2027-01-05T04:00:00+00:00")
+    reg.record_g11("p01", "2027-01-06T00:00:00+00:00")
+    e = reg.close_filing("p01", "2027-01-07T20:00:00+00:00")  # 68 h after pass
+    assert e.within_72h() is True
+
+
+def test_g10_before_g11_clear_raises():
+    reg = FilingRegistry()
+    reg.record_pass("p01", T0)
+    reg.record_kit_frozen("p01", "kit-p01", "kits/kit-p01",
+                          "2027-01-05T02:00:00+00:00")
+    # default-pass is 48 h after freeze = 2027-01-07T02:00; earlier click rejected
+    with pytest.raises(OwnerActionError, match="precedes G11"):
+        reg.close_filing("p01", "2027-01-06T12:00:00+00:00")
+    e = reg.close_filing("p01", "2027-01-07T03:00:00+00:00")  # after default-pass
+    assert e.filed_ts is not None and e.within_72h() is True
+
+
+def test_explicit_approval_outranks_default_pass():
+    reg = FilingRegistry()
+    reg.record_pass("p01", T0)
+    reg.record_kit_frozen("p01", "kit-p01", "kits/kit-p01", "2027-01-05T02:00:00+00:00")
+    reg.record_g11("p01", "2027-01-05T05:00:00+00:00")
+    e = reg.close_filing("p01", "2027-01-05T06:00:00+00:00")  # 30 h total
+    assert e.within_72h() is True
+
+
+def test_close_without_frozen_kit_raises():
+    reg = FilingRegistry()
+    reg.record_pass("p01", T0)
+    with pytest.raises(OwnerActionError, match="kit not frozen"):
+        reg.close_filing("p01", T0)
+
+
+def test_g11_veto_clears_kit_and_blocks_filing():
+    reg = FilingRegistry()
+    reg.record_pass("p01", T0)
+    reg.record_kit_frozen("p01", "kit-p01", "kits/kit-p01", "2027-01-05T02:00:00+00:00")
+    reg.veto("p01", "2027-01-05T10:00:00+00:00")
+    e = reg.get("p01")
+    assert e.vetoed and e.kit_id is None and e.g11_clear_ts() is None
+    with pytest.raises(OwnerActionError):
+        reg.close_filing("p01", "2027-01-06T00:00:00+00:00")
+    # re-freeze (after C5 re-run) re-opens the spot-check window fresh
+    reg.record_kit_frozen("p01", "kit-p01-rev2", "kits/kit-p01-rev2",
+                          "2027-01-06T00:00:00+00:00")
+    assert reg.get("p01").vetoed is False
+
+
+def test_g9_does_not_block_filing_order():
+    reg = FilingRegistry()
+    reg.record_pass("p01", T0)
+    reg.record_kit_frozen("p01", "kit-p01", "kits/kit-p01", T0)
+    reg.record_g11("p01", T0)
+    reg.close_filing("p01", T0)  # filed embargoed — G9 flips later at owner's leisure
+    reg.record_g9("p01", "2027-02-01T00:00:00+00:00")
+    assert reg.get("p01").g9_release_ts is not None
+
+
+def test_registry_roundtrip_preserves_lifecycle(tmp_path):
+    reg = FilingRegistry()
+    reg.record_pass("p01", T0, volume="PHerc0483B")
+    reg.record_kit_frozen("p01", "kit-p01", "kits/kit-p01", "2027-01-05T01:00:00+00:00")
+    reg.record_g11("p01", "2027-01-05T04:00:00+00:00")
+    reg.close_filing("p01", "2027-01-06T00:00:00+00:00", filed_by="owner")
+    reg.save(tmp_path / "reg.json")
+    loaded = FilingRegistry.load(tmp_path / "reg.json")
+    e = loaded.get("p01")
+    assert e.volume == "PHerc0483B" and e.filed_by == "owner"
+    assert e.within_72h() is True
 
 
 def test_status_line_and_cli(tmp_path, capsys):

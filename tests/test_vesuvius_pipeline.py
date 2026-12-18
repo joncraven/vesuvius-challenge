@@ -425,6 +425,32 @@ def test_kit_requires_passed_verdict(tmp_path):
         ev.build_first_letters_kit(tmp_path / "kit", mesh, img, meta, verdict)
 
 
+def test_row_overlay_never_overwrites_ink():
+    img = letter_field(12)
+    overlay, spec = ev.row_overlay(img, line_pitch_px=8)
+    ink = ev._ink_mask(img)
+    # every inked pixel keeps its value; marks are sentinel (above render max)
+    assert np.array_equal(overlay[ink], img[ink])
+    assert (overlay[~ink] <= img.max() + 1.0).all()
+    assert spec["ink_px_overwritten"] == 0
+    assert len(spec["baseline_rows"]) >= 1
+
+
+def test_row_overlay_rejects_bad_pitch():
+    with pytest.raises(ValueError):
+        ev.row_overlay(letter_field(4), line_pitch_px=0)
+
+
+def test_letter_dimensions_derived_from_geometry():
+    img = letter_field(12)
+    dims = ev.letter_dimensions(img, um_per_px=10.0)
+    assert dims["n_letter_like"] >= 10
+    for l in dims["letters"]:
+        assert abs(l["h_mm"] - l["h_px"] * 10.0 / 1000.0) < 1e-9
+    with pytest.raises(ValueError):
+        ev.letter_dimensions(np.zeros((32, 32)), um_per_px=10.0)
+
+
 def test_kit_files_paired_and_manifested(tmp_path):
     mesh, img, meta, verdict = make_candidate_kit_inputs(tmp_path)
     kit = ev.build_first_letters_kit(tmp_path / "kit", mesh, img, meta, verdict)
@@ -459,6 +485,39 @@ def test_scale_bar_geometry(tmp_path):
     bar = out[-9:-4, 4:1004]
     assert (bar > 0).all()
     assert out[-9:-4, 1010:].max(initial=0) == 0
+
+
+def test_p2c_drill_pass_to_filing_end_to_end(tmp_path):
+    """The P2c drill as an offline test: freeze the kit from a passing
+    verdict, run the registry clock pass -> freeze -> G11 -> G10, and
+    prove the built kit is self-contained (frozen mesh, overlay spec,
+    derived dims, manifest verifies)."""
+    from vesuvius.filer import FilingRegistry
+
+    mesh, img, meta, verdict = make_candidate_kit_inputs(tmp_path)
+    kit_dir = tmp_path / "kits" / "fl" / "drill-01"
+    kit = ev.build_first_letters_kit(kit_dir, mesh, img, meta, verdict,
+                                     line_pitch_px=16, filing_id="drill-01")
+    assert kit.verify()  # every frozen artifact hashes against the manifest
+    assert (kit.root / "mesh" / mesh.name / "x.tif").is_file()  # mesh frozen in
+    spec = json.loads((kit.root / "row_overlay.json").read_text())
+    assert spec["ink_px_overwritten"] == 0
+    # the overlay's ink guarantee, verified on the shipped render: over the
+    # body (above the appended scale-bar margin) every inked pixel survives
+    out = tifffile.imread(str(kit.root / f"{mesh.name}.tif"))
+    ink = ev._ink_mask(img)
+    assert np.array_equal(out[:img.shape[0]][ink], img[ink])
+    dims = json.loads((kit.root / "letter_dimensions_mm.json").read_text())
+    assert dims["median_letter_mm"]["h"] > 0
+
+    reg = FilingRegistry()
+    reg.record_pass("drill-01", "2027-01-05T00:00:00+00:00", volume=meta.volume)
+    reg.record_kit_frozen("drill-01", "drill-01", str(kit_dir), "2027-01-05T06:00:00+00:00")
+    reg.record_g11("drill-01", "2027-01-06T00:00:00+00:00")
+    entry = reg.close_filing("drill-01", "2027-01-06T12:00:00+00:00")
+    assert entry.within_72h() is True
+    rep = va and entry.as_dict()  # registry-derived, never typed
+    assert rep["within_72h"] is True
 
 
 # ---------------------------------------------------------------- P0 S3 probe
