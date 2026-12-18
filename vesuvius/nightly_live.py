@@ -133,8 +133,12 @@ def _run(cmd: list[str], note: str, timeout: int = 5400, cwd: Path | None = None
 def grow_patch(volume_url: str, seed_xyz: list[int], workdir: Path, tag: str) -> Path:
     out = workdir / tag
     out.mkdir(parents=True, exist_ok=True)
+    # --params takes a FILE path (the binary tries to open its argument),
+    # not inline JSON: an empty {} file = default growth parameters.
+    params_file = out / "params.json"
+    params_file.write_text("{}\n", encoding="utf-8")
     _run([str(VC3D_BIN / "vc_grow_seg_from_seed"), "--volume", volume_url,
-          "--params", "{}", "--seed", str(seed_xyz[0]), str(seed_xyz[1]),
+          "--params", str(params_file), "--seed", str(seed_xyz[0]), str(seed_xyz[1]),
           str(seed_xyz[2]), "--rng-seed", "42", "--target-dir", str(out)],
          f"grow {tag}")
     grown = sorted(out.rglob("auto_grown_*"))
