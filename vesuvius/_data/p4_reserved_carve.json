@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-18",
+  "prize": "3D Ink Detection Prize (2027 Grand Prize lane)",
+  "prize_amount_usd": 150000,
+  "deadline": "2027-01-10T23:59:00-08:00",
+  "reserved_rule": "Reserved evaluation regions are the highest-z third of each 8-9 um scroll volume listed under the 2027 Grand Prize (the highest 1/3 of that listed volume's z-voxel range), plus any other scan, at any resolution, covering the same physical region. No data from them may be used for training in any form. (verbatim, scrollprize.org/prizes)",
+  "carve_convention": {
+    "formula": "carve_z_threshold = floor(2 * Z / 3); reserved = [carve_z_threshold, Z) half-open on voxel index (z axis)",
+    "source": "ATLAS-15k README rev fabd0c5: 'For the 13 prize reference scans, the reserved interval is [floor(2 * Z / 3), Z), where Z is the number of slices at level 0.'",
+    "cross_check": "ATLAS-15k per-scroll reserved-patch table: exactly these 13 volumes have 3DINK_PRIZE_ALLOWED=false (1,810 patches reserved); all others 0. Independent confirmation of the GP volume list.",
+    "axis_orientation": "Level-0 zarr .zattrs multiscales axes = [z, y, x]; z is axis 0 = shape[0]. 'Highest-z third' = highest voxel index (the end the scanner swept last). z_start/z_end in metadata.json are physical table coords (e.g. 0826 z_start=-338.3mm, z_end=-189.47mm, z_step=9.302um) and do NOT flip the voxel-index convention. Ambiguity is immaterial to the carve: the reserved region is the high-index end regardless of which physical end is 'top'."
+  },
+  "sources": {
+    "gp_volume_list_and_rule": "https://scrollprize.org/prizes",
+    "z_extent_per_volume": "https://vesuvius-challenge-open-data.s3.amazonaws.com/<scroll>/volumes/<scan>.zarr/0/.zarray (S3 level-0 zarr, range-read, no bulk download; G6-compliant)",
+    "carve_convention": "https://huggingface.co/datasets/Qualzz20/ATLAS-15k (rev fabd0c5)"
+  },
+  "volumes": [
+    {
+      "scroll": "PHerc0125",
+      "volume_id": "20250821151825",
+      "scan": "20250821151825-9.362um-1.2m-113keV-masked",
+      "scan_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr",
+      "voxel_um": 9.362,
+      "kev": 113,
+      "z_min": 0,
+      "z_max": 20839,
+      "z_total_slices": 20840,
+      "carve_z_threshold": 13893,
+      "carve_interval_half_open": [
+        13893,
+        20840
+      ],
+      "carve_fraction": 0.666651,
+      "carve_note": "reserved = voxel-index range [carve_z_threshold, z_total_slices); floor(2*Z/3) exact"
+    },
+    {
+      "scroll": "PHerc0191",
+      "volume_id": "20250821151635",
+      "scan": "20250821151635-9.362um-1.2m-113keV-masked",
+      "scan_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0191/volumes/20250821151635-9.362um-1.2m-113keV-masked.zarr",
+      "voxel_um": 9.362,
+      "kev": 113,
+      "z_min": 0,
+      "z_max": 18976,
+      "z_total_slices": 18977,
+      "carve_z_threshold": 12651,
+      "carve_interval_half_open": [
+        12651,
+        18977
+      ],
+      "carve_fraction": 0.666649,
+      "carve_note": "reserved = voxel-index range [carve_z_threshold, z_total_slices); floor(2*Z/3) exact"
+    },
+    {
+      "scroll": "PHerc0211",
+      "volume_id": "20250821151803",
+      "scan": "20250821151803-9.362um-1.2m-113keV-masked",
+      "scan_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr",
+      "voxel_um": 9.362,
+      "kev": 113,
+      "z_min": 0,
+      "z_max": 19415,
+      "z_total_slices": 19416,
+      "carve_z_threshold": 12944,
+      "carve_interval_half_open": [
+        12944,
+        19416
+      ],
+      "carve_fraction": 0.666667,
+      "carve_note": "reserved = voxel-index range [carve_z_threshold, z_total_slices); floor(2*Z/3) exact"
+    },
+    {
+      "scroll": "PHerc0257",
+      "volume_id": "20250821151750",
+      "scan": "20250821151750-9.362um-1.2m-113keV-masked",
+      "scan_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0257/volumes/20250821151750-9.362um-1.2m-113keV-masked.zarr",
+      "voxel_um": 9.362,
+      "kev": 113,
+      "z_min": 0,
+      "z_max": 18871,
+      "z_total_slices": 18872,
+      "carve_z_threshold": 12581,
+      "carve_interval_half_open": [
+        12581,
+        18872
+      ],
+      "carve_fraction": 0.666649,
+      "carve_note": "reserved = voxel-index range [carve_z_threshold, z_total_slices); floor(2*Z/3) exact"
+    },
+    {
+      "scroll": "PHerc0268",
+      "volume_id": "20251110183117",
+      "scan": "20251110183117-8.640um-1.2m-116keV-masked",
+      "scan_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0268/volumes/20251110183117-8.640um-1.2m-116keV-masked.zarr",
+      "voxel_um": 8.64,
+      "kev": 116,
+      "z_min": 0,
+      "z_max": 14832,
+      "z_total_slices": 14833,
+      "carve_z_threshold": 9888,
+      "carve_interval_half_open": [
+        9888,
+        14833
+      ],
+      "carve_fraction": 0.666622,
+      "carve_note": "reserved = voxel-index range [carve_z_threshold, z_total_slices); floor(2*Z/3) exact"
+    },
+    {
+      "scroll": "PHerc0358",
+      "volume_id": "20250821151737",
+      "scan": "20250821151737-9.362um-1.2m-113keV-masked",
+      "scan_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0358/volumes/20250821151737-9.362um-1.2m-113keV-masked.zarr",
+      "voxel_um": 9.362,
+      "kev": 113,
+      "z_min": 0,
+      "z_max": 14743,
+      "z_total_slices": 14744,
+      "carve_z_threshold": 9829,
+      "carve_interval_half_open": [
+        9829,
+        14744
+      ],
+      "carve_fraction": 0.666644,
+      "carve_note": "reserved = voxel-index range [carve_z_threshold, z_total_slices); floor(2*Z/3) exact"
+    },
+    {
+      "scroll": "PHerc0800",
+      "volume_id": "20250521135224",
+      "scan": "20250521135224-8.640um-1.2m-116keV-masked",
+      "scan_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0800/volumes/20250521135224-8.640um-1.2m-116keV-masked.zarr",
+      "voxel_um": 8.64,
+      "kev": 116,
+      "z_min": 0,
+      "z_max": 24297,
+      "z_total_slices": 24298,
+      "carve_z_threshold": 16198,
+      "carve_interval_half_open": [
+        16198,
+        24298
+      ],
+      "carve_fraction": 0.666639,
+      "carve_note": "reserved = voxel-index range [carve_z_threshold, z_total_slices); floor(2*Z/3) exact"
+    },
+    {
+      "scroll": "PHerc0813",
+      "volume_id": "20250821151723",
+      "scan": "20250821151723-9.362um-1.2m-113keV-masked",
+      "scan_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0813/volumes/20250821151723-9.362um-1.2m-113keV-masked.zarr",
+      "voxel_um": 9.362,
+      "kev": 113,
+      "z_min": 0,
+      "z_max": 16992,
+      "z_total_slices": 16993,
+      "carve_z_threshold": 11328,
+      "carve_interval_half_open": [
+        11328,
+        16993
+      ],
+      "carve_fraction": 0.666627,
+      "carve_note": "reserved = voxel-index range [carve_z_threshold, z_total_slices); floor(2*Z/3) exact"
+    },
+    {
+      "scroll": "PHerc0826",
+      "volume_id": "20250821151701",
+      "scan": "20250821151701-9.362um-1.2m-113keV-masked",
+      "scan_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0826/volumes/20250821151701-9.362um-1.2m-113keV-masked.zarr",
+      "voxel_um": 9.362,
+      "kev": 113,
+      "z_min": 0,
+      "z_max": 16919,
+      "z_total_slices": 16920,
+      "carve_z_threshold": 11280,
+      "carve_interval_half_open": [
+        11280,
+        16920
+      ],
+      "carve_fraction": 0.666667,
+      "carve_note": "reserved = voxel-index range [carve_z_threshold, z_total_slices); floor(2*Z/3) exact"
+    },
+    {
+      "scroll": "PHerc1203",
+      "volume_id": "20250820131727",
+      "scan": "20250820131727-9.362um-1.2m-113keV-masked",
+      "scan_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1203/volumes/20250820131727-9.362um-1.2m-113keV-masked.zarr",
+      "voxel_um": 9.362,
+      "kev": 113,
+      "z_min": 0,
+      "z_max": 18976,
+      "z_total_slices": 18977,
+      "carve_z_threshold": 12651,
+      "carve_interval_half_open": [
+        12651,
+        18977
+      ],
+      "carve_fraction": 0.666649,
+      "carve_note": "reserved = voxel-index range [carve_z_threshold, z_total_slices); floor(2*Z/3) exact"
+    },
+    {
+      "scroll": "PHerc1218",
+      "volume_id": "20250521120456",
+      "scan": "20250521120456-8.640um-1.2m-116keV-masked",
+      "scan_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1218/volumes/20250521120456-8.640um-1.2m-116keV-masked.zarr",
+      "voxel_um": 8.64,
+      "kev": 116,
+      "z_min": 0,
+      "z_max": 23246,
+      "z_total_slices": 23247,
+      "carve_z_threshold": 15498,
+      "carve_interval_half_open": [
+        15498,
+        23247
+      ],
+      "carve_fraction": 0.666667,
+      "carve_note": "reserved = voxel-index range [carve_z_threshold, z_total_slices); floor(2*Z/3) exact"
+    },
+    {
+      "scroll": "PHerc1447",
+      "volume_id": "20250521151220",
+      "scan": "20250521151220-8.640um-1.2m-116keV-masked",
+      "scan_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr",
+      "voxel_um": 8.64,
+      "kev": 116,
+      "z_min": 0,
+      "z_max": 24296,
+      "z_total_slices": 24297,
+      "carve_z_threshold": 16198,
+      "carve_interval_half_open": [
+        16198,
+        24297
+      ],
+      "carve_fraction": 0.666667,
+      "carve_note": "reserved = voxel-index range [carve_z_threshold, z_total_slices); floor(2*Z/3) exact"
+    },
+    {
+      "scroll": "PHerc1545",
+      "volume_id": "20250821151648",
+      "scan": "20250821151648-9.362um-1.2m-113keV-masked",
+      "scan_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr",
+      "voxel_um": 9.362,
+      "kev": 113,
+      "z_min": 0,
+      "z_max": 20960,
+      "z_total_slices": 20961,
+      "carve_z_threshold": 13974,
+      "carve_interval_half_open": [
+        13974,
+        20961
+      ],
+      "carve_fraction": 0.666667,
+      "carve_note": "reserved = voxel-index range [carve_z_threshold, z_total_slices); floor(2*Z/3) exact"
+    }
+  ],
+  "cross_reference": {
+    "aligned_21_corpus": {
+      "file": "src/vesuvius/ink_detection/configs/aligned21_fixed_scroll_prior.json",
+      "scrolls": [
+        "0139",
+        "0814",
+        "1667",
+        "Paris4"
+      ],
+      "verdict": "ALL NON-GP. None of 0139/0814/1667/Paris4 is among the 13 GP volume ids (0 reserved patches each in ATLAS-15k; 0 mentions in live scrollprize GP list). No carve applies; no reserved-third overlap possible.",
+      "reserved_overlap": "none"
+    },
+    "expanded9_c4_c5": {
+      "file": "vesuvius/c4_corpus.py",
+      "train_objects": [
+        "pherc0139-w016",
+        "pherc0139-w017",
+        "pherc0139-w028",
+        "pherc0139-w039",
+        "fragment1-exposed",
+        "fragment2-exposed",
+        "phercparis4-w00",
+        "pherc0814-46527"
+      ],
+      "heldout_objects": [
+        "fragment3-exposed",
+        "fragment4-exposed",
+        "fragment5-exposed",
+        "pherc1667-w028",
+        "fragment6-exposed"
+      ],
+      "verdict": "ALL NON-GP (0139/0814/1667/Paris4/Paris1/0051 fragments). PHerc0139 objects are NOT in the reserved third because PHerc0139 is not a GP volume. C4/C5 safe as-is.",
+      "reserved_overlap": "none"
+    },
+    "night_hunt": {
+      "pherc0826": {
+        "is_gp": true,
+        "note": "PHerc0826 IS a 2027 GP volume (227/618 ATLAS-15k patches reserved). Used by p0-c3 (seed x,y,z=2944,7680,160) and the 2026-12-18 nightly (seed 5072,4208,1008). Both seed z-coords (160, 1008) are BELOW carve@11280, so the documented seeds are outside the reserved third; BUT any 0826 training window must be rejected if its z range intersects [11280, 16920)."
+      },
+      "pherc0483B": {
+        "is_gp": false,
+        "note": "PHerc0483B (20251124083638, 8.64um) is NOT a GP volume (0 reserved patches in ATLAS-15k). Nightly rescan on 0483B is safe; no carve applies."
+      }
+    },
+    "fl2_fallback": {
+      "pherc0268": {
+        "is_gp": true,
+        "note": "PHerc0268 IS a 2027 GP volume (19/22 ATLAS-15k patches reserved). FL2 fallback target; if ever used for training, carve z in [9888, 14833)."
+      }
+    }
+  },
+  "trainer_contract": {
+    "reject_rule": "A training window for any scroll S is FORBIDDEN if S's scan maps to one of these 13 GP volume ids (same physical region at any resolution) AND the window's z range [z_lo, z_hi] intersects [carve_z_threshold, z_total_slices).",
+    "how_to_enforce": "For each candidate window: (1) resolve the scroll to a GP volume id via the scan name (voxel_um + kev) or physical region; (2) if GP, look up carve_z_threshold; (3) reject if z_hi >= carve_z_threshold (half-open). Equivalently clip z_hi = min(z_hi, carve_z_threshold - 1).",
+    "note": "Same physical region at OTHER resolutions (2.4um, 8um level-1/2, surface models) carve at the equivalent fraction of THAT scan's z range (highest third)."
+  }
+}
