@@ -160,7 +160,7 @@ def largest_valid_crop(grown: Path, workdir: Path, tag: str) -> Path:
     for r0 in range(h):
         if not rows[r0]:
             continue
-        acc = np.zeros(w, dtype=bool)
+        acc = np.ones(w, dtype=bool)   # running AND of rows r0..r1
         for r1 in range(r0, h):
             acc &= valid[r1]
             run = _longest_run(acc)
@@ -169,7 +169,8 @@ def largest_valid_crop(grown: Path, workdir: Path, tag: str) -> Path:
                 best = (area, r0, r1, run[0], run[1])
     if best is None or best[0] < 20:
         raise RuntimeError(f"crop {tag}: no usable valid rectangle")
-    _, r0, r1, c0, c1 = best
+    _, r0, r1, c0, cwidth = best
+    c1 = c0 + cwidth - 1  # run[1] is the run LENGTH, not the end column
     out = workdir / f"{tag}-crop.tifxyz"
     out.mkdir(parents=True, exist_ok=True)
     import tifffile  # noqa: PLC0415

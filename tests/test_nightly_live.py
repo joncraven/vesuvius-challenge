@@ -79,3 +79,23 @@ def test_rescan_report_written(tmp_path):
         m.FL2_DATA = old
     assert rec["status"] in (NO_PASS, "NEGATIVE", FAILED)
     assert (tmp_path / "runs" / "2027-01-04" / "PHerc0483B").is_dir()
+def test_largest_valid_crop_finds_rect_on_sparse_mask(tmp_path):
+    # regression: the row-AND accumulator must start all-True; with the old
+    # all-False init every rectangle had area 0 and every hunt night failed
+    # "no usable valid rectangle" even on a well-grown patch.
+    import tifffile
+    h = w = 20
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float64)
+    x = 100.0 + xx
+    y = 200.0 + yy
+    z = np.full((h, w), 5.0)
+    # invalidate the first 10 rows of the first 10 columns (L-shape valid mask)
+    x[:10, :10] = -1.0
+    for name, arr in (("x.tif", x), ("y.tif", y), ("z.tif", z)):
+        tifffile.imwrite(tmp_path / name, arr)
+    (tmp_path / "meta.json").write_text(json.dumps({"bbox": [[0, 0, 1, 0, 0, 1]]}))
+    out = nl.largest_valid_crop(tmp_path, tmp_path / "out", "t")
+    p = nl.load_patch(out)
+    assert p.valid.all()                       # whatever it picks is fully valid
+    assert p.valid.shape in ((10, 20), (20, 10))  # both maximal rects are area-200
+    assert p.valid.size >= 20
