@@ -205,7 +205,11 @@ def _fix_meta(crop_dir: Path, meta: dict) -> Path:
     p = load_patch(crop_dir)
     fix_bbox(p)
     meta_path = crop_dir / "meta.json"
-    m = json.loads(meta_path.read_text()) if meta_path.is_file() else dict(meta)
+    # fix_bbox writes a bbox-only meta.json; the grown patch's meta carries
+    # scale/seed/target_volume that flatboi and the render step require.
+    # Merge grown meta FIRST, crop-time meta (bbox truth) LAST.
+    on_disk = json.loads(meta_path.read_text()) if meta_path.is_file() else {}
+    m = {**meta, **on_disk}
     m["bbox"] = p.compute_bbox()
     meta_path.write_text(json.dumps(m, indent=2))
     lint = lint_patch(p)
