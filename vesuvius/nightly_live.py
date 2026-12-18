@@ -117,9 +117,10 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def _run(cmd: list[str], note: str, timeout: int = 5400, cwd: Path | None = None) -> subprocess.CompletedProcess:
+def _run(cmd: list[str], note: str, timeout: int = 5400, cwd: Path | None = None,
+         env: dict | None = None) -> subprocess.CompletedProcess:
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
-                          cwd=str(cwd) if cwd else None)
+                          cwd=str(cwd) if cwd else None, env=env)
     if proc.returncode != 0:
         tail = (proc.stderr or proc.stdout or "")[-1200:]
         raise RuntimeError(f"{note} failed rc={proc.returncode}: {tail}")
@@ -216,8 +217,12 @@ def _fix_meta(crop_dir: Path, meta: dict) -> Path:
 def flatten_patch(crop: Path, workdir: Path, tag: str) -> Path:
     out = workdir / f"{tag}-flatten.tifxyz"
     env = dict(os.environ, OMP_NUM_THREADS="1")  # OpenBLAS race -> negative-diagonal
-    _run([str(VC3D_BIN / "flatboi"), "--output=" + str(out), "200",
-          str(crop)], f"flatten {tag}", timeout=3600)
+    # proven usage: flatboi <tifxyz-dir> --output=<dir> [iters] — the input
+    # directory is the FIRST positional; the iteration count comes after the
+    # options (the other order parses "200" as the surface and errors
+    # "iters must be > 0").
+    _run([str(VC3D_BIN / "flatboi"), str(crop), "--output=" + str(out),
+          "200"], f"flatten {tag}", timeout=3600, env=env)
     # flatboi may nest output; find the tifxyz dir
     cands = [out] + [d for d in out.rglob("*") if d.is_dir() and (d / "x.tif").is_file()] \
         if out.exists() else []
@@ -549,7 +554,7 @@ def _panel_on_tiles(nets, tiles: list[np.ndarray], persistence: bool, agg) -> np
     return ens_tile_probs(nets, xd, agg=agg)
 
 
-def _silent_scorer(w, upp):  # controls are scored panel probabilities already
+def _silent_scorer(w):  # controls arrive as panel probabilities already
     return float(w)
 
 

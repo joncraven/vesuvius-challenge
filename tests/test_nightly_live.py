@@ -42,7 +42,8 @@ def test_control_windows_fall_back_to_least_inked():
 
 
 def test_silent_scorer_passes_panel_probabilities_through():
-    assert nl._silent_scorer(0.42, 8.64) == 0.42
+    # validation.negative_control_audit calls the scorer as f(window) — 1 arg
+    assert nl._silent_scorer(0.42) == 0.42
 
 
 def test_targets_declare_hunt_policy():
