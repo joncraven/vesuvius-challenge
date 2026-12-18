@@ -697,7 +697,9 @@ def night_rescan(volume: str, date: str, out_dir: Path, state_path: Path) -> dic
                                     scr["arr"].shape, max_bytes=PATCH_BYTE_BUDGET)
             wins = _valid_windows(sampler, pick_escalation_windows(scr["arr"], scr["top"]),
                                   MAX_TILES_PER_PATCH)
-            ctrl = _valid_windows(sampler, pick_control_windows(scr["arr"], n=2), 2)
+            ctrl = _valid_windows(sampler, pick_control_windows(scr["arr"], n=6), 2)
+            if not ctrl:
+                notes.append(f"{tag}: no valid negative-control block — night not certifiable via controls")
             arr_h, arr_w = scr["arr"].shape
             tiles = [sampler.tile(min(r, arr_h - TILE), min(c, arr_w - TILE))
                      for (r, c) in wins]
