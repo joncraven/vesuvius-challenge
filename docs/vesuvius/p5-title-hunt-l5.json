@@ -1,0 +1,633 @@
+{
+  "task": "t_cbea23dd",
+  "scroll": "PHercParis4",
+  "prize": "PHerc. Paris. 4 Title $50k",
+  "volume": "20260411134726-2.400um-0.2m-78keV-masked",
+  "voxel_um": 2.4,
+  "search": {
+    "ink3d": "PHercParis4/representations/predictions/ink-3d/20260411134726-ink3d-20260428123845-v3-78k-fullsup.zarr",
+    "level": 5,
+    "level_um": 76.8,
+    "end_cm": 1.97,
+    "inner_radius_mm": 12.0,
+    "detector": "released 3D-ink v3-78k-fullsup at L5 (not cnn_tile_ens_v1)",
+    "train_predict_note": "cnn_tile_ens_v1 trained on phercparis4-w00; not used on this scroll. Released 3D-ink is a community prior for a silence map, not a filing image."
+  },
+  "volumes_physical_mm": {
+    "2.4um_78keV": {
+      "shape_zyx": [
+        75784,
+        32693,
+        32693
+      ],
+      "extent_mm": [
+        181.8816,
+        78.4632,
+        78.4632
+      ]
+    },
+    "1.129um_ROI": {
+      "shape_zyx": [
+        59969,
+        36006,
+        32354
+      ],
+      "extent_mm": [
+        67.70500100000001,
+        40.650774,
+        36.527665999999996
+      ],
+      "maps_to_2.4um_landmark_box_zyx": [
+        [
+          31041.4,
+          7608.8,
+          10043.8
+        ],
+        [
+          53441.4,
+          17728.3,
+          19523.6
+        ]
+      ],
+      "note": "mid-scroll high-res ROI (GP/readable body), NOT the cylinder-end title strip"
+    }
+  },
+  "umbilicus_l5": {
+    "n": 146,
+    "z": [
+      70.375,
+      2280.0
+    ],
+    "y": [
+      411.875,
+      745.625
+    ],
+    "x": [
+      392.75,
+      613.5
+    ]
+  },
+  "ink3d_l5": {
+    "shape": [
+      2369,
+      1022,
+      1022
+    ],
+    "chunks": [
+      256,
+      256,
+      256
+    ],
+    "dtype": "|u1",
+    "n_keys_listed": 122,
+    "n_chunks_present": 29,
+    "n_decoded": 29,
+    "z_chunks": [
+      0,
+      5,
+      9
+    ],
+    "grid": [
+      10,
+      4,
+      4
+    ],
+    "bytes_fetched": 62287278,
+    "fetched_max": 250,
+    "n_gt64_fetched": 16113645,
+    "n_gt128_fetched": 1455808
+  },
+  "slabs": {
+    "low_z_end": {
+      "z_l5": [
+        0,
+        256
+      ],
+      "fullres_z": [
+        0,
+        8192
+      ],
+      "umb_yx_l5": [
+        736.0,
+        403.125
+      ],
+      "all": {
+        "n": 267387904,
+        "max": 250,
+        "mean": 4.361443118982675,
+        "p99": 127.0,
+        "p99.9": 150.0,
+        "gt32": 9293230,
+        "gt64": 6909974,
+        "gt128": 565770
+      },
+      "inner": {
+        "n": 19636480,
+        "max": 250,
+        "mean": 14.600960813750733,
+        "p99": 132.0,
+        "p99.9": 185.0,
+        "gt32": 2273993,
+        "gt64": 1499658,
+        "gt128": 219742
+      },
+      "outer": {
+        "n": 247751424,
+        "max": 249,
+        "mean": 3.549871257248556,
+        "p99": 127.0,
+        "p99.9": 139.0,
+        "gt32": 7019237,
+        "gt64": 5410316,
+        "gt128": 346028
+      },
+      "hot_l5_zyx": [
+        150,
+        783,
+        494
+      ],
+      "hot_fullres_zyx": [
+        4800,
+        25056,
+        15808
+      ],
+      "hot_value": 250
+    },
+    "high_z_end": {
+      "z_l5": [
+        2304,
+        2369
+      ],
+      "fullres_z": [
+        73728,
+        75808
+      ],
+      "umb_yx_l5": [
+        701.375,
+        520.25
+      ],
+      "all": {
+        "n": 67891460,
+        "max": 239,
+        "mean": 1.4070615950813254,
+        "p99": 78.0,
+        "p99.9": 127.0,
+        "gt32": 798229,
+        "gt64": 704005,
+        "gt128": 11760
+      },
+      "inner": {
+        "n": 4984720,
+        "max": 224,
+        "mean": 5.898141921712754,
+        "p99": 127.0,
+        "p99.9": 127.0,
+        "gt32": 242233,
+        "gt64": 227526,
+        "gt128": 1046
+      },
+      "outer": {
+        "n": 62906740,
+        "max": 239,
+        "mean": 1.0511891094658536,
+        "p99": 15.0,
+        "p99.9": 127.0,
+        "gt32": 555996,
+        "gt64": 476479,
+        "gt128": 10714
+      },
+      "hot_l5_zyx": [
+        2327,
+        548,
+        305
+      ],
+      "hot_fullres_zyx": [
+        74464,
+        17536,
+        9760
+      ],
+      "hot_value": 239
+    },
+    "mid_control": {
+      "z_l5": [
+        1280,
+        1536
+      ],
+      "fullres_z": [
+        40960,
+        49152
+      ],
+      "umb_yx_l5": [
+        447.625,
+        596.0
+      ],
+      "all": {
+        "n": 267387904,
+        "max": 250,
+        "mean": 5.31574949254249,
+        "p99": 127.0,
+        "p99.9": 158.0,
+        "gt32": 12486485,
+        "gt64": 8499666,
+        "gt128": 878278
+      },
+      "inner": {
+        "n": 19636224,
+        "max": 248,
+        "mean": 12.666726555981436,
+        "p99": 135.0,
+        "p99.9": 184.0,
+        "gt32": 2246390,
+        "gt64": 1311726,
+        "gt128": 249465
+      },
+      "outer": {
+        "n": 247751680,
+        "max": 250,
+        "mean": 4.733128086154653,
+        "p99": 127.0,
+        "p99.9": 152.0,
+        "gt32": 10240095,
+        "gt64": 7187940,
+        "gt128": 628813
+      },
+      "hot_l5_zyx": [
+        1498,
+        614,
+        314
+      ],
+      "hot_fullres_zyx": [
+        47936,
+        19648,
+        10048
+      ],
+      "hot_value": 250
+    }
+  },
+  "segments": {
+    "inner_w128-129": {
+      "keys": [],
+      "prefixes": [
+        "PHercParis4/segments/20260623171929-w128-129/ink-detection/",
+        "PHercParis4/segments/20260623171929-w128-129/mesh/",
+        "PHercParis4/segments/20260623171929-w128-129/surface-renders/",
+        "PHercParis4/segments/20260623171929-w128-129/surface-volumes/"
+      ],
+      "mesh_prefixes": [
+        "PHercParis4/segments/20260623171929-w128-129/mesh/20260623171929-on-20230205180739-7.91um.tifxyz/",
+        "PHercParis4/segments/20260623171929-w128-129/mesh/20260623171929-on-20260310170716-45.532um-t2.tifxyz/",
+        "PHercParis4/segments/20260623171929-w128-129/mesh/20260623171929-on-20260310170716-45.532um.tifxyz/",
+        "PHercParis4/segments/20260623171929-w128-129/mesh/20260623171929-on-20260411134726-2.4um.tifxyz/",
+        "PHercParis4/segments/20260623171929-w128-129/mesh/intermediate/"
+      ],
+      "mesh_keys": [],
+      "ink_prefixes": [
+        "PHercParis4/segments/20260623171929-w128-129/ink-detection/PHercParis4-20260623171929-2.4um-0.22m-78keV-volume-20260411134726-ink3d-20260428123845-v3-78k-fullsup-L2-3d-ink-max.zarr/",
+        "PHercParis4/segments/20260623171929-w128-129/ink-detection/downsampled/"
+      ],
+      "ink_keys": [
+        "PHercParis4/segments/20260623171929-w128-129/ink-detection/PHercParis4-20260623171929-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif"
+      ]
+    },
+    "outer_w010-027": {
+      "keys": [],
+      "prefixes": [
+        "PHercParis4/segments/20260623141924-w010-027/ink-detection/",
+        "PHercParis4/segments/20260623141924-w010-027/mesh/",
+        "PHercParis4/segments/20260623141924-w010-027/surface-renders/",
+        "PHercParis4/segments/20260623141924-w010-027/surface-volumes/"
+      ],
+      "mesh_prefixes": [
+        "PHercParis4/segments/20260623141924-w010-027/mesh/20260623141924-on-20230205180739-7.91um.tifxyz/",
+        "PHercParis4/segments/20260623141924-w010-027/mesh/20260623141924-on-20260310170716-45.532um-t2.tifxyz/",
+        "PHercParis4/segments/20260623141924-w010-027/mesh/20260623141924-on-20260310170716-45.532um.tifxyz/",
+        "PHercParis4/segments/20260623141924-w010-027/mesh/20260623141924-on-20260411134726-2.4um.tifxyz/",
+        "PHercParis4/segments/20260623141924-w010-027/mesh/20260623141924-on-20260608103018-1.129um-t2.tifxyz/",
+        "PHercParis4/segments/20260623141924-w010-027/mesh/20260623141924-on-20260608103018-1.129um.tifxyz/",
+        "PHercParis4/segments/20260623141924-w010-027/mesh/intermediate/"
+      ],
+      "mesh_keys": [],
+      "ink_prefixes": [
+        "PHercParis4/segments/20260623141924-w010-027/ink-detection/PHercParis4-20260623141924-2.4um-0.22m-78keV-volume-20260411134726-ink3d-20260428123845-v3-78k-fullsup-L2-3d-ink-max.zarr/",
+        "PHercParis4/segments/20260623141924-w010-027/ink-detection/downsampled/"
+      ],
+      "ink_keys": [
+        "PHercParis4/segments/20260623141924-w010-027/ink-detection/PHercParis4-20260623141924-1.129um-0.23m-78keV-volume-20260608103018-L1-20260709123958-mrg20736-1um-s1z2-tile256-stride128.tif",
+        "PHercParis4/segments/20260623141924-w010-027/ink-detection/PHercParis4-20260623141924-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif"
+      ]
+    },
+    "banner_w028-037": {
+      "keys": [],
+      "prefixes": [
+        "PHercParis4/segments/20260623142658-w028-037/ink-detection/",
+        "PHercParis4/segments/20260623142658-w028-037/mesh/",
+        "PHercParis4/segments/20260623142658-w028-037/surface-renders/",
+        "PHercParis4/segments/20260623142658-w028-037/surface-volumes/"
+      ],
+      "mesh_prefixes": [
+        "PHercParis4/segments/20260623142658-w028-037/mesh/20260623142658-on-20230205180739-7.91um.tifxyz/",
+        "PHercParis4/segments/20260623142658-w028-037/mesh/20260623142658-on-20260310170716-45.532um-t2.tifxyz/",
+        "PHercParis4/segments/20260623142658-w028-037/mesh/20260623142658-on-20260310170716-45.532um.tifxyz/",
+        "PHercParis4/segments/20260623142658-w028-037/mesh/20260623142658-on-20260411134726-2.4um.tifxyz/",
+        "PHercParis4/segments/20260623142658-w028-037/mesh/20260623142658-on-20260608103018-1.129um-t2.tifxyz/",
+        "PHercParis4/segments/20260623142658-w028-037/mesh/20260623142658-on-20260608103018-1.129um.tifxyz/",
+        "PHercParis4/segments/20260623142658-w028-037/mesh/intermediate/"
+      ],
+      "mesh_keys": [],
+      "ink_prefixes": [
+        "PHercParis4/segments/20260623142658-w028-037/ink-detection/PHercParis4-20260623142658-2.4um-0.22m-78keV-volume-20260411134726-ink3d-20260428123845-v3-78k-fullsup-L2-3d-ink-max.zarr/",
+        "PHercParis4/segments/20260623142658-w028-037/ink-detection/downsampled/"
+      ],
+      "ink_keys": [
+        "PHercParis4/segments/20260623142658-w028-037/ink-detection/PHercParis4-20260623142658-1.129um-0.23m-78keV-volume-20260608103018-L1-20260709123958-mrg20736-1um-s1z2-tile256-stride128.tif",
+        "PHercParis4/segments/20260623142658-w028-037/ink-detection/PHercParis4-20260623142658-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif"
+      ]
+    }
+  },
+  "bytes_fetched": 62287278,
+  "elapsed_s": 62.5,
+  "verdict": {
+    "kind": "documented_null",
+    "status": "NO_PASS",
+    "inner_low_z_p99.9_3dink_L5": 185.0,
+    "inner_high_z_p99.9_3dink_L5": 127.0,
+    "inner_mid_p99.9_3dink_L5": 184.0,
+    "flatten_inner_top2cm_p99": 0.0,
+    "flatten_inner_mid20_p99": 214.0,
+    "note": "Top ~2 cm of published flattens is empty; meshes do not cover z<27952 or z>68064. No title image."
+  },
+  "mesh_bboxes_2.4um_xyz": {
+    "w010-027": {
+      "segment": "20260623141924-w010-027",
+      "mesh": "20260623141924-on-20260411134726-2.4um.tifxyz",
+      "bbox_xyz": [
+        [
+          14706.615234375,
+          11252.33203125,
+          27963.7265625
+        ],
+        [
+          21575.623046875,
+          23096.3203125,
+          68063.15625
+        ]
+      ]
+    },
+    "w028-037": {
+      "segment": "20260623142658-w028-037",
+      "mesh": "20260623142658-on-20260411134726-2.4um.tifxyz",
+      "bbox_xyz": [
+        [
+          13924.3173828125,
+          10498.03515625,
+          27951.712890625
+        ],
+        [
+          22610.4453125,
+          23940.0703125,
+          68056.6875
+        ]
+      ]
+    },
+    "w128-129": {
+      "segment": "20260623171929-w128-129",
+      "mesh": "20260623171929-on-20260411134726-2.4um.tifxyz",
+      "bbox_xyz": [
+        [
+          5915.6162109375,
+          5128.431640625,
+          28017.466796875
+        ],
+        [
+          30529.326171875,
+          29897.826171875,
+          67986.0703125
+        ]
+      ]
+    }
+  },
+  "expected_title_region": {
+    "volume": "20260411134726",
+    "voxel_um": 2.4,
+    "missing_low_z": [
+      0,
+      27951
+    ],
+    "missing_high_z": [
+      68064,
+      75783
+    ],
+    "missing_low_z_mm": [
+      0.0,
+      67.08
+    ],
+    "missing_high_z_mm": [
+      163.35,
+      181.88
+    ],
+    "note": "outside every published winding mesh along cylinder axis"
+  },
+  "flatten_ds8_strips": {
+    "inner": {
+      "shape": [
+        8820,
+        19470
+      ],
+      "um_per_px_if_ds8_on_2.4um": 19.2,
+      "full": {
+        "mean": 16.28788948059082,
+        "std": 25.659122467041016,
+        "max": 246,
+        "p99": 123.0,
+        "p99.9": 234.0,
+        "frac_gt64": 0.018879711446297402,
+        "frac_gt128": 0.009529778355444215,
+        "frac_gt200": 0.004504825727586018
+      },
+      "top10": {
+        "mean": 0.023997090756893158,
+        "std": 1.0256965160369873,
+        "max": 214,
+        "p99": 0.0,
+        "p99.9": 0.0,
+        "frac_gt64": 1.939142374977726e-05,
+        "frac_gt128": 6.056180390320826e-06,
+        "frac_gt200": 1.2811150825678672e-06
+      },
+      "bot10": {
+        "mean": 13.943605422973633,
+        "std": 19.261249542236328,
+        "max": 239,
+        "p99": 46.0,
+        "p99.9": 189.0,
+        "frac_gt64": 0.005662703362461232,
+        "frac_gt128": 0.002378215453275986,
+        "frac_gt200": 0.000774666997427288
+      },
+      "mid20": {
+        "mean": 26.368896484375,
+        "std": 34.9531364440918,
+        "max": 246,
+        "p99": 214.0,
+        "p99.9": 239.0,
+        "frac_gt64": 0.05037134867643342,
+        "frac_gt128": 0.02638179908155695,
+        "frac_gt200": 0.012858464734978052
+      },
+      "top_2cm": {
+        "mean": 0.10748141258955002,
+        "std": 3.1258544921875,
+        "max": 233,
+        "p99": 0.0,
+        "p99.9": 35.0,
+        "frac_gt64": 0.0002607486097515051,
+        "frac_gt128": 0.00016640591805691516,
+        "frac_gt200": 9.394836487454985e-05
+      },
+      "bot_2cm": {
+        "mean": 16.89787483215332,
+        "std": 20.458267211914062,
+        "max": 239,
+        "p99": 55.0,
+        "p99.9": 207.0,
+        "frac_gt64": 0.007902161601045754,
+        "frac_gt128": 0.0033969776820878027,
+        "frac_gt200": 0.0011763754858845786
+      }
+    },
+    "outer": {
+      "shape": [
+        5969,
+        22588
+      ],
+      "um_per_px_if_ds8_on_2.4um": 19.2,
+      "full": {
+        "mean": 31.1030216217041,
+        "std": 45.03398895263672,
+        "max": 255,
+        "p99": 229.0,
+        "p99.9": 232.0,
+        "frac_gt64": 0.07016573707084621,
+        "frac_gt128": 0.05080225608118778,
+        "frac_gt200": 0.03538627783599361
+      },
+      "top10": {
+        "mean": 0.0,
+        "std": 0.0,
+        "max": 0,
+        "p99": 0.0,
+        "p99.9": 0.0,
+        "frac_gt64": 0.0,
+        "frac_gt128": 0.0,
+        "frac_gt200": 0.0
+      },
+      "bot10": {
+        "mean": 38.72960662841797,
+        "std": 46.771263122558594,
+        "max": 255,
+        "p99": 230.0,
+        "p99.9": 233.0,
+        "frac_gt64": 0.08715116299799264,
+        "frac_gt128": 0.062268169949477245,
+        "frac_gt200": 0.042844585174999374
+      },
+      "mid20": {
+        "mean": 46.79207992553711,
+        "std": 48.654911041259766,
+        "max": 247,
+        "p99": 230.0,
+        "p99.9": 232.0,
+        "frac_gt64": 0.10978105657263355,
+        "frac_gt128": 0.07835759578246584,
+        "frac_gt200": 0.053281207406491164
+      },
+      "top_2cm": {
+        "mean": 0.0,
+        "std": 0.0,
+        "max": 0,
+        "p99": 0.0,
+        "p99.9": 0.0,
+        "frac_gt64": 0.0,
+        "frac_gt128": 0.0,
+        "frac_gt200": 0.0
+      },
+      "bot_2cm": {
+        "mean": 40.84675979614258,
+        "std": 46.588409423828125,
+        "max": 255,
+        "p99": 230.0,
+        "p99.9": 233.0,
+        "frac_gt64": 0.0875265585280109,
+        "frac_gt128": 0.06398629612244641,
+        "frac_gt200": 0.0453392438768806
+      }
+    },
+    "banner": {
+      "shape": [
+        6160,
+        23470
+      ],
+      "um_per_px_if_ds8_on_2.4um": 19.2,
+      "full": {
+        "mean": 34.38365173339844,
+        "std": 55.19206237792969,
+        "max": 255,
+        "p99": 231.0,
+        "p99.9": 234.0,
+        "frac_gt64": 0.09796540485505122,
+        "frac_gt128": 0.07768094389632524,
+        "frac_gt200": 0.05812677416320365
+      },
+      "top10": {
+        "mean": 0.0,
+        "std": 0.0,
+        "max": 0,
+        "p99": 0.0,
+        "p99.9": 0.0,
+        "frac_gt64": 0.0,
+        "frac_gt128": 0.0,
+        "frac_gt200": 0.0
+      },
+      "bot10": {
+        "mean": 44.89521408081055,
+        "std": 60.8785400390625,
+        "max": 255,
+        "p99": 232.0,
+        "p99.9": 234.0,
+        "frac_gt64": 0.13081718026328168,
+        "frac_gt128": 0.10562489278935806,
+        "frac_gt200": 0.08080341580022023
+      },
+      "mid20": {
+        "mean": 50.25536346435547,
+        "std": 57.449424743652344,
+        "max": 246,
+        "p99": 232.0,
+        "p99.9": 234.0,
+        "frac_gt64": 0.13651445752798544,
+        "frac_gt128": 0.10571871939309094,
+        "frac_gt200": 0.07684191341253549
+      },
+      "top_2cm": {
+        "mean": 0.0,
+        "std": 0.0,
+        "max": 0,
+        "p99": 0.0,
+        "p99.9": 0.0,
+        "frac_gt64": 0.0,
+        "frac_gt128": 0.0,
+        "frac_gt200": 0.0
+      },
+      "bot_2cm": {
+        "mean": 46.49619674682617,
+        "std": 60.16340255737305,
+        "max": 255,
+        "p99": 232.0,
+        "p99.9": 234.0,
+        "frac_gt64": 0.13130909144438074,
+        "frac_gt128": 0.1060662650159022,
+        "frac_gt200": 0.0809508933281103
+      }
+    }
+  }
+}
