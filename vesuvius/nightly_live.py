@@ -221,6 +221,12 @@ def _fix_meta(crop_dir: Path, meta: dict) -> Path:
 def flatten_patch(crop: Path, workdir: Path, tag: str) -> Path:
     out = workdir / f"{tag}-flatten.tifxyz"
     env = dict(os.environ, OMP_NUM_THREADS="1")  # OpenBLAS race -> negative-diagonal
+    # flatboi refuses a pre-existing output: a same-date re-run (manual retry
+    # after a plumbing fix) must not inherit stale stages — determinism comes
+    # from the fixed rng seed, so rebuild from scratch instead of resuming.
+    import shutil  # noqa: PLC0415
+    if out.exists():
+        shutil.rmtree(out)
     # proven usage: flatboi <tifxyz-dir> --output=<dir> [iters] — the input
     # directory is the FIRST positional; the iteration count comes after the
     # options (the other order parses "200" as the surface and errors
@@ -594,6 +600,12 @@ def night_hunt(volume: str, date: str, out_dir: Path, state_path: Path) -> dict:
         return run.as_dict()
 
     work = out_dir / date / volume
+    if work.exists():
+        # same-date re-run after a plumbing fix: the VC3D tools refuse dirty
+        # outputs, and partial-stage inheritance is worse than a rebuild
+        # (grow is rng-seed deterministic, so the night is reproducible).
+        import shutil  # noqa: PLC0415
+        shutil.rmtree(work)
     work.mkdir(parents=True, exist_ok=True)
     vol_url = f"{BUCKET}/{tgt['volume_prefix']}"
     seed = run.seeds[0]

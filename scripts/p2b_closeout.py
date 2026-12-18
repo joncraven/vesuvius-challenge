@@ -97,6 +97,11 @@ def main(argv=None) -> int:
                    f"{len(passed_dates)} C5 pass(es) recorded. Ledger: "
                    f"{args.state}")
         if not args.dry_run:
+            # the card may be parked in `scheduled` while the loop runs;
+            # complete_task accepts running|ready|blocked|review, so release
+            # the park first, then close with the ledger as the evidence.
+            if card_status(P2B_CARD) in ("scheduled", "blocked"):
+                _kanban("unblock", P2B_CARD)
             _kanban("complete", P2B_CARD, "--summary", summary)
         print("closeout: exit metric met, card completed")
     return 0
