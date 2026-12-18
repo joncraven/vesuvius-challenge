@@ -15,6 +15,10 @@ OUT=/Volumes/RAID10/runs/vesuvius/p2b
 LOG_DIR="$HOME/.hermes/ops/vesuvius-p2b"
 STATE="$REPO/docs/vesuvius/kits/2027-01/nightly_state.json"
 mkdir -p "$LOG_DIR" "$OUT"
+# Liveness heartbeat: the always-in-flight watchdog counts this card (parked
+# in `scheduled` while the loop runs unattended) as IN FLIGHT iff this file
+# is fresh < 36 h. A dead cron stops touching it -> alert resumes.
+touch "$LOG_DIR/heartbeat"
 
 cd "$REPO" || { echo "FATAL: repo missing"; exit 2; }
 

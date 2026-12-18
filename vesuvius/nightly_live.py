@@ -613,6 +613,11 @@ def night_hunt(volume: str, date: str, out_dir: Path, state_path: Path) -> dict:
     wins = _valid_windows(sampler, pick_escalation_windows(fwd["arr"], fwd["top"] + rev["top"]),
                           MAX_TILES_PER_PATCH)
     ctrl_pos = _valid_windows(sampler, pick_control_windows(fwd["arr"], n=8), 8)
+    if not ctrl_pos:
+        # small flatten grids invalidate most blocks at the margin — scan a
+        # wider candidate list (ink-ascending fallback) for certifiable tiles
+        ctrl_pos = _valid_windows(
+            sampler, pick_control_windows(fwd["arr"], n=MAX_TILES_PER_PATCH * 4), 8)
     arr_h, arr_w = fwd["arr"].shape
 
     try:
@@ -626,8 +631,15 @@ def night_hunt(volume: str, date: str, out_dir: Path, state_path: Path) -> dict:
         ctrl_tiles = [sampler.tile(min(r, arr_h - TILE), min(c, arr_w - TILE))
                       for (r, c) in ctrl_pos]
         cp = _panel_on_tiles(nets, ctrl_tiles, bool(params.get("persistence", True)), agg)
-        control_report = negative_control_audit(list(cp), um_per_px=tgt["um_per_px"],
-                                                threshold=theta, scorer=_silent_scorer)
+        # no certifiable control tile on this render is a data condition, not
+        # a loop break: the night records NO_PASS with an explicit note and
+        # validate_candidate refuses PASS without a control audit anyway.
+        control_report = (negative_control_audit(list(cp), um_per_px=tgt["um_per_px"],
+                                                 threshold=theta, scorer=_silent_scorer)
+                          if len(cp) else None)
+        if control_report is None:
+            notes.append("no valid negative-control block on this render — "
+                         "night not certifiable via controls (NO_PASS, not FAILED)")
     except ImportError:
         notes.append("torch unavailable in this interpreter: trained panel skipped tonight")
         fires, control_report = [], None
