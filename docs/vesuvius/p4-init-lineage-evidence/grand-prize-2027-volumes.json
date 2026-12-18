@@ -1,0 +1,34 @@
+{
+  "source": "https://scrollprize.org/prizes",
+  "fetched": "2026-12-18",
+  "section": "2027 Grand Prize (Eligible scroll volumes (13))",
+  "volumes": [
+    {"scroll": "PHerc0125", "volume_id": "20250821151825"},
+    {"scroll": "PHerc0191", "volume_id": "20250821151635"},
+    {"scroll": "PHerc0211", "volume_id": "20250821151803"},
+    {"scroll": "PHerc0257", "volume_id": "20250821151750"},
+    {"scroll": "PHerc0268", "volume_id": "20251110183117"},
+    {"scroll": "PHerc0358", "volume_id": "20250821151737"},
+    {"scroll": "PHerc0800", "volume_id": "20250521135224"},
+    {"scroll": "PHerc0813", "volume_id": "20250821151723"},
+    {"scroll": "PHerc0826", "volume_id": "20250821151701"},
+    {"scroll": "PHerc1203", "volume_id": "20250820131727"},
+    {"scroll": "PHerc1218", "volume_id": "20250521120456"},
+    {"scroll": "PHerc1447", "volume_id": "20250521151220"},
+    {"scroll": "PHerc1545", "volume_id": "20250821151648"}
+  ],
+  "reserved_rule": "Reserved evaluation regions are the highest-z third of each 8-9 um scroll volume listed under the 2027 Grand Prize (the highest 1/3 of that listed volume's z-voxel range), plus any other scan, at any resolution, covering the same physical region. No data from them may be used for training in any form: supervised training or fine-tuning, self-supervised pretraining, distillation, pseudo-labels or manual labels. Nor may you use any model trained on them, whether as a teacher, an initialisation or a component.",
+  "explicit_exceptions": [
+    "DINOVOL checkpoints (github.com/ScrollPrize/villa/tree/main/dinovol, released on huggingface.co/scrollprize) - trained partly on reserved data but without ink information",
+    "ATLAS-15k dataset (huggingface.co/datasets/Qualzz20/ATLAS-15k) revision fabd0c5, restricted to patches outside reserved regions; surface geometry only"
+  ],
+  "allowed_examples_named_by_rules": [
+    "reader-v3 (github.com/DomRusso2/reader-v3)",
+    "reader-v4 (github.com/DomRusso2/reader-v4)",
+    "ink_9um (huggingface.co/scrollprize/ink_9um)",
+    "m7 surface prediction model (huggingface.co/scrollprize/surface_m7_nnunet)"
+  ],
+  "not_on_the_list": {
+    "PHerc0139": "volume 20250728140407 does not appear among the 13 GP volume ids; PHerc0139 is named on the page only in the PHerc. Paris 4 Title Prize text ('We have already recovered the titles of PHerc. 172 and PHerc. 139')"
+  }
+}
