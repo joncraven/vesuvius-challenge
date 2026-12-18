@@ -43,10 +43,10 @@ night PHerc0826 hunt
     >> "$LOG_DIR/closeout.log" 2>&1
 
 # Land the ledger + the newest per-night reports on main (repo data artifact).
-if git diff --quiet -- docs/vesuvius/kits/2027-01/nightly_state.json 2>/dev/null; then
-    :
-else
-    git add docs/vesuvius/kits/2027-01/nightly_state.json 2>/dev/null
+# NOTE: `git diff --quiet` misses an untracked fresh ledger — stage first,
+# then test the staged diff.
+if git add docs/vesuvius/kits/2027-01/nightly_state.json 2>/dev/null \
+   && ! git diff --cached --quiet -- docs/vesuvius/kits/2027-01/nightly_state.json; then
     git commit -m "p2b nightly: ledger update $(date -u +%F) (t_083c67c9)" >/dev/null 2>&1 \
         && git push origin main >/dev/null 2>&1
 fi
