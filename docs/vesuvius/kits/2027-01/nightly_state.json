@@ -110,18 +110,104 @@
       "nightly_version": "0.1.0",
       "date": "2026-12-18",
       "volume": "PHerc0826",
-      "detector": "nightly_live",
-      "status": "FAILED",
-      "seeds": [],
-      "candidates": [],
-      "verdicts": [],
+      "detector": "proxy+cnn_tile_ens_v1",
+      "status": "NO_PASS",
+      "seeds": [
+        [
+          5072,
+          4208,
+          1008
+        ]
+      ],
+      "candidates": [
+        {
+          "row_start": 128,
+          "col_start": 512,
+          "side_px": 256,
+          "um_per_px": 9.362,
+          "ink_mass": 0.007355,
+          "local_contrast": 0.127165,
+          "component_count": 50,
+          "letter_like_count": 28,
+          "area_cm2": 0.05744,
+          "score": 0.906754,
+          "provenance": "proxy-v1"
+        },
+        {
+          "row_start": 0,
+          "col_start": 640,
+          "side_px": 256,
+          "um_per_px": 9.362,
+          "ink_mass": 0.009796,
+          "local_contrast": 0.123759,
+          "component_count": 36,
+          "letter_like_count": 20,
+          "area_cm2": 0.05744,
+          "score": 0.819837,
+          "provenance": "proxy-v1"
+        },
+        {
+          "row_start": 512,
+          "col_start": 384,
+          "side_px": 256,
+          "um_per_px": 9.362,
+          "ink_mass": 0.045944,
+          "local_contrast": 0.190308,
+          "component_count": 31,
+          "letter_like_count": 15,
+          "area_cm2": 0.05744,
+          "score": 0.74661,
+          "provenance": "proxy-v1"
+        },
+        {
+          "row_start": 1792,
+          "col_start": 768,
+          "side_px": 256,
+          "um_per_px": 9.362,
+          "ink_mass": 0.011002,
+          "local_contrast": 0.131456,
+          "component_count": 28,
+          "letter_like_count": 15,
+          "area_cm2": 0.05744,
+          "score": 0.74661,
+          "provenance": "proxy-v1"
+        },
+        {
+          "row_start": 1024,
+          "col_start": 1152,
+          "side_px": 256,
+          "um_per_px": 9.362,
+          "ink_mass": 0.030899,
+          "local_contrast": 0.084925,
+          "component_count": 34,
+          "letter_like_count": 14,
+          "area_cm2": 0.05744,
+          "score": 0.729231,
+          "provenance": "proxy-v1"
+        }
+      ],
+      "verdicts": [
+        {
+          "trained_panel": {
+            "theta": 0.77653,
+            "agg": 0.9,
+            "tiles": 11,
+            "fired": [],
+            "max_p": 0.26744
+          }
+        }
+      ],
       "kit_id": null,
-      "streak": 0,
+      "streak": 1,
       "notes": [
-        "RuntimeError: flatten p failed rc=2: Error: output exists: /Volumes/RAID10/runs/vesuvius/p2b/2026-12-18/PHerc0826/p-flatten.tifxyz\n"
+        "seed hunt: 6 seeds, 43472919 bytes streamed",
+        "ink renders screened: fwd 256 win, rev 256 win",
+        "trained panel: 0/11 tiles fire (max p 0.26744); CT bytes 81788928",
+        "negative control (volume-local, 8 tiles): silent (worst 0.1725 vs theta 0.77653)",
+        "no candidate cleared C5; documented negative"
       ],
       "error": null
     }
   ],
-  "last_streak": 0
+  "last_streak": 1
 }
