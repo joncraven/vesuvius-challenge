@@ -1,0 +1,148 @@
+{
+  "description": "P4 crop-only full_3d ink model (card t_a6e02866). One weight set; every dataset window cleared the reserved-z carve gate (vesuvius/_data/p4_reserved_carve.json); init gated by docs/vesuvius/p4-init-lineage-audit.md.",
+  "mode": "full_3d",
+  "model_type": "unet",
+  "model_config": {
+    "autoconfigure": true,
+    "z_projection_mode": "none"
+  },
+  "targets": {
+    "ink": {
+      "activation": "none",
+      "out_channels": 1,
+      "z_projection_mode": "none"
+    }
+  },
+  "in_channels": 1,
+  "patch_size": [
+    256,
+    256,
+    256
+  ],
+  "patch_overlap": 0.5,
+  "patch_min_labeled_coverage": 0.02,
+  "patch_finding_scale": 4,
+  "full_3d": {
+    "projection_half_thickness": 3
+  },
+  "image_normalization": "percentile_minmax",
+  "loss": {
+    "terms": [
+      {
+        "name": "LabelSmoothedDCAndBCELoss",
+        "metric_name": "base",
+        "weight": 1.0,
+        "weight_ce": 1.0,
+        "weight_dice": 1.0,
+        "bce_label_smoothing": 0.1,
+        "dice_label_smoothing": 0.1
+      }
+    ]
+  },
+  "optimizer": "sgd",
+  "learning_rate": 0.01,
+  "weight_decay": 3e-05,
+  "optimizer_momentum": 0.99,
+  "optimizer_nesterov": true,
+  "scheduler": {
+    "name": "diffusers_cosine_warmup"
+  },
+  "warmup_steps": 2000,
+  "ema": {
+    "enabled": true,
+    "decay": 0.9995,
+    "start_step": 1000,
+    "update_every_steps": 1,
+    "validate": true,
+    "save_in_checkpoint": true
+  },
+  "mixed_precision": "bf16",
+  "batch_size": 2,
+  "num_iterations": 20001,
+  "max_steps": 250000,
+  "seed": 42,
+  "save_every": 1000,
+  "val_every": 200,
+  "val_steps": 8,
+  "dataloader_workers": 8,
+  "prefetch_factor": 8,
+  "stitch_factor": 1,
+  "use_stitched_forward": false,
+  "stitched_gradient_checkpointing": true,
+  "out_dir": "/path/to/runs/p4-full3d-v1",
+  "datasets": [
+    {
+      "segments_path": "/path/to/ink-dataset/0139",
+      "volume_path": "/path/to/volumes/0139.zarr",
+      "volume_scale": 0
+    },
+    {
+      "segments_path": "/path/to/ink-dataset/0814",
+      "volume_path": "/path/to/volumes/0814.zarr",
+      "volume_scale": 0
+    },
+    {
+      "segments_path": "/path/to/ink-dataset/1667",
+      "volume_path": "/path/to/volumes/1667.zarr",
+      "volume_scale": 0
+    },
+    {
+      "segments_path": "/path/to/ink-dataset/paris4",
+      "volume_path": "/path/to/volumes/paris4.zarr",
+      "volume_scale": 0
+    },
+    {
+      "segments_path": "/path/to/ink-dataset/0826",
+      "volume_path": "/path/to/volumes/0826.zarr",
+      "volume_scale": 0
+    }
+  ],
+  "p4_lineage": {
+    "init": "scratch",
+    "init_verdict": "SCRATCH",
+    "init_checkpoint": null,
+    "audit_doc": "docs/vesuvius/p4-init-lineage-audit.md"
+  },
+  "p4_reserved_carve": {
+    "json": "vesuvius/_data/p4_reserved_carve.json",
+    "reject_rule": "z_hi >= carve_z_threshold on a GP scroll",
+    "training_windows": [
+      {
+        "scroll": "0139",
+        "z_lo": 0,
+        "z_hi": 12000,
+        "z_total_slices": 26000
+      },
+      {
+        "scroll": "0814",
+        "z_lo": 0,
+        "z_hi": 9000,
+        "z_total_slices": 15000
+      },
+      {
+        "scroll": "1667",
+        "z_lo": 0,
+        "z_hi": 9000,
+        "z_total_slices": 14000
+      },
+      {
+        "scroll": "Paris4",
+        "z_lo": 0,
+        "z_hi": 20000,
+        "z_total_slices": 30000
+      },
+      {
+        "scroll": "0826",
+        "z_lo": 0,
+        "z_hi": 11279,
+        "z_total_slices": 16920
+      },
+      {
+        "scroll": "0483B",
+        "z_lo": 0,
+        "z_hi": 8000,
+        "z_total_slices": 8635
+      }
+    ]
+  }
+}
