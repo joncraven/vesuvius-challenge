@@ -181,6 +181,55 @@ Per the Owner's directive, do not expect the P4 lane to idle until 2027-01-10;
 GO is posted only when R1+R2 hold on evidence. No G14 click. Prize facts
 unchanged: $150,000, 2027-01-10 23:59 PT.
 
+## Final written checkpoint — 2026-12-21 (t_65437100; verdict on disk: NO-GO maintained, restart executing)
+
+The 2026-12-20 written-look duty (moved here by the 12-18 addendum) was run on
+2026-12-21, the day after the last restart card (t_a6e02866) landed. Re-checked
+on disk at vesuvius-challenge `main` @ 81bb7df, not from card claims:
+
+- **T1 — crop-only entrypoint: MET.** `python -m vesuvius.p4_infer` exists and
+  runs (`--help` verified live): raw CT cube in (multi-page tif / tif dir /
+  local zarr v2 slab, ≤256³, ≤2.5 mm voxel rule), ink volume out (uint8
+  .tif). T2 (no segmentation at inference) is enforced, not just documented:
+  segmentation-derived flags/kwargs are refused outright (CLI exit 2, never
+  silently ignored — `tests/test_p4_crop_only_stub.py` proves it; offline
+  suite re-run green today, 4 torch-gated tests skip on the repo venv).
+- **R1 — trainer wired to the reserved-z carve: MET.** `vesuvius/p4_carve.py`
+  (CarveGate, single source of truth `vesuvius/_data/p4_reserved_carve.json`,
+  reject rule z_hi ≥ floor(2Z/3) half-open, same-region other-resolution
+  re-carve) is wired into `vesuvius/p4_trainer.py`: `preflight_windows()`
+  refuses any training window intersecting a reserved carve at config build,
+  and the committed villa config `vesuvius/_data/p4_villa_full3d.json` keeps
+  GP 0826 clipped at z≤11279 (carve@11280) and excludes 0268 from train
+  regions. Init lineage is gated too (dino_guided* refused at config-build,
+  train, and weight-load). Weight set on disk: `checkpoints/p4_full3d_v1.pt`
+  (50-step smoke train only, lineage-embedded).
+- **R2 — legible reserved-region stroke evidence: NOT MET.** Zero reserved-
+  region scoring output exists anywhere on disk. The harvest step is specced
+  in the runbook (`docs/vesuvius/p4-crop-only-stub.md`), but no inference has
+  been run on any reserved region, so there is no evidence of legible strokes
+  in ≥1 reserved region. (Card-trail note: the runbook names t_31f21382 as
+  the first R2 scorer, while that card itself puts R2 inspection out of
+  scope for the overnight-train card — the R2 lane needs an explicit owner
+  once the train produces real weights.)
+
+**Verdict: NO-GO maintained** under the card's own rule (GO requires R1 **and**
+R2 on evidence; R2 is empty). Open items, exactly:
+
+- **T1: closed.** **R1: closed** (wiring + gates enforced and tested; a real
+  multi-day train has *not* yet run — the smoke weights are not a candidate
+  submission model). **R2: open** — the only remaining evidence bar.
+- **Week-2 overnight train: CLEARED to run.** Card t_31f21382 (omenpc, one
+  3090, no co-load, carve-filtered region list, allowed-init only) has both
+  prerequisite artifacts on `main` (carve json @ b533b78, stub+trainer+runbook
+  @ 81bb7df) and is promoted to `ready`. Nothing on the checkpoint path gates
+  it; R2 scoring is downstream of the train, not upstream.
+
+Prize facts unchanged: $150,000, deadline 2027-01-10 23:59 PT. G14 remains a
+human click — not clicked. The NO-GO here is the *written-verdict* state, not
+a lane closure: the restart lane is mid-flight (train → harvest → R2), and GO
+gets posted when R2 evidence lands.
+
 ## Constraints check (card compliance)
 
 - G6 (scratch cap): honored — this determination streamed no volumes beyond
