@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G4 — January 2027 Progress Prize form (Owner only)</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #5a5a5a;
+    --accent: #7a2e1d;
+    --rule: #d8d3cb;
+    --bg: #fbfaf7;
+    --code-bg: #f1efe9;
+    --ok: #1d6b34;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    max-width: 52rem;
+    padding: 1.5rem 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.55;
+  }
+  h1 { font-size: 1.7rem; margin: 0 0 .25rem; color: var(--accent); }
+  .subtitle { color: var(--muted); font-style: italic; margin: 0 0 1rem; }
+  h2 { font-size: 1.25rem; margin-top: 2.2rem; border-bottom: 1px solid var(--rule); padding-bottom: .25rem; }
+  p, li { max-width: 68ch; }
+  a { color: var(--accent); }
+  .tldr {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+  }
+  .note {
+    background: #fff8ec; border: 1px solid #e3c98a; border-radius: 6px;
+    padding: .8rem 1rem; margin: 1rem 0;
+  }
+  .ok { color: var(--ok); font-weight: bold; }
+  code, pre { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .85em; }
+  code { background: var(--code-bg); padding: .1em .3em; border-radius: 3px; }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--rule); border-radius: 6px;
+    padding: .9rem 1rem; overflow-x: auto; line-height: 1.4;
+    white-space: pre-wrap;
+  }
+  ul.checklist { list-style: none; padding-left: 0; }
+  ul.checklist li {
+    margin: .6rem 0; padding: .5rem .7rem; background: #fff;
+    border: 1px solid var(--rule); border-radius: 6px;
+  }
+  ul.checklist input[type="checkbox"] { margin-right: .5rem; transform: scale(1.15); vertical-align: -2px; }
+  footer { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 1rem;
+    color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>G4 — January 2027 Progress Prize form</h1>
+  <p class="subtitle">Owner only. Workers do not click the form.</p>
+</header>
+
+<div class="tldr">
+  <p><strong>Form owner:</strong> Jonathan Craven (sole, no backup — G3 2026-12-04).</p>
+  <p><strong>Card:</strong> <code>t_d7ff29f5</code> · <strong>Kit:</strong> <code>docs/vesuvius/kits/2027-01/</code> · <a href="summary.html">Kit summary</a></p>
+  <p>Workers <strong>do not click</strong> the form. Record receipt on <code>t_d7ff29f5</code> after the Owner submits.</p>
+</div>
+
+<p>Official Progress form (do not change listed prize amounts):</p>
+<pre><code>https://docs.google.com/forms/d/e/1FAIpQLSf79zOCx905RYLP0LnlKZpOrlQfCu1oI7hApFwiQAPDJSwiew/viewform</code></pre>
+<p>Cycle: file by <strong>2027-01-10</strong>; closes <strong>2027-01-31 23:59 PT</strong>. Best-of-month
+$20,000 + tiers as listed on <a href="https://scrollprize.org/prizes">https://scrollprize.org/prizes</a>.</p>
+
+<h2>Point the judges at our code, not their tutorials</h2>
+<ul class="checklist">
+  <li><input type="checkbox" id="c1"> <label for="c1">Repo is public: <a href="https://github.com/joncraven/vesuvius-challenge">https://github.com/joncraven/vesuvius-challenge</a> (topic <code>vesuvius</code>).</label></li>
+  <li><input type="checkbox" id="c2"> <label for="c2">Submission title names <strong>streaming seed hunt</strong> (<code>vesuvius.seedhunt</code>) plus bundled P2 starters (detector, nightly, filer) and the honest PHerc0483B negative writeup.</label></li>
+  <li><input type="checkbox" id="c3"> <label for="c3">Independent verification field is the commands in <a href="summary.html#reproduce">summary.html §Reproduce</a> — <code>git clone</code> + <code>python -m vesuvius.seedhunt</code> + <code>pytest tests -q</code>. <strong>Not</strong> <code>scrollprize.org/get_started</code>. <strong>Not</strong> tutorial5. <strong>Not</strong> the HOLD December probe pack.</label></li>
+  <li><input type="checkbox" id="c4"> <label for="c4">Claim doc pasted or linked: <code>docs/vesuvius/progress-artifact-seedhunt.md</code> (honest-gaps list included).</label></li>
+  <li><input type="checkbox" id="c5"> <label for="c5">Do <strong>not</strong> attach or describe embargoed letter text (G7). Honest negatives are allowed; discovered unread text is not public until organizers announce.</label></li>
+  <li><input type="checkbox" id="c6"> <label for="c6">Do <strong>not</strong> paste the C1 2 MiB range-read probe as the contribution.</label></li>
+  <li><input type="checkbox" id="c7"> <label for="c7">After submit: comment the Google confirmation / receipt timestamp on <code>t_d7ff29f5</code>.</label></li>
+</ul>
+
+<div class="note">
+  Silent default until this checklist is ticked by the Owner: <strong>do not file</strong>.
+</div>
+
+<footer>
+  HTML render of <code>G4-FILING-CHECKLIST.md</code> (authoritative source is the Markdown file;
+  this page mirrors it verbatim). Staged on card t_d7ff29f5. Owner G4 click is not this page.
+</footer>
+</body>
+</html>

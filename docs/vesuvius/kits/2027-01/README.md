@@ -40,6 +40,7 @@ scratch, range-reads only. G7 embargo + CC-BY-NC. No 3D-ink model (P4 NO-GO).
 
 ## Owner next step
 
-`G4-FILING-CHECKLIST.md`. Form owner: Jonathan Craven (sole). File by
+`G4-FILING-CHECKLIST.md` (HTML view: `G4-FILING-CHECKLIST.html`). Form owner:
+Jonathan Craven (sole). File by
 2027-01-10; January cycle closes 2027-01-31 23:59 PT. Early public release is
 already this repo.

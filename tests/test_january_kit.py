@@ -11,6 +11,7 @@ KIT = ROOT / "docs" / "vesuvius" / "kits" / "2027-01"
 def test_january_kit_marker_present():
     assert (KIT / "summary.html").is_file()
     assert (KIT / "G4-FILING-CHECKLIST.md").is_file()
+    assert (KIT / "G4-FILING-CHECKLIST.html").is_file()
     assert (KIT / "honest-negatives.md").is_file()
     rows = {r.month: r for r in monthly_progress_tracker(kits_root=ROOT / "docs" / "vesuvius" / "kits")}
     assert rows["2026-12"].kit_present
@@ -21,8 +22,9 @@ def test_january_kit_marker_present():
 def test_january_kit_verification_is_our_code_not_tutorials():
     html = (KIT / "summary.html").read_text(encoding="utf-8")
     checklist = (KIT / "G4-FILING-CHECKLIST.md").read_text(encoding="utf-8")
+    checklist_html = (KIT / "G4-FILING-CHECKLIST.html").read_text(encoding="utf-8")
     readme = (KIT / "README.md").read_text(encoding="utf-8")
-    for text in (html, checklist, readme):
+    for text in (html, checklist, checklist_html, readme):
         assert "python -m vesuvius.seedhunt" in text or "vesuvius.seedhunt" in text
         assert "HOLD" in text or "not" in text.lower()
     # Reproduce block must not send a judge to official onboarding.
